@@ -10,23 +10,23 @@ import { useState } from "react";
 const steps = [
   {
     num: "01",
-    title: "Find Your Store",
-    bullets: ["Search Engine & Ads", "Social Media Marketing", "One-to-One engagement"],
+    title: "Discovery & Architecture",
+    bullets: ["Technical scope mapping", "Database & API strategy", "Tech stack selection"],
   },
   {
     num: "02",
-    title: "Browsing Products",
-    bullets: ["Search Engine & Ads", "Social Media Marketing", "One-to-One engagement"],
+    title: "UI/UX & Wireframing",
+    bullets: ["Responsive prototype design", "User journey mapping", "Design system setup"],
   },
   {
     num: "03",
-    title: "Buying & Checkout",
-    bullets: ["Search Engine & Ads", "Social Media Marketing", "One-to-One engagement"],
+    title: "Full-Stack Development",
+    bullets: ["Clean modular coding", "REST/GraphQL API integration", "Security & caching setup"],
   },
   {
     num: "04",
-    title: "Preparing Orders",
-    bullets: ["Search Engine & Ads", "Social Media Marketing", "One-to-One engagement"],
+    title: "QA & Cloud Launch",
+    bullets: ["Core Web Vitals tuning", "Cross-browser testing", "Automated deployment"],
   },
 ];
 
@@ -34,24 +34,24 @@ const steps = [
    Key Features / Benefits
 ───────────────────────────────────────────── */
 const features = [
-  "Robust, scalable architecture capable of handling high traffic loads.",
-  "SEO-optimized codebase to improve search engine rankings and visibility.",
-  "Seamless integration with third-party APIs and payment gateways.",
-  "Responsive, mobile-first design ensuring flawless performance across all devices.",
+  "Robust, scalable architecture capable of handling high traffic loads and concurrent users.",
+  "SEO-optimized codebase to improve search engine rankings, indexing speed, and organic visibility.",
+  "Seamless integration with third-party APIs, CRM engines, and payment gateways.",
+  "Responsive, mobile-first design ensuring flawless performance across all screen sizes.",
 ];
 
 /* ─────────────────────────────────────────────
    Services Grid (8 Pill Cards)
 ───────────────────────────────────────────── */
 const servicesList = [
-  "E-Commerce Application Development",
-  "E-Commerce Application Development",
-  "E-Commerce Application Development",
-  "E-Commerce Application Development",
-  "E-Commerce Application Development",
-  "E-Commerce Application Development",
-  "E-Commerce Application Development",
-  "E-Commerce Application Development",
+  "Custom Enterprise Web Portals",
+  "Full-Stack Web Development",
+  "Headless CMS & Content Systems",
+  "E-Commerce Platform Engineering",
+  "Progressive Web Apps (PWA)",
+  "High-Performance API Integrations",
+  "Web Application Modernization",
+  "Maintenance, Security & Support",
 ];
 
 /* ─────────────────────────────────────────────
@@ -59,16 +59,16 @@ const servicesList = [
 ───────────────────────────────────────────── */
 const whyItems = [
   {
-    title: "Expert instructions",
-    desc: "Investing in custom website development allows you to create a unique website tailored to your business needs, using modern frameworks for design and security.",
+    title: "Expert Web Engineers",
+    desc: "Investing in custom website development allows you to create a unique, high-performance web platform tailored specifically to your business operations and security standards.",
   },
   {
-    title: "Career-Read Certified",
-    desc: "Investing in custom website development allows you to create a unique website tailored to your business needs, using modern frameworks for design and security.",
+    title: "Modern Tech Architecture",
+    desc: "We leverage cutting-edge frameworks like React, Next.js, Node.js, and Laravel to deliver blazingly fast page load speeds and seamless user experiences.",
   },
   {
-    title: "100+ High Impact Courses",
-    desc: "Investing in custom website development allows you to create a unique website tailored to your business needs, using modern frameworks for design and security.",
+    title: "Ironclad Security & SEO",
+    desc: "Every website we engineer is built with strict OWASP security guidelines, SSL encryption, optimized meta structures, and fast server-side execution.",
   },
 ];
 
@@ -82,24 +82,28 @@ const techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 ───────────────────────────────────────────── */
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "What technologies do you use for website development?",
+    a: "We build custom websites using modern technologies including React.js, Next.js, Node.js, Python (Django/FastAPI), PHP (Laravel), .NET, and headless CMS platforms like Strapi and Contentful. Our stack is chosen based on your performance, SEO, and scalability requirements.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your website remains safe and high-performing.",
+    q: "How long does it take to build a custom website?",
+    a: "A standard corporate website typically takes 3–6 weeks. Complex web applications, SaaS platforms, or multi-feature eCommerce systems can take 8–16 weeks. We provide a detailed project roadmap after the discovery phase.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "Will my website be SEO-friendly from day one?",
+    a: "Yes. Every website we build includes clean semantic HTML, optimized meta tags, structured schema markup, fast page load speeds, mobile-first responsiveness, and canonical link configurations aligned with Google's Core Web Vitals.",
   },
   {
-    q: "I run a restaurant. Can you build a site for reservations and online orders?",
-    a: "Absolutely! We build custom restaurant websites with reservation systems, online ordering, and seamless payment gateway integrations.",
+    q: "Can you redesign my existing website without losing SEO rankings?",
+    a: "Absolutely. We perform a thorough pre-redesign SEO audit, preserve existing URL structures or set up 301 redirects, migrate all on-page metadata, and monitor search console post-launch to protect your organic rankings.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "Do you provide website maintenance and security support after launch?",
+    a: "Yes. We offer continuous maintenance packages covering security updates, server patching, database performance tuning, bug fixes, uptime monitoring, and feature additions to keep your platform operating smoothly.",
+  },
+  {
+    q: "Can you build web applications capable of handling high traffic spikes?",
+    a: "Yes. We architect websites using auto-scaling cloud infrastructure, CDN caching, Redis sessions, and database query optimization to maintain top performance during heavy traffic events.",
   },
 ];
 
@@ -157,23 +161,23 @@ export default function WebsiteDevelopmentPage() {
             {/* Left Hero Text */}
             <div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-6">
-                E-commerce{" "}
-                <span className="text-[#b30d29]">Website Development</span> in
+                Custom Website{" "}
+                <span className="text-[#b30d29]">Development Services</span> in
                 India
               </h1>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-5">
-                We specialize in engineering robust, high-performance web applications tailored to your unique business requirements. Our full-stack development team utilizes modern frameworks to build scalable solutions that drive growth.
+                At Gupta Tech Web, we engineer fast, secure, scalable, and responsive web platforms tailored to elevate your business presence and drive digital conversions.
               </p>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-                Whether you need a dynamic corporate portal, a complex SaaS platform, or a high-converting e-commerce store, we deliver secure, fast, and reliable web experiences that elevate your brand and engage your customers.
+                Whether you need a corporate business site, custom web application, enterprise portal, or headless CMS integration, our engineering team crafts web solutions that combine modern UX design with powerful server performance.
               </p>
             </div>
 
-            {/* Right Hero Image (E-commerce circle diagram) */}
+            {/* Right Hero Image */}
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce1.png"
-                alt="E-commerce Website Development in India"
+                src="/assets/images/service/web/web-hero.png"
+                alt="Custom Website Development Services in India"
                 width={520}
                 height={520}
                 className="w-full max-w-lg h-auto object-contain"
@@ -184,15 +188,15 @@ export default function WebsiteDevelopmentPage() {
         </div>
       </section>
 
-      {/* ══════════════ 2. WHAT IS AN E-COMMERCE WEBSITE ══════════════ */}
+      {/* ══════════════ 2. WHAT IS WEBSITE DEVELOPMENT ══════════════ */}
       <section className="bg-white rounded-[32px] mx-4 lg:mx-8 my-10 py-16 px-6 lg:px-12 text-black">
         <div className="max-w-7xl mx-auto">
-          {/* Top Row: Shopping Cart Image & Description */}
+          {/* Top Row: Description */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce2.png"
-                alt="What is an E-commerce Website"
+                src="/assets/images/service/web/web-about1.png"
+                alt="Custom Web Engineering Solutions"
                 width={550}
                 height={350}
                 className="w-full h-auto rounded-2xl object-cover shadow-sm"
@@ -200,22 +204,22 @@ export default function WebsiteDevelopmentPage() {
             </div>
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-[#111827] mb-6 leading-tight">
-                What is an <span className="text-[#b30d29]">E-commerce Website</span> , Why You Should Create It &amp; Key Features/Benefits
+                What is Custom <span className="text-[#b30d29]">Website Development</span> &amp; Why Your Business Needs It
               </h2>
               <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-                An e-commerce website is your digital storefront, allowing you to sell products and services directly to consumers worldwide, 24/7. It provides a convenient, secure platform for transactions, inventory management, and customer engagement.
+                Custom website development involves engineering web platforms built ground-up to match your precise commercial requirements, brand identity, and operational workflows rather than relying on generic, slow templates.
               </p>
               <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed">
-                Creating a dedicated e-commerce platform empowers you to bypass third-party marketplaces, retain complete control over your brand identity, and maximize profit margins while leveraging data analytics to understand customer behavior and drive targeted marketing campaigns.
+                Developing a bespoke web solution empowers your organization with full control over user journeys, backend data integrations, performance optimization, and robust multi-layer web security.
               </p>
             </div>
           </div>
 
-          {/* Bottom Row: Key Features Bullet Points & Circle Diagram */}
+          {/* Bottom Row: Key Features Bullet Points & Diagram */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-2xl font-bold text-[#111827] mb-6">
-                Key Features/Benefits
+                Key Features &amp; Benefits
               </h3>
               <ul className="space-y-4 text-gray-600 text-xs sm:text-sm leading-relaxed">
                 {features.map((f, i) => (
@@ -228,8 +232,8 @@ export default function WebsiteDevelopmentPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce3.png"
-                alt="10 Most Important Features for an E-commerce Website"
+                src="/assets/images/service/web/web-about2.png"
+                alt="Website Development Features"
                 width={500}
                 height={400}
                 className="w-full h-auto object-contain"
@@ -247,7 +251,7 @@ export default function WebsiteDevelopmentPage() {
               How We <span className="text-[#b30d29]">Work</span>
             </h2>
             <p className="text-gray-400 mt-3 max-w-3xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
-              We combine strategy, technology, and innovation to deliver scalable e-commerce solutions. By leveraging industry-leading platforms and modern development practices, we ensure high speed, iron-clad security, and a seamless shopping experience for your customers.
+              We combine agile project management, clean code practices, and modern cloud deployment strategies to turn complex web requirements into high-performing digital applications.
             </p>
           </div>
 
@@ -285,11 +289,11 @@ export default function WebsiteDevelopmentPage() {
         <div className="max-w-7xl mx-auto">
           <div className="mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-[#111827] mb-3">
-              Services used by our{" "}
-              <span className="text-[#b30d29]">E-commerce Website</span> Developers
+              Services Offered by Our{" "}
+              <span className="text-[#b30d29]">Web Development</span> Specialists
             </h2>
             <p className="text-gray-600 text-xs sm:text-sm md:text-base max-w-3xl">
-              Re-Commerce or website developers are powerful and scalable platform designed to accelerate your online store.
+              From enterprise SaaS portals to high-converting commercial platforms, we deliver end-to-end web engineering capabilities.
             </p>
           </div>
 
@@ -316,15 +320,15 @@ export default function WebsiteDevelopmentPage() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
                 Powerful &amp; Scalable
                 <br />
-                E-Commerce
+                Web Architecture
                 <br />
-                Website Solutions
+                Solutions
               </h2>
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
-                src="/assets/images/service/e-commerce4.png"
-                alt="Powerful & Scalable E-Commerce Website Solutions"
+                src="/assets/images/service/web/web-scalable.png"
+                alt="Powerful & Scalable Web Solutions"
                 width={550}
                 height={350}
                 className="w-full max-w-lg h-auto object-contain"
@@ -341,7 +345,7 @@ export default function WebsiteDevelopmentPage() {
             Why choose <span className="text-[#b30d29]">Gupta Tech Web</span>
           </h2>
           <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-10 max-w-4xl">
-            Gupta Tech Web specializes in building secure, scalable, and performance-driven e-commerce platforms designed to accelerate your business growth and maximize online success.
+            Gupta Tech Web delivers high-performance, secure, and future-ready web applications engineered to accelerate business expansion and maximize your return on investment.
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -370,13 +374,13 @@ export default function WebsiteDevelopmentPage() {
                 <span className="text-[#b30d29] font-bold text-lg">⚙</span>
               </div>
               <h3 className="font-bold text-lg sm:text-xl mb-4">
-                100+ High Impact Courses
+                Enterprise Web Excellence
               </h3>
               <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
-                Investing in custom website development allows you to create a unique website tailored to your business needs, using modern frameworks for design and security.
+                We combine technical rigor with user-centric design principles to build custom web applications that scale seamlessly with your growing user base.
               </p>
               <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-8">
-                Investing in custom website development allows you to create a unique website tailored to your business needs, using modern frameworks for design and security.
+                Our full-stack engineers prioritize speed, security, and continuous delivery to give your business a decisive competitive edge online.
               </p>
               <Link
                 href="/contact"
@@ -396,7 +400,7 @@ export default function WebsiteDevelopmentPage() {
             Tech <span className="text-[#b30d29]">Stack</span> We Use
           </h2>
 
-          {/* 18 Tile Grid (3 rows x 6 cols) */}
+          {/* 18 Tile Grid */}
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-4 max-w-5xl mx-auto">
             {techLogos.map((num, i) => (
               <div
@@ -430,7 +434,7 @@ export default function WebsiteDevelopmentPage() {
                 We got answers.
               </p>
               <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
-                Gupta Tech Web specializes in building secure, scalable, and performance-driven eCommerce websites designed to accelerate your business growth and maximize online success.
+                Gupta Tech Web specializes in building secure, scalable, and performance-driven web platforms designed to accelerate your business growth and maximize online success.
               </p>
               <Link
                 href="/contact"
@@ -443,7 +447,7 @@ export default function WebsiteDevelopmentPage() {
             {/* Right Column Accordion */}
             <div className="lg:col-span-2">
               <h5 className="text-[#b30d29] font-semibold mb-4 text-sm">
-                Outsourcing and Resource Supply
+                Website Development Insights
               </h5>
               {faqs.map((faq, i) => (
                 <FaqItem key={i} faq={faq} />

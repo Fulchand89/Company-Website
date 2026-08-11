@@ -82,24 +82,28 @@ const techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 ───────────────────────────────────────────── */
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "Should I build a native app or a cross-platform app for my business?",
+    a: "Native apps (Swift for iOS, Kotlin for Android) deliver the best performance and platform-specific features. Cross-platform frameworks like Flutter and React Native offer faster development and lower cost with near-native performance. We recommend the right approach based on your budget, timeline, and feature requirements.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your website remains safe and high-performing.",
+    q: "How long does mobile app development typically take?",
+    a: "A basic mobile app with standard features takes 8–12 weeks. Apps with complex features like real-time chat, payments, or AI integration typically take 14–24 weeks. We share a detailed project roadmap after the requirements discovery phase.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "Do you handle app submission to the Google Play Store and Apple App Store?",
+    a: "Yes. We manage the complete app store submission process including metadata optimization, screenshot preparation, compliance with Google Play and Apple App Store guidelines, and resolution of any review rejections.",
   },
   {
-    q: "I run a restaurant. Can you build a site for reservations and online orders?",
-    a: "Absolutely! We build custom restaurant websites with reservation systems, online ordering, and seamless payment gateway integrations.",
+    q: "Can you integrate payment gateways into a mobile app?",
+    a: "Absolutely. We integrate Razorpay, Stripe, PayPal, Paytm, UPI, and in-app purchase APIs for both Android and iOS, with secure tokenization and PCI-DSS compliant transaction handling.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "How do you ensure the security of a mobile application?",
+    a: "We implement certificate pinning, biometric authentication, JWT token management, encrypted local storage, and regular penetration testing to protect your app and its users against common mobile security threats.",
+  },
+  {
+    q: "What happens after the app is launched — do you provide ongoing support?",
+    a: "Yes. We offer post-launch support plans covering bug fixes, OS compatibility updates, performance monitoring, feature enhancements, crash analytics review, and app store rating management.",
   },
 ];
 
@@ -160,10 +164,11 @@ export default function MobileAppDevelopmentPage() {
                 Mobile App <span className="text-[#b30d29]">Development</span> Services in India
               </h1>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-5">
-                We engineer state-of-the-art mobile applications that captivate users and deliver tangible business results. From consumer-facing apps to complex enterprise mobility solutions, our team handles the entire lifecycle.
+                Mobile is the world has most widely used mobile platform, and your business cannot afford to miss its massive user base. Gupta Tech Web provides top-tier Mobile app development services, helping businesses build applications that are both interactive and user-friendly.
               </p>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-                Leveraging the latest native and cross-platform frameworks, we build secure, scalable, and intuitive mobile experiences designed to help you dominate the App Store and Google Play.
+                Our team of experts makes the development of Mobile app seamless, delivering solutions that are secure, scalable, and designed to perform across devices. Whether you are looking for e-commerce apps, productivity tools, or enterprise solutions, our developers are ready to deliver.
+
               </p>
             </div>
 
@@ -189,7 +194,7 @@ export default function MobileAppDevelopmentPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce2.png"
+                src="/assets/images/mobile-app/mobile1.png"
                 alt="What is a Mobile App"
                 width={550}
                 height={350}
@@ -226,7 +231,7 @@ export default function MobileAppDevelopmentPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce3.png"
+                src="/assets/images/mobile-app/mobile3.png"
                 alt="Important Features for Mobile App"
                 width={500}
                 height={400}
@@ -321,7 +326,7 @@ export default function MobileAppDevelopmentPage() {
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
-                src="/assets/images/service/e-commerce4.png"
+                src="/assets/images/mobile-app/mobile4.png"
                 alt="Powerful & Scalable Mobile App Solutions"
                 width={550}
                 height={350}

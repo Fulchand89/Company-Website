@@ -35,16 +35,16 @@ export default function Navbar() {
 
   /* ── Industries data ── */
   const industries = [
-    { name: "Healthcare", img: "img1.png", href: "/industry/healthcare" },
-    { name: "Food & Restaurant", img: "img2.png", href: "/industry/restaurant" },
-    { name: "Travel", img: "img3.png", href: "/industry/travel" },
-    { name: "Real Estate", img: "img4.png", href: "/industry/realestate" },
-    { name: "Supply Chain", img: "img5.png", href: "/industry/supply-chain" },
-    { name: "Social Media Platform", img: "img6.png", href: "/industry/social-media-platform" },
-    { name: "Fintech Applications", img: "img7.png", href: "/industry/fintech-application" },
-    { name: "E-Commerce Solutions", img: "img8.png", href: "/industry/e-commerce" },
-    { name: "Retails", img: "img9.png", href: "/industry/retail" },
-    { name: "Tutors", img: "img10.png", href: "/industry/tutor" },
+    { name: "Healthcare", img: "img1.png", href: "/industry/healthcare", desc: "Digital health platforms and patient portal solutions." },
+    { name: "Food & Restaurant", img: "img2.png", href: "/industry/restaurant", desc: "Online food ordering and restaurant POS applications." },
+    { name: "Travel", img: "img3.png", href: "/industry/travel", desc: "Travel booking engines and itinerary management systems." },
+    { name: "Real Estate", img: "img4.png", href: "/industry/realestate", desc: "Property listing portals and real estate CRM tools." },
+    { name: "Supply Chain", img: "img5.png", href: "/industry/supply-chain", desc: "Logistics tracking and inventory management systems." },
+    { name: "Social Media Platform", img: "img6.png", href: "/industry/social-media-platform", desc: "Interactive community and social network applications." },
+    { name: "Fintech Applications", img: "img7.png", href: "/industry/fintech-application", desc: "Secure digital banking and payment processing apps." },
+    { name: "E-Commerce Solutions", img: "img8.png", href: "/industry/e-commerce", desc: "Scalable online storefronts and shopping portals." },
+    { name: "Retails", img: "img9.png", href: "/industry/retail", desc: "Retail POS and omnichannel management software." },
+    { name: "Tutors", img: "img10.png", href: "/industry/tutor", desc: "E-learning platforms and online tutoring portals." },
   ];
 
   return (
@@ -130,12 +130,12 @@ export default function Navbar() {
                       <h6 className="mb-4 text-base font-bold text-[#d30d31]">Mobile Development</h6>
                       <ul className="space-y-4">
                         {[
-                          ["Flutter App Development", "/service/app"],
-                          ["Android App Development", "/service/app"],
-                          ["iOS App Development", "/service/app"],
-                          ["React Native", "/service/app"],
-                          ["Machine Learning", "/service/app"],
-                          ["Java Development", "/service/app"],
+                          ["Flutter App Development", "/service/app/flutter"],
+                          ["Android App Development", "/service/app/android"],
+                          ["iOS App Development", "/service/app/ios"],
+                          ["React Native", "/service/app/react-native"],
+                          ["Machine Learning", "/service/app/machine-learning"],
+                          ["Java Development", "/service/app/java"],
                         ].map(([label, href]) => (
                           <li key={label}>
                             <Link href={href} className="block text-sm xl:text-base font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
@@ -151,15 +151,15 @@ export default function Navbar() {
                       <h6 className="mb-4 text-base font-bold text-[#d30d31]">Website Development</h6>
                       <ul className="space-y-4">
                         {[
-                          ["Laravel Development", "/service/web"],
-                          ["WordPress Development", "/service/web"],
-                          ["Shopify Development", "/service/web"],
-                          ["Python Web Development", "/service/web"],
-                          ["React.js Development", "/service/web"],
-                          ["PHP Development", "/service/web"],
-                          ["DOT NET Development", "/service/web"],
-                          ["MERN Stack Development", "/service/web"],
-                          ["Vue.js Development", "/service/web"],
+                          ["Laravel Development", "/service/web/laravel"],
+                          ["WordPress Development", "/service/web/wordpress"],
+                          ["Shopify Development", "/service/web/shopify"],
+                          ["Python Web Development", "/service/web/python"],
+                          ["React.js Development", "/service/web/react"],
+                          ["PHP Development", "/service/web/php"],
+                          ["DOT NET Development", "/service/web/dotnet"],
+                          ["MERN Stack Development", "/service/web/mern"],
+                          ["Vue.js Development", "/service/web/vue"],
                         ].map(([label, href]) => (
                           <li key={label}>
                             <Link href={href} className="block text-sm xl:text-base font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
@@ -175,9 +175,9 @@ export default function Navbar() {
                       <h6 className="mb-4 text-base font-bold text-[#d30d31]">UI/UX Design</h6>
                       <ul className="space-y-4">
                         {[
-                          ["Website Design", "/service/ui-ux"],
-                          ["Application Design", "/service/ui-ux"],
-                          ["Responsive Design", "/service/ui-ux"],
+                          ["Website Design", "/service/ui-ux/website-design"],
+                          ["Application Design", "/service/ui-ux/application-design"],
+                          ["Responsive Design", "/service/ui-ux/responsive-design"],
                         ].map(([label, href]) => (
                           <li key={label}>
                             <Link href={href} className="block text-sm xl:text-base font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
@@ -242,7 +242,7 @@ export default function Navbar() {
                               <span className="text-sm xl:text-base font-bold leading-5 text-white">{item.name}</span>
                             </div>
                             <p className="text-xs leading-5 text-white">
-                              Innovative solutions for growing businesses in tech and services.
+                              {item.desc}
                             </p>
                           </div>
                         </div>

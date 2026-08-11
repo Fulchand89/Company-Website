@@ -21,72 +21,75 @@ import IndustryDetailPage from "@/components/IndustryDetailPage";
 
 const solutions = [
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/icon/people.png",
     title: "Social Networking Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Build engaging platforms that connect people and communities.",
   },
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/icon/link.png",
     title: "Community & Forum Builder",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Create interactive communities and discussion platforms.",
   },
   {
-    img: "/assets/images/industry/restaurant2.png",
+    img: "/assets/images/icon/hash.png",
     title: "Content Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Create, manage, and publish digital content with ease.",
   },
   {
-    img: "/assets/images/industry/restaurant3.png",
+    img: "/assets/images/icon/twitter.png",
     title: "Live Streaming Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Deliver engaging live video experiences to your audience.",
   },
   {
-    img: "/assets/images/industry/restaurant4.png",
+    img: "/assets/images/icon/graph.png",
     title: "Social Media Analytics",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Track social performance and audience engagement easily.",
   },
   {
-    img: "/assets/images/industry/restaurant5.png",
+    img: "/assets/images/icon/linkdin.png",
     title: "AI-Powered Content Moderation",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Use AI to monitor and manage online content effectively.",
   },
   {
-    img: "/assets/images/industry/restaurant6.png",
+    img: "/assets/images/icon/instagram.png",
     title: "Influencer Marketing Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Connect brands with influencers and manage campaigns.",
   },
   {
-    img: "/assets/images/industry/restaurant7.png",
+    img: "/assets/images/icon/facebook.png",
     title: "Social Commerce Integration",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Turn social platforms into powerful sales channels.",
   },
   {
-    img: "/assets/images/industry/restaurant8.png",
+    img: "/assets/images/icon/call.png",
     title: "Messaging & Notification System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Enable fast messaging and real-time user notifications.",
   },
 ];
-
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "What technologies do you use to build real-time social media features?",
+    a: "We use WebSockets, Socket.IO, and serverless event-driven architecture to power real-time features like live feeds, instant messaging, notifications, story updates, and live streaming with sub-second latency.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your platform remains safe and high-performing.",
+    q: "Can you build a platform with live streaming and video sharing?",
+    a: "Yes. We integrate live streaming using Agora, WebRTC, or AWS IVS, supporting broadcasts with real-time reactions, comments, viewer counts, recording, and replay functionality for your community platform.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "How do you handle content moderation at scale?",
+    a: "We implement AI-powered content moderation using image recognition, NLP-based text analysis, and automated flagging for hate speech, NSFW content, and spam — combined with human review workflows for edge cases.",
   },
   {
-    q: "Can you build a custom social media platform with real-time features?",
-    a: "Absolutely! We build custom social media platforms with real-time messaging, live streaming, content feeds, and seamless third-party API integrations.",
+    q: "Can you build an influencer marketplace within the platform?",
+    a: "Absolutely. We build creator monetization tools including tipping, paid subscriptions, brand deal management, performance analytics for influencers, and sponsored content workflows integrated directly into the platform.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "How do you ensure platform scalability as user numbers grow?",
+    a: "We architect social platforms on microservices with horizontal auto-scaling, CDN-distributed media delivery, Redis caching for feeds, and sharded databases — designed to handle millions of concurrent users.",
+  },
+  {
+    q: "Can you build privacy controls and user data management features?",
+    a: "Yes. We implement granular privacy settings, GDPR-compliant data export and deletion flows, end-to-end encrypted messaging, two-factor authentication, and transparent data usage policies for your users.",
   },
 ];
 
@@ -96,6 +99,7 @@ export default function SocialMediaPlatformPage() {
       title="Social Media Platform"
       breadcrumb="Social Media Platform"
       description="We design and develop powerful, scalable social media platforms that connect communities, drive engagement, and grow your digital presence. From social networking apps to live streaming platforms — we deliver end-to-end social media solutions tailored to your vision."
+      heroImage="/assets/images/industry/I06.png"
       solutionTitle="Social Media Platform"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable social media solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

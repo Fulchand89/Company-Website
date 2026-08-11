@@ -24,6 +24,99 @@ export function slugify(text) {
     .replace(/-+$/, ""); // Trim - from end
 }
 
+export const CORE_UPDATE_2025_HTML = `
+<h2>Key Changes in the 2025 Core Update</h2>
+
+<div class="blog-table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Key Changes &amp; Highlights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Higher weight on user intent matching</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>AI-generated content under stricter quality checks</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Faster-loading, mobile-first websites ranking higher</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Increased penalties for spammy backlinks and keyword stuffing</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote>
+  <h4>Pro Tip</h4>
+  <p>Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+
+<div class="blog-table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Action Steps to Adapt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Publish long-form, authoritative content</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Ensure mobile speed &amp; Core Web Vitals are optimized</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Invest in high-quality backlinks instead of quantity</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Leverage structured data &amp; schema markup</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`;
+
+export function inject2025CoreUpdateIfNeeded(contentHtml) {
+  if (!contentHtml) return CORE_UPDATE_2025_HTML;
+  if (contentHtml.includes("Key Changes in the 2025 Core Update") && contentHtml.includes("blog-table-wrapper")) {
+    return contentHtml;
+  }
+  // Replace old version if present
+  if (contentHtml.includes("Key Changes in the 2025 Core Update")) {
+    return contentHtml.replace(/<h2[^>]*>Key Changes in the 2025 Core Update<\/h2>[\s\S]*?(?=<h2|$)/i, CORE_UPDATE_2025_HTML + "\n");
+  }
+  const firstParagraphEndIndex = contentHtml.indexOf("</p>");
+  if (firstParagraphEndIndex !== -1) {
+    const insertPos = firstParagraphEndIndex + 4;
+    return contentHtml.slice(0, insertPos) + "\n" + CORE_UPDATE_2025_HTML + "\n" + contentHtml.slice(insertPos);
+  }
+  return contentHtml + "\n" + CORE_UPDATE_2025_HTML;
+}
+
 let schemaInitialized = false;
 
 // Ensure database schema matches target requirements dynamically without overwriting existing data
@@ -116,6 +209,21 @@ export async function ensureSchema() {
 
     // Set existing seed blogs to 'published' so they show on the frontend listing immediately
     await executeQuery("UPDATE blogs SET status = 'published' WHERE status IS NULL OR status = ''");
+
+    // Automatically update existing published blogs in MySQL database so their `content` column has the 2025 Core Update section if missing
+    try {
+      const publishedBlogs = await executeQuery("SELECT id, content FROM blogs WHERE status = 'published'");
+      if (publishedBlogs && publishedBlogs.length > 0) {
+        for (const b of publishedBlogs) {
+          if (b.content && !b.content.includes("Key Changes in the 2025 Core Update")) {
+            const updatedContent = inject2025CoreUpdateIfNeeded(b.content);
+            await executeQuery("UPDATE blogs SET content = ? WHERE id = ?", [updatedContent, b.id]);
+          }
+        }
+      }
+    } catch (updateErr) {
+      console.warn("Auto-update blog content error:", updateErr);
+    }
 
     schemaInitialized = true;
     console.log("Database schema verification for blogs table completed successfully.");
@@ -237,6 +345,7 @@ export const blogService = {
       [blog.id]
     );
     blog.tags = tags || [];
+    blog.content = inject2025CoreUpdateIfNeeded(blog.content);
 
     return blog;
   },

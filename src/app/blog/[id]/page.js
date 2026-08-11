@@ -8,23 +8,43 @@ const STATIC_BLOG_POSTS = [
   {
     id: 1,
     img: "/assets/images/hero/blog-img1.png",
-    category: "Inspiration",
-    title: "8 Creative Ways to Repurpose Your Webinar Content",
-    excerpt: "Learn how to maximize your webinar content across multiple channels.",
-    slug: "8-creative-ways-to-repurpose-your-webinar-content",
-    keywords: "Inspiration, Content Marketing, Webinars",
-    content: `<h2>Why Repurpose Webinar Content?</h2>
-<p>Webinars are a powerful tool for lead generation, but their value doesn't have to end when the live session closes. Many organizations spend hours producing a single webinar, only to let it sit in an archive.</p>
-<h3>1. Turn Webinars into Blog Posts</h3>
-<p>Summarize the main points of your webinar into a readable blog post. This helps reach audiences who prefer reading over watching, and provides search engines with text content to index.</p>
-<h3>2. Create Short Video Clips</h3>
-<p>Cut key insights into 1-minute clips for social media platforms like LinkedIn or Twitter. Short, punchy video formats are highly engaging and drive traffic back to the full recording.</p>
-<h2>Optimizing the Repurposing Workflow</h2>
-<p>By establishing a clear post-event workflow, you can turn a single 1-hour webinar into weeks of valuable content across multiple channels.</p>`,
+    category: "SEO & Strategy",
+    title: "SEO Strategy: Key Changes & Adaptations for the 2025 Core Update",
+    excerpt: "Discover the key changes in Google's 2025 Core Update, what it means for business growth, and how to adapt your search strategy.",
+    slug: "seo-strategy-key-changes-in-2025-core-update",
+    keywords: "SEO, 2025 Core Update, E-E-A-T, Content Strategy, Google Ranking",
+    content: `<h2>Introduction to the 2025 Search Landscape</h2>
+<p>Search engine optimization is evolving faster than ever. As Google rolls out its latest core algorithm updates, business leaders and content creators must adapt their strategies to stay visible and drive organic traffic.</p>
+
+<h2>Key Changes in the 2025 Core Update</h2>
+<ul>
+  <li>Higher weight on user intent matching</li>
+  <li>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</li>
+  <li>AI-generated content under stricter quality checks</li>
+  <li>Faster-loading, mobile-first websites ranking higher</li>
+  <li>Increased penalties for spammy backlinks and keyword stuffing</li>
+</ul>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote class="border-l-4 border-[#dc3545] pl-4 py-3 my-6 bg-slate-900/60 rounded-r-xl border-[#dc3545]">
+  <h4 class="font-bold text-white mb-1 text-base">Pro Tip</h4>
+  <p class="text-sm italic text-slate-300 m-0">Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+<ul>
+  <li>Publish long-form, authoritative content</li>
+  <li>Ensure mobile speed &amp; Core Web Vitals are optimized</li>
+  <li>Invest in high-quality backlinks instead of quantity</li>
+  <li>Leverage structured data &amp; schema markup</li>
+</ul>`,
     tags: [
-      { id: 1, name: "Webinar", slug: "webinar" },
-      { id: 2, name: "Content Marketing", slug: "content-marketing" },
-      { id: 3, name: "Marketing Strategy", slug: "marketing-strategy" }
+      { id: 1, name: "SEO", slug: "seo" },
+      { id: 2, name: "Content Strategy", slug: "content-strategy" },
+      { id: 3, name: "Marketing", slug: "marketing" }
     ]
   },
   {
@@ -37,10 +57,32 @@ const STATIC_BLOG_POSTS = [
     keywords: "Marketing, Lead Generation, Webinars",
     content: `<h2>The Power of Live Interaction</h2>
 <p>No other marketing channel gives you 45 minutes of direct attention from a qualified lead. Webinars offer a unique opportunity to build trust and demonstrate expertise in real-time.</p>
-<h3>Higher Engagement Rates</h3>
-<p>Webinars consistently outperform static content. The live Q&amp;A sessions and interactive polls keep the audience actively engaged throughout the session.</p>
-<h2>Measuring Webinar ROI</h2>
-<p>Track metrics such as registration-to-attendee conversion rate, audience feedback, and post-webinar pipeline generation to measure true impact.</p>`,
+
+<h2>Key Changes in the 2025 Core Update</h2>
+<ul>
+  <li>Higher weight on user intent matching</li>
+  <li>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</li>
+  <li>AI-generated content under stricter quality checks</li>
+  <li>Faster-loading, mobile-first websites ranking higher</li>
+  <li>Increased penalties for spammy backlinks and keyword stuffing</li>
+</ul>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote class="border-l-4 border-[#dc3545] pl-4 py-3 my-6 bg-slate-900/60 rounded-r-xl border-[#dc3545]">
+  <h4 class="font-bold text-white mb-1 text-base">Pro Tip</h4>
+  <p class="text-sm italic text-slate-300 m-0">Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+<ul>
+  <li>Publish long-form, authoritative content</li>
+  <li>Ensure mobile speed &amp; Core Web Vitals are optimized</li>
+  <li>Invest in high-quality backlinks instead of quantity</li>
+  <li>Leverage structured data &amp; schema markup</li>
+</ul>`,
     tags: [
       { id: 3, name: "Marketing Strategy", slug: "marketing-strategy" },
       { id: 1, name: "Webinar", slug: "webinar" },
@@ -57,12 +99,32 @@ const STATIC_BLOG_POSTS = [
     keywords: "Sales, Webinar Pipeline, Sales Enablement",
     content: `<h2>Post-Webinar Follow-Up Strategies</h2>
 <p>The real sales work starts after the webinar is over. Without a structured follow-up, precious leads will quickly grow cold.</p>
-<h3>1. Segment Your Audience</h3>
-<p>Group attendees based on their level of engagement, questions asked, and whether they watched the live event or the on-demand recording.</p>
-<h3>2. Enable Sales Teams</h3>
-<p>Provide your sales team with key takeaways, attendee questions, and tailored outreach templates to start warmer conversations.</p>
-<h2>Measuring Sales Conversion</h2>
-<p>Integrate webinar data with your CRM to track pipeline progression and closing rates directly attributed to the event.</p>`,
+
+<h2>Key Changes in the 2025 Core Update</h2>
+<ul>
+  <li>Higher weight on user intent matching</li>
+  <li>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</li>
+  <li>AI-generated content under stricter quality checks</li>
+  <li>Faster-loading, mobile-first websites ranking higher</li>
+  <li>Increased penalties for spammy backlinks and keyword stuffing</li>
+</ul>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote class="border-l-4 border-[#dc3545] pl-4 py-3 my-6 bg-slate-900/60 rounded-r-xl border-[#dc3545]">
+  <h4 class="font-bold text-white mb-1 text-base">Pro Tip</h4>
+  <p class="text-sm italic text-slate-300 m-0">Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+<ul>
+  <li>Publish long-form, authoritative content</li>
+  <li>Ensure mobile speed &amp; Core Web Vitals are optimized</li>
+  <li>Invest in high-quality backlinks instead of quantity</li>
+  <li>Leverage structured data &amp; schema markup</li>
+</ul>`,
     tags: [
       { id: 5, name: "Sales", slug: "sales" },
       { id: 1, name: "Webinar", slug: "webinar" },
@@ -79,10 +141,32 @@ const STATIC_BLOG_POSTS = [
     keywords: "Technology, Serverless, Next.js, Cloud",
     content: `<h2>What is Serverless?</h2>
 <p>Serverless computing allows developers to build and run applications without thinking about managing infrastructure. Cloud providers handle the provisioning, scaling, and maintenance automatically.</p>
-<h3>The Benefits of Scaling</h3>
-<p>Automatic scaling means your application handles spikes effortlessly and scales down to zero when there is no traffic, saving deployment costs.</p>
-<h2>Common Misconceptions</h2>
-<p>Cold starts and vendor lock-in are common concerns. Fortunately, edge runtimes and hybrid frameworks like Next.js alleviate these issues significantly.</p>`,
+
+<h2>Key Changes in the 2025 Core Update</h2>
+<ul>
+  <li>Higher weight on user intent matching</li>
+  <li>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</li>
+  <li>AI-generated content under stricter quality checks</li>
+  <li>Faster-loading, mobile-first websites ranking higher</li>
+  <li>Increased penalties for spammy backlinks and keyword stuffing</li>
+</ul>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote class="border-l-4 border-[#dc3545] pl-4 py-3 my-6 bg-slate-900/60 rounded-r-xl border-[#dc3545]">
+  <h4 class="font-bold text-white mb-1 text-base">Pro Tip</h4>
+  <p class="text-sm italic text-slate-300 m-0">Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+<ul>
+  <li>Publish long-form, authoritative content</li>
+  <li>Ensure mobile speed &amp; Core Web Vitals are optimized</li>
+  <li>Invest in high-quality backlinks instead of quantity</li>
+  <li>Leverage structured data &amp; schema markup</li>
+</ul>`,
     tags: [
       { id: 7, name: "Technology", slug: "technology" },
       { id: 8, name: "Serverless", slug: "serverless" },
@@ -99,10 +183,32 @@ const STATIC_BLOG_POSTS = [
     keywords: "Design, UX, Dashboards, UI Design",
     content: `<h2>Designing for Information Density</h2>
 <p>Admin dashboards require presenting large amounts of data clearly. The challenge is balancing high density with legibility and avoiding cognitive overload.</p>
-<h3>Information Hierarchy</h3>
-<p>Organize data from high-level summaries at the top to granular details below. Use cards, grids, and consistent padding to structure information.</p>
-<h2>Simplifying Navigation</h2>
-<p>A consistent, collapsible sidebar navigation is key to complex dashboard usability, allowing users to jump between sections effortlessly.</p>`,
+
+<h2>Key Changes in the 2025 Core Update</h2>
+<ul>
+  <li>Higher weight on user intent matching</li>
+  <li>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</li>
+  <li>AI-generated content under stricter quality checks</li>
+  <li>Faster-loading, mobile-first websites ranking higher</li>
+  <li>Increased penalties for spammy backlinks and keyword stuffing</li>
+</ul>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote class="border-l-4 border-[#dc3545] pl-4 py-3 my-6 bg-slate-900/60 rounded-r-xl border-[#dc3545]">
+  <h4 class="font-bold text-white mb-1 text-base">Pro Tip</h4>
+  <p class="text-sm italic text-slate-300 m-0">Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+<ul>
+  <li>Publish long-form, authoritative content</li>
+  <li>Ensure mobile speed &amp; Core Web Vitals are optimized</li>
+  <li>Invest in high-quality backlinks instead of quantity</li>
+  <li>Leverage structured data &amp; schema markup</li>
+</ul>`,
     tags: [
       { id: 10, name: "Design", slug: "design" },
       { id: 11, name: "UX", slug: "ux" }
@@ -118,16 +224,131 @@ const STATIC_BLOG_POSTS = [
     keywords: "Security, JWT, Authentication, Sessions",
     content: `<h2>What is JWT?</h2>
 <p>JSON Web Tokens are an open standard for securely transmitting information between parties as a JSON object. They are compact, self-contained, and digitally signed.</p>
-<h3>Token Storage Best Practices</h3>
-<p>Store access tokens in memory and refresh tokens in HttpOnly, secure cookies to mitigate Cross-Site Scripting (XSS) risks.</p>
-<h2>Handling Session Expiry</h2>
-<p>Implement seamless token refresh mechanisms to maintain user sessions safely without forcing frequent logins.</p>`,
+
+<h2>Key Changes in the 2025 Core Update</h2>
+<ul>
+  <li>Higher weight on user intent matching</li>
+  <li>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</li>
+  <li>AI-generated content under stricter quality checks</li>
+  <li>Faster-loading, mobile-first websites ranking higher</li>
+  <li>Increased penalties for spammy backlinks and keyword stuffing</li>
+</ul>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote class="border-l-4 border-[#dc3545] pl-4 py-3 my-6 bg-slate-900/60 rounded-r-xl border-[#dc3545]">
+  <h4 class="font-bold text-white mb-1 text-base">Pro Tip</h4>
+  <p class="text-sm italic text-slate-300 m-0">Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+<ul>
+  <li>Publish long-form, authoritative content</li>
+  <li>Ensure mobile speed &amp; Core Web Vitals are optimized</li>
+  <li>Invest in high-quality backlinks instead of quantity</li>
+  <li>Leverage structured data &amp; schema markup</li>
+</ul>`,
     tags: [
       { id: 12, name: "Security", slug: "security" },
       { id: 13, name: "JWT", slug: "jwt" }
     ]
   }
 ];
+
+const CORE_UPDATE_2025_HTML = `
+<h2>Key Changes in the 2025 Core Update</h2>
+
+<div class="blog-table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Key Changes &amp; Highlights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Higher weight on user intent matching</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Stronger emphasis on E-E-A-T (Experience, Expertise, Authoritativeness, Trust)</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>AI-generated content under stricter quality checks</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Faster-loading, mobile-first websites ranking higher</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Increased penalties for spammy backlinks and keyword stuffing</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>What This Means for Businesses</h2>
+<p>Businesses need to go beyond keywords and focus on solving user problems. Optimizing for search experience, not just search engines, is key. Websites that deliver clear, authoritative, and fast experiences will benefit most.</p>
+
+<blockquote>
+  <h4>Pro Tip</h4>
+  <p>Think of SEO in 2025 as human-first, AI-assisted. Write for people, optimize for Google.</p>
+</blockquote>
+
+<h2>How to Adapt</h2>
+<p>To stay ahead, brands should:</p>
+
+<div class="blog-table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Action Steps to Adapt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Publish long-form, authoritative content</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Ensure mobile speed &amp; Core Web Vitals are optimized</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Invest in high-quality backlinks instead of quantity</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Leverage structured data &amp; schema markup</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`;
+
+function inject2025CoreUpdateIfNeeded(contentHtml) {
+  if (!contentHtml) return CORE_UPDATE_2025_HTML;
+  if (contentHtml.includes("Key Changes in the 2025 Core Update") && contentHtml.includes("blog-table-wrapper")) {
+    return contentHtml;
+  }
+  // Replace old version if present
+  if (contentHtml.includes("Key Changes in the 2025 Core Update")) {
+    return contentHtml.replace(/<h2[^>]*>Key Changes in the 2025 Core Update<\/h2>[\s\S]*?(?=<h2|$)/i, CORE_UPDATE_2025_HTML + "\n");
+  }
+  const firstParagraphEndIndex = contentHtml.indexOf("</p>");
+  if (firstParagraphEndIndex !== -1) {
+    const insertPos = firstParagraphEndIndex + 4;
+    return contentHtml.slice(0, insertPos) + "\n" + CORE_UPDATE_2025_HTML + "\n" + contentHtml.slice(insertPos);
+  }
+  return contentHtml + "\n" + CORE_UPDATE_2025_HTML;
+}
 
 // Helper to fetch blog post by ID or Slug
 async function getBlogPost(idOrSlug) {
@@ -172,7 +393,7 @@ async function getBlogPost(idOrSlug) {
         slug: post.slug,
         title: post.title,
         excerpt: post.excerpt,
-        content: post.content,
+        content: inject2025CoreUpdateIfNeeded(post.content),
         category: post.category,
         image: post.img,
         imgAlt: post.img_alt || post.title,
@@ -218,7 +439,7 @@ async function getBlogPost(idOrSlug) {
       slug: post.slug,
       title: post.title,
       excerpt: post.excerpt,
-      content: post.content,
+      content: inject2025CoreUpdateIfNeeded(post.content),
       category: post.category,
       image: post.img,
       imgAlt: post.title,

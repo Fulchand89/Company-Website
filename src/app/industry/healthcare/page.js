@@ -21,72 +21,75 @@ import IndustryDetailPage from "@/components/IndustryDetailPage";
 
 const solutions = [
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/industry/icons/healthcare-1.svg",
     title: "Hospital Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Manage hospital operations with ease and efficiency.",
   },
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/industry/icons/healthcare-2.svg",
     title: "Telemedicine Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Connect patients with doctors through digital consultations.",
   },
   {
-    img: "/assets/images/industry/restaurant2.png",
+    img: "/assets/images/industry/icons/healthcare-3.svg",
     title: "Digital Health Records (EHR)",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Securely manage and access digital patient health records.",
   },
   {
-    img: "/assets/images/industry/restaurant3.png",
+    img: "/assets/images/industry/icons/healthcare-4.svg",
     title: "Online Appointment Booking",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Simplify doctor appointments with easy online booking.",
   },
   {
-    img: "/assets/images/industry/restaurant4.png",
+    img: "/assets/images/industry/icons/healthcare-5.svg",
     title: "Pharmacy Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Streamline pharmacy inventory, orders, and operations.",
   },
   {
-    img: "/assets/images/industry/restaurant5.png",
+    img: "/assets/images/industry/icons/healthcare-6.svg",
     title: "AI-Powered Diagnostics",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Use AI technology for faster and smarter diagnostics.",
   },
   {
-    img: "/assets/images/industry/restaurant6.png",
+    img: "/assets/images/industry/icons/healthcare-7.svg",
     title: "Patient Monitoring & IoT",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Monitor patient health with connected IoT solutions.",
   },
   {
-    img: "/assets/images/industry/restaurant7.png",
+    img: "/assets/images/industry/icons/healthcare-8.svg",
     title: "Healthcare Analytics Dashboard",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Track healthcare data with powerful analytics dashboards.",
   },
   {
-    img: "/assets/images/industry/restaurant8.png",
+    img: "/assets/images/industry/icons/healthcare-9.svg",
     title: "Medical Billing & Claims",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Simplify medical billing and insurance claim management.",
   },
 ];
-
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "Are your healthcare platforms HIPAA and HL7 compliant?",
+    a: "Yes. Every healthcare solution we build follows HIPAA, HL7, and FHIR compliance standards. We implement end-to-end encryption, role-based access control, audit trails, and secure data storage to protect patient information.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your platform remains safe and HIPAA-compliant.",
+    q: "Can you build a telemedicine platform with video consultations?",
+    a: "Absolutely. We develop full-featured telemedicine platforms with HD video calls, online appointment scheduling, e-prescriptions, digital health records, and secure patient-doctor messaging.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with healthcare data protection standards.",
+    q: "What is an EHR system and can you build one for our hospital?",
+    a: "An Electronic Health Record (EHR) system digitizes patient medical histories, diagnoses, medications, lab results, and treatment plans. We build custom EHR systems tailored to hospitals, clinics, and multi-specialty practices.",
   },
   {
-    q: "Can you build a telemedicine or patient portal for our clinic?",
-    a: "Absolutely! We build custom healthcare platforms with appointment systems, video consultations, patient records management, and secure payment integrations.",
+    q: "Can you integrate your system with existing hospital management software?",
+    a: "Yes. We integrate with existing HMS, lab information systems, pharmacy management tools, and third-party medical device APIs using HL7/FHIR standards to ensure seamless data exchange across all systems.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional compliance requirements.",
+    q: "Do you build patient-facing mobile apps for healthcare?",
+    a: "Yes. We build iOS and Android patient apps for appointment booking, teleconsultation, medication reminders, health tracking, lab report access, and real-time notifications — all with strong data security.",
+  },
+  {
+    q: "How do you handle data security for sensitive patient records?",
+    a: "We implement AES-256 encryption, two-factor authentication, role-based permissions, and regular security audits. All data is stored on HIPAA-compliant cloud infrastructure with automated backups and disaster recovery.",
   },
 ];
 
@@ -96,6 +99,7 @@ export default function HealthcarePage() {
       title="Healthcare"
       breadcrumb="Healthcare"
       description="We design and develop secure, scalable, and HIPAA-compliant healthcare solutions that transform patient care, streamline hospital operations, and digitize medical services. From telemedicine platforms to AI diagnostics — we deliver end-to-end healthcare technology tailored to your needs."
+      heroImage="/assets/images/industry/I01.png"
       solutionTitle="Healthcare"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable healthcare solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

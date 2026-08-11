@@ -160,3 +160,106 @@ aside nav::-webkit-scrollbar {
   transform: scale(1.1);
   filter: brightness(0) invert(1);
 }
+
+/* Blog Rich Content Styling */
+.blog-rich-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.blog-rich-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-rich-content p {
+  color: #cbd5e1;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.blog-rich-content ul,
+.blog-rich-content ol {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+  color: #cbd5e1;
+}
+
+.blog-rich-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.blog-rich-content .blog-table-wrapper {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+}
+
+.blog-rich-content table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  background-color: #020617;
+  font-size: 0.875rem;
+}
+
+.blog-rich-content table th {
+  padding: 0.875rem 1rem;
+  background-color: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.blog-rich-content table th:first-child,
+.blog-rich-content table td:first-child {
+  color: #dc3545;
+  font-weight: 700;
+  text-align: center;
+  width: 3.5rem;
+}
+
+.blog-rich-content table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.blog-rich-content table tr:hover td {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+.blog-rich-content blockquote {
+  border-left: 4px solid #dc3545;
+  padding: 0.75rem 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  background-color: rgba(15, 23, 42, 0.6);
+  border-top-right-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+.blog-rich-content blockquote h4 {
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.blog-rich-content blockquote p {
+  color: #cbd5e1;
+  font-style: italic;
+  font-size: 0.875rem;
+  margin: 0;
+}

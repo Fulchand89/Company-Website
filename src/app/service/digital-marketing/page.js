@@ -5,65 +5,65 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 
 /* ─────────────────────────────────────────────
-   How SEO Work Steps (7 items grid: 4 top + 3 bottom)
-───────────────────────────────────────────── */
+   How Digital Marketing Works Steps (7 items)
+   ───────────────────────────────────────────── */
 const workSteps = [
   {
     icon: "👤",
     title: "Client Consultation",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions customized to your unique business requirements.",
+    desc: "We consult with your team to review demographic metrics, conversion gaps, and specific brand positioning requirements.",
   },
   {
     icon: "🔍",
-    title: "SEO Audit",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions customized to your unique business requirements.",
+    title: "Competitor Audit",
+    desc: "We inspect your direct competitors' search authority, ranking gaps, and ad creative formats to discover opportunities.",
   },
   {
     icon: "📊",
-    title: "Competitor Analysis",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions customized to your unique business requirements.",
+    title: "Channel Planning",
+    desc: "We outline custom campaign calendars across search terms, email templates, and active social media channels.",
   },
   {
     icon: "🎯",
-    title: "Keyword Research",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions customized to your unique business requirements.",
+    title: "Content Creative",
+    desc: "We produce engaging copy hooks, ad graphics, and high-impact visual banners tailored for each target platform.",
   },
   {
     icon: "⚙️",
-    title: "On-Page SEO",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions customized to your unique business requirements.",
-  },
-  {
-    icon: "🔗",
-    title: "Link Building",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions customized to your unique business requirements.",
+    title: "Campaign Setup",
+    desc: "We configure optimized ad accounts, tracking pixels, remarketing parameters, and custom target audiences.",
   },
   {
     icon: "📈",
-    title: "SEO Analytics",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions customized to your unique business requirements.",
+    title: "Performance Tuning",
+    desc: "We run continuous A/B tests on landing pages, text variations, and bids to lower acquisition cost and raise CTR.",
+  },
+  {
+    icon: "📊",
+    title: "Analytics Review",
+    desc: "We compile transparent monthly growth dashboards detailing leads, conversions, and returns on ad spend.",
   },
 ];
 
 /* ─────────────────────────────────────────────
    Key Features / Benefits
-───────────────────────────────────────────── */
+   ───────────────────────────────────────────── */
 const features = [
-  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
-  "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+  "Unified Multi-Channel Promotion Strategy Development",
+  "Deep Target Audience Demographics & Behavioral Analysis",
+  "Performance Campaign Setup with High ROAS Focus",
+  "Conversion-Rate-Optimized Landing Page Design Guidance",
+  "High-Engagement Social Creative Assets and Copywriting",
+  "Advanced Search Engine Visibility & Local Map Listings",
+  "Transparent Custom Performance Tracking & Analytics Dashboards",
+  "High-Intent Lead Acquisition & Conversion Funnel Setup",
+  "Dynamic Remarks Retargeting & Custom Audiences Configuration",
+  "Detailed Search Audit & Web Authority Planning",
 ];
 
 /* ─────────────────────────────────────────────
    Blogs Section Cards
-───────────────────────────────────────────── */
+   ───────────────────────────────────────────── */
 const STATIC_BLOGS = [
   {
     img: "/assets/images/hero/blog-img1.png",
@@ -84,33 +84,33 @@ const STATIC_BLOGS = [
 
 /* ─────────────────────────────────────────────
    FAQs
-───────────────────────────────────────────── */
+   ───────────────────────────────────────────── */
 const faqs = [
   {
-    q: "what's your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "What services are included in your full-scale marketing package?",
+    a: "Our packages coordinate multiple conversion vectors: search engine optimization, Google Ads (PPC), Facebook/Instagram ads, custom copywriting, audience remarketing, and visual banner design.",
   },
   {
-    q: "how does gupta tech web handle security, and what ongoing support is provided?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your website remains safe and high-performing.",
+    q: "How do you define the success of a marketing campaign?",
+    a: "We map success using concrete KPIs: cost per acquisition (CPA), return on ad spend (ROAS), click-through rates (CTR), monthly organic impressions, and overall sales conversions.",
   },
   {
-    q: "privacy policies, terms and conditions, etc., how does gupta tech web service clarify to user information about these type of privacy issue?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "Do you provide custom analytics reporting?",
+    a: "Yes. Every client receives a custom monthly performance dashboard showing where traffic originated, which ads converted, search query ranking trends, and budget spending details.",
   },
   {
-    q: "i run a restaurant and I'm looking for a website that can handle reservations and online orders, can gupta tech web services help with this?",
-    a: "Absolutely! We build custom restaurant websites with reservation systems, online ordering, and seamless payment gateway integrations.",
+    q: "Can digital marketing improve foot traffic for a local store?",
+    a: "Yes. By optimizing your Google Business listing, establishing local directory citations, and deploying location-targeted ads, we drive calls and foot traffic from nearby buyers.",
   },
   {
-    q: "Can I request a specific location for a",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "How do we allocate advertising budget across platforms?",
+    a: "We review your audience demographics to identify where your target buyers spend most of their time (e.g., search queries vs. social grids) and balance the budget accordingly.",
   },
 ];
 
 /* ─────────────────────────────────────────────
    FAQ Accordion Item
-───────────────────────────────────────────── */
+   ───────────────────────────────────────────── */
 function FaqItem({ faq }) {
   const [open, setOpen] = useState(false);
   return (
@@ -145,8 +145,8 @@ function FaqItem({ faq }) {
 }
 
 /* ─────────────────────────────────────────────
-   Page Component (Digital Marketing / SEO Page - Exact Match 3rd Screenshot)
-───────────────────────────────────────────── */
+   Page Component
+   ───────────────────────────────────────────── */
 export default function DigitalMarketingPage() {
   const [blogs, setBlogs] = useState(STATIC_BLOGS);
 
@@ -178,12 +178,10 @@ export default function DigitalMarketingPage() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight tracking-tight">
-            No.#1 SEO Company in Indore
-            <br />
-            Rank your website on Google
+            Digital Marketing &amp; Brand Growth
           </h1>
           <p className="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-3xl mx-auto font-normal">
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.
+            In the modern digital landscape, your audience is active across multiple networks, search platforms, and content hubs. At Gupta Tech Web, we deploy comprehensive, data-driven digital marketing campaigns that capture interest, generate high-quality leads, and expand your brand presence.
           </p>
         </div>
       </section>
@@ -196,7 +194,7 @@ export default function DigitalMarketingPage() {
             <div className="flex justify-center">
               <Image
                 src="/assets/images/service/seo2.png"
-                alt="Our Approach to Search Engine Optimization Strategies"
+                alt="Our Strategy for Accelerating Brand Impact Online"
                 width={550}
                 height={350}
                 className="w-full h-auto rounded-2xl object-cover"
@@ -204,22 +202,22 @@ export default function DigitalMarketingPage() {
             </div>
             <div>
               <h2 className="text-2xl md:text-3xl font-extrabold text-[#111827] mb-6 leading-tight">
-                Our Approach to <span className="text-[#b30d29]">Search Engine Optimization</span> Strategies
+                Our Strategy for <span className="text-[#b30d29]">Accelerating Brand Impact</span> Online
               </h2>
               <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing.
+                Digital marketing is where your customers discover, engage, and connect with your brand—and Gupta Tech Web helps your business build a strong digital presence that drives meaningful results.
               </p>
               <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing.
+                As a leading digital marketing agency, we create customized strategies that align with your business goals. From SEO and content marketing to paid advertising and social media campaigns, our experts develop data-driven strategies that attract your audience, generate leads, and inspire action.
               </p>
             </div>
           </div>
 
-          {/* Bottom Row: Key Features Bullet Points & SEO Benefits Circle Diagram */}
+          {/* Bottom Row: Key Features Bullet Points & Diagram */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-2xl font-extrabold text-[#111827] mb-6">
-                Key Features/Benefits
+                Key Marketing Offerings
               </h3>
               <ul className="space-y-3 text-gray-600 text-xs sm:text-sm leading-relaxed">
                 {features.map((f, i) => (
@@ -232,8 +230,8 @@ export default function DigitalMarketingPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce3.png"
-                alt="Benefits of SEO Diagram"
+                src="/assets/images/service/sseo1.png"
+                alt="Benefits of Marketing Diagram"
                 width={520}
                 height={420}
                 className="w-full h-auto object-contain"
@@ -243,14 +241,14 @@ export default function DigitalMarketingPage() {
         </div>
       </section>
 
-      {/* ══════════════ 3. HOW SEO WORK ══════════════ */}
+      {/* ══════════════ 3. HOW IT WORKS ══════════════ */}
       <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-extrabold">
-            How <span className="text-[#b30d29]">SEO</span> Work
+            How Our <span className="text-[#b30d29]">Digital Marketing</span> Works
           </h2>
           <p className="text-gray-400 mt-4 max-w-3xl mx-auto text-xs sm:text-sm leading-relaxed">
-            We combine strategy, technology, and innovation to deliver scalable eCommerce solutions. By leveraging industry-leading platforms and modern development practices, we create secure, high-speed, and performance-focused online stores customized to your unique business requirements.
+            We map out high-performing customer acquisition journeys across search, paid networks, and organic channels to ensure your brand scales sustainably.
           </p>
         </div>
 
@@ -295,7 +293,7 @@ export default function DigitalMarketingPage() {
         </div>
       </section>
 
-      {/* ══════════════ 4. PROVEN SEO STRATEGIES & AI ASSISTANT ══════════════ */}
+      {/* ══════════════ 4. DIGITAL MARKETING BENEFITS ══════════════ */}
       <section className="bg-white text-black rounded-[36px] mx-4 lg:mx-8 py-16 px-6 lg:px-16 my-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -303,37 +301,37 @@ export default function DigitalMarketingPage() {
             <div className="space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-[#111827] mb-2">
-                  Proven SEO Strategies
+                  Increased Online Reach
                 </h3>
                 <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias necessitatibus, nemo al repellendus optio debitis, iure eius exercipturi illum sint est, doloribus quia neque quos!
+                  Strengthen your online presence and make your brand visible across search engines, social media, and other digital platforms.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-xl font-bold text-[#111827] mb-2">
-                  Higher ROI
+                  Data-Driven ROI
                 </h3>
                 <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum ab laes, aspeirorers, molestias a at voluptatum tenetur corporis quidem voluptatibus impedit animi eaque est, dolorum tempore!
+                  Our analytics systems track every lead, click, and conversion, allowing you to maximize marketing budgets and generate a high return on investment.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-xl font-bold text-[#111827] mb-2">
-                  Comprehensive SEO Services
+                  Targeted Conversion Funnels
                 </h3>
                 <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod consectetur quos placeat libero quae amet cum eligendi, maxime delectus, commodi ad! Eos corrupti iure dolores!
+                  Connect with potential customers through targeted campaigns, engaging content, and PPC bidding frameworks optimized specifically for your demographic brackets.
                 </p>
               </div>
             </div>
 
-            {/* Right Image: AI Marketing assistant mockup */}
+            {/* Right Image */}
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/seo2.png"
-                alt="Essential features of our AI Marketing assistant"
+                src="/assets/images/service/seo-bg.png"
+                alt="Digital Marketing Benefits"
                 width={550}
                 height={380}
                 className="w-full h-auto rounded-2xl object-cover border border-gray-100 shadow-sm"
@@ -348,7 +346,7 @@ export default function DigitalMarketingPage() {
         <div className="mb-10">
           <h2 className="text-3xl font-extrabold mb-3">Blog</h2>
           <p className="text-gray-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
-            We take pride in building lasting partnerships through quality work, timely delivery, and transparent communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.
+            We share regular tips, case studies, and insights from our digital marketing research to keep your brand informed and competitive in search ranks and social grids.
           </p>
         </div>
 
@@ -403,13 +401,13 @@ export default function DigitalMarketingPage() {
           <div>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-1">FAQ's</h2>
             <h3 className="text-2xl font-bold text-[#b30d29] mb-3">
-              Have questions ?
+              Have questions?
             </h3>
             <p className="font-semibold text-gray-700 mb-4 text-sm">
               We got answers.
             </p>
             <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-8">
-              Gupta Tech Web specializes in building secure, scalable, and performance-driven eCommerce websites designed to accelerate your business growth and maximize online success.
+              Learn how we plan campaigns, allocate ad spend, build search rankings, and report monthly ROI statistics.
             </p>
             <Link
               href="/contact"
@@ -422,7 +420,7 @@ export default function DigitalMarketingPage() {
           {/* Right Column Accordion */}
           <div className="lg:col-span-2">
             <h5 className="text-[#b30d29] font-semibold mb-6 text-sm">
-              Outsourcing and Resource Supply
+              Digital Marketing Strategies
             </h5>
             {faqs.map((faq, i) => (
               <FaqItem key={i} faq={faq} />

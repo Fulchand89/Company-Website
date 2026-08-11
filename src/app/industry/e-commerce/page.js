@@ -21,72 +21,75 @@ import IndustryDetailPage from "@/components/IndustryDetailPage";
 
 const solutions = [
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/industry/icons/ecommerce-1.svg",
     title: "Custom Online Store",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Build fast and scalable online stores for your business.",
   },
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/industry/icons/ecommerce-2.svg",
     title: "Multi-Vendor Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Manage multiple sellers and products in one platform.",
   },
   {
-    img: "/assets/images/industry/restaurant2.png",
+    img: "/assets/images/industry/icons/ecommerce-3.svg",
     title: "Digital Commerce Solution",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Simplify digital commerce with powerful business solutions.",
   },
   {
-    img: "/assets/images/industry/restaurant3.png",
+    img: "/assets/images/industry/icons/ecommerce-4.svg",
     title: "Online Ordering System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Make online ordering simple, fast, and convenient.",
   },
   {
-    img: "/assets/images/industry/restaurant4.png",
+    img: "/assets/images/industry/icons/ecommerce-5.svg",
     title: "Smart Payment Gateway",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Enable secure and seamless online payments.",
   },
   {
-    img: "/assets/images/industry/restaurant5.png",
+    img: "/assets/images/industry/icons/ecommerce-6.svg",
     title: "AI-Powered Recommendations",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Deliver personalized product recommendations with AI.",
   },
   {
-    img: "/assets/images/industry/restaurant6.png",
+    img: "/assets/images/industry/icons/ecommerce-7.svg",
     title: "Inventory Management",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Track products and inventory with ease and accuracy.",
   },
   {
-    img: "/assets/images/industry/restaurant7.png",
+    img: "/assets/images/industry/icons/ecommerce-8.svg",
     title: "Logistics & Delivery Tech",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Streamline delivery and logistics operations efficiently.",
   },
   {
-    img: "/assets/images/industry/restaurant8.png",
-    title: "Store Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    img: "/assets/images/industry/icons/ecommerce-9.svg",
+    title: "E-commerce Analytics CRM",
+    desc: "Track sales, customers, and business performance easily.",
   },
 ];
-
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "What eCommerce platforms do you build on?",
+    a: "We build custom eCommerce stores from scratch as well as on leading platforms like Shopify, WooCommerce, Magento, and Next.js-based headless commerce. Our recommendation depends on your catalog size, budget, and scalability needs.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your website remains safe and high-performing.",
+    q: "Can you build a multi-vendor marketplace?",
+    a: "Yes. We design and develop multi-vendor platforms where multiple sellers can register, list products, manage orders, and receive payouts — similar to Amazon or Flipkart, tailored to your business model.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "Which payment gateways do you integrate?",
+    a: "We integrate all major payment gateways including Razorpay, Stripe, PayPal, Paytm, CCAvenue, and more. We also support UPI, EMI options, and COD workflows based on your target market.",
   },
   {
-    q: "Can you build a site for reservations and online orders?",
-    a: "Absolutely! We build custom eCommerce websites with reservation systems, online ordering, and seamless payment gateway integrations.",
+    q: "How do you handle inventory management in an eCommerce project?",
+    a: "We build real-time inventory tracking, low-stock alerts, warehouse management, and automated reorder workflows directly into your platform or integrate with existing tools like Unicommerce or Zoho Inventory.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "Will my eCommerce store be mobile-friendly and fast?",
+    a: "Absolutely. All our eCommerce builds are mobile-first, optimized for Core Web Vitals, and load in under 2 seconds — which directly improves SEO rankings and conversion rates.",
+  },
+  {
+    q: "Can you migrate my existing store to a new platform?",
+    a: "Yes. We handle full store migrations including product data, customer records, order history, and SEO URL structures, ensuring zero data loss and minimal downtime during the transition.",
   },
 ];
 
@@ -96,6 +99,7 @@ export default function EcommercePage() {
       title="E-Commerce Solutions"
       breadcrumb="E-Commerce Solutions"
       description="We design and develop powerful, scalable eCommerce platforms that drive sales, improve customer experience, and grow your business online. From startups to enterprises — we deliver end-to-end digital commerce solutions tailored to your needs."
+      heroImage="/assets/images/service/e-commerce2.png"
       solutionTitle="E-Commerce"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable eCommerce solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

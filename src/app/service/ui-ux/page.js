@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useState } from "react";
 
 /* ─────────────────────────────────────────────
-   How Ui Ux Design Work - 4 steps with flow arrows
-───────────────────────────────────────────── */
+   How UI/UX Design Works - 4 steps
+   No generic eCommerce text
+   ───────────────────────────────────────────── */
 const steps = [
   {
     icon: (
@@ -14,8 +15,8 @@ const steps = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
       </svg>
     ),
-    title: "Research & Discovery",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions.",
+    title: "User Research & Discovery",
+    desc: "We define user personas, map customer journeys, and run competitive analysis to align design direction with real-world user behaviors.",
   },
   {
     icon: (
@@ -24,7 +25,7 @@ const steps = [
       </svg>
     ),
     title: "Information Architecture",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions.",
+    desc: "We establish content hierarchy, layout taxonomies, and high-level structural sitemaps to ensure intuitive navigation and clear task pathways.",
   },
   {
     icon: (
@@ -33,7 +34,7 @@ const steps = [
       </svg>
     ),
     title: "UI Design & Prototyping",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions.",
+    desc: "We craft interactive visual layouts, micro-interactions, and high-fidelity Figma components that bring the product visual identity to life.",
   },
   {
     icon: (
@@ -41,56 +42,56 @@ const steps = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
     ),
-    title: "Usability Testing",
-    desc: "We combine strategy, technology, and innovation to deliver scalable eCommerce solutions.",
+    title: "Usability Testing & Hand-off",
+    desc: "We test design flows with real target users to uncover friction, optimize components, and export structured design systems for engineers.",
   },
 ];
 
 /* ─────────────────────────────────────────────
    Key Features / Benefits
-───────────────────────────────────────────── */
+   ───────────────────────────────────────────── */
 const features = [
-  "Comprehensive User Research & Persona Creation",
-  "Wireframing & Interactive Prototyping",
-  "User-Centered Interface Design",
-  "Usability & A/B Testing",
-  "Cross-Platform Accessibility Compliance",
-  "Micro-Interaction & Animation Design",
-  "Brand Identity Integration",
-  "Information Architecture & User Flow Mapping",
-  "Design System Development",
-  "Continuous Iteration based on User Feedback",
+  "In-Depth User Research, Persona & Empathy Mapping",
+  "Low & High-Fidelity Wireframing & Prototyping",
+  "User-Centered, Visual Interface Design",
+  "A/B Layout Testing & Usability Diagnostics",
+  "Cross-Platform Accessibility Compliance (WCAG 2.1)",
+  "Micro-Interaction, Hover State & Animation Design",
+  "Consistent Design System & Style Guide Development",
+  "Information Architecture & Streamlined User Flows",
+  "Modern Vector Assets & Scalable SVG Icon Integration",
+  "Data-Driven Iterative Enhancements post-launch",
 ];
 
 /* ─────────────────────────────────────────────
-   FAQs
-───────────────────────────────────────────── */
+   FAQs - UI/UX General
+   ───────────────────────────────────────────── */
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "Why is professional UI/UX design critical for digital products?",
+    a: "An intuitive UI/UX design keeps users engaged, reduces friction, lowers app uninstall/drop-off rates, and directly improves business conversion metrics. It establishes product credibility from the very first interaction.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your website remains safe and high-performing.",
+    q: "What design systems and tools do you use?",
+    a: "We primarily utilize Figma for UI design, layout wireframes, interactive prototyping, and unified design libraries. We also employ Adobe XD, Illustrator, and Principle to handle micro-animations and custom vector assets.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "How does your team transition design assets to developer teams?",
+    a: "We provide clean, developer-ready Figma links using Dev Mode. Our files include structured styling guides, exportable SVGs/images, typography tokens, grid values, and interactive prototype flows to ensure seamless front-end implementation.",
   },
   {
-    q: "I run a restaurant. Can you build a site for reservations and online orders?",
-    a: "Absolutely! We build custom restaurant websites with reservation systems, online ordering, and seamless payment gateway integrations.",
+    q: "Do you audit and redesign existing platforms?",
+    a: "Yes. We perform UX audits on live websites and applications by evaluating layout heuristics, tracking friction spots, analyzing user reviews, and delivering a updated, high-converting redesigned interface.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "How do you guarantee cross-platform accessibility?",
+    a: "We design with WCAG 2.1 standards in mind. This guarantees high color contrast ratios, distinct focus indicators, appropriate button touch targets, font readability thresholds, and logical keyboard layout flows.",
   },
 ];
 
 /* ─────────────────────────────────────────────
    FAQ Accordion Item
-───────────────────────────────────────────── */
+   ───────────────────────────────────────────── */
 function FaqItem({ faq }) {
   const [open, setOpen] = useState(false);
   return (
@@ -125,8 +126,8 @@ function FaqItem({ faq }) {
 }
 
 /* ─────────────────────────────────────────────
-   Page Component (UI/UX Design Page - Exact Match 2nd Screenshot)
-───────────────────────────────────────────── */
+   Page Component
+   ───────────────────────────────────────────── */
 export default function UiUxDesignPage() {
   return (
     <div className="bg-black text-white font-sans">
@@ -136,21 +137,21 @@ export default function UiUxDesignPage() {
           {/* Left Hero Text */}
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold text-white mb-8 tracking-tight">
-              Website Design
+              UI/UX Design Services
             </h1>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
-              Our UI/UX design services focus on creating intuitive, user-centric interfaces that engage your audience and drive conversions. We blend aesthetics with functionality to deliver exceptional digital experiences.
+              User experience is the vital heartbeat of any digital product. Gupta Tech Web specializes in crafting intuitive user journeys and modern layouts that maximize retention, enhance engagement, and elevate brand credibility.
             </p>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-              From initial wireframing to high-fidelity prototyping, our design process ensures that every interaction feels natural and effortless. Let us transform your vision into a beautiful, functional product that users love.
+              We blend detailed audience research with premium visual systems, transforming conceptual wireframes into interactive prototypes. Our design system approach ensures visual alignment across mobile and web platforms.
             </p>
           </div>
 
-          {/* Right Hero Image (Laptop mockup) */}
+          {/* Right Hero Image */}
           <div className="flex justify-center">
             <Image
-              src="/assets/images/service/e-commerce4.png"
-              alt="Website Design Mockup"
+              src="/assets/images/service/ui-ux1.png"
+              alt="UI/UX Design Mockup"
               width={580}
               height={380}
               className="w-full max-w-xl h-auto object-contain"
@@ -166,14 +167,14 @@ export default function UiUxDesignPage() {
           {/* Top Title & Subtitle */}
           <div className="text-center mb-16 max-w-4xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] mb-4 tracking-tight">
-              How <span className="text-[#b30d29]">Ui Ux Design</span> Work
+              How Our <span className="text-[#b30d29]">UI/UX Process</span> Works
             </h2>
             <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
-              We employ a structured, data-driven design process to ensure every decision enhances the overall user experience and aligns with your business goals.
+              We leverage structural design methodology to map out high-performing user journeys, guaranteeing layouts that satisfy customers and reach milestones.
             </p>
           </div>
 
-          {/* Process Flow Steps with Red/Pink Dashed Connector Lines */}
+          {/* Process Flow Steps */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-20 relative">
             {steps.map((step, i) => (
               <div key={i} className="flex flex-col items-start relative text-left">
@@ -194,7 +195,7 @@ export default function UiUxDesignPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-2xl font-extrabold text-[#111827] mb-6">
-                Key Features/Benefits
+                Core Features & Benefits
               </h3>
               <ul className="space-y-3 text-gray-600 text-xs sm:text-sm leading-relaxed">
                 {features.map((f, i) => (
@@ -207,8 +208,8 @@ export default function UiUxDesignPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce3.png"
-                alt="Website Redesign Benefits Diagram"
+                src="/assets/images/service/ui-ux4.png"
+                alt="UI/UX Core Benefits Diagram"
                 width={520}
                 height={420}
                 className="w-full h-auto object-contain"
@@ -218,24 +219,24 @@ export default function UiUxDesignPage() {
         </div>
       </section>
 
-      {/* ══════════════ 3. WHY WEBSITE DESIGN IS ESSENTIAL FOR BUSINESS GROWTH ══════════════ */}
+      {/* ══════════════ 3. WHY UI/UX DESIGN IS ESSENTIAL FOR BUSINESS GROWTH ══════════════ */}
       <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-6">
-              Why <span className="text-[#b30d29]">Website Design</span>
+              Why <span className="text-[#b30d29]">Strategic UI/UX</span>
               <br />
-              is Essential for Business Growth
+              Drives Long-Term Business Success
             </h2>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed max-w-xl">
-              Gupta Tech Web specializes in building secure, scalable, and performance-driven eCommerce websites designed to accelerate your business growth and maximize online success.
+              An engaging, human-centric design does not just look polished—it decreases drop-off rates, raises user conversion curves, and saves substantial developer resources by resolving navigation problems early in the cycle.
             </p>
           </div>
           <div className="flex justify-center lg:justify-end">
             <div className="bg-[#18181c] p-6 rounded-2xl border border-white/10 w-full max-w-lg shadow-2xl">
               <Image
-                src="/assets/images/service/e-commerce4.png"
-                alt="Website Design preview"
+                src="/assets/images/service/ui-ux2.png"
+                alt="Product Design Flow Preview"
                 width={550}
                 height={350}
                 className="w-full h-auto object-contain rounded-xl"
@@ -251,8 +252,8 @@ export default function UiUxDesignPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/e-commerce4.png"
-                alt="Secure, Scalable & Future-Ready Website Design Solutions"
+                src="/assets/images/service/ui-ux3.png"
+                alt="Scalable System Design mockups"
                 width={550}
                 height={350}
                 className="w-full h-auto rounded-2xl object-cover shadow-sm"
@@ -260,10 +261,10 @@ export default function UiUxDesignPage() {
             </div>
             <div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] mb-6 leading-tight">
-                Secure, Scalable <span className="text-[#b30d29]">&amp; Future-Ready</span> Website Design Solutions
+                Scalable Component Systems <span className="text-[#b30d29]">&amp; Future-Ready</span> Visuals
               </h2>
               <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                Gupta Tech Web specializes in building secure, scalable, and performance-driven eCommerce websites designed to accelerate your business growth and maximize online success.
+                We develop comprehensive typography hierarchies, robust asset kits, and structured Figma UI tokens that support rapid front-end engineering, maintaining brand uniformity across mobile, web, and internal tools.
               </p>
             </div>
           </div>
@@ -277,13 +278,13 @@ export default function UiUxDesignPage() {
           <div>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-1">FAQ's</h2>
             <h3 className="text-2xl font-bold text-[#b30d29] mb-3">
-              Have questions ?
+              Have questions?
             </h3>
             <p className="font-semibold text-gray-700 mb-4 text-sm">
               We got answers.
             </p>
             <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-8">
-              Gupta Tech Web specializes in building secure, scalable, and performance-driven eCommerce websites designed to accelerate your business growth and maximize online success.
+              Learn about our collaborative prototyping cycle, visual guidelines, asset delivery structure, and accessibility practices.
             </p>
             <Link
               href="/contact"
@@ -296,7 +297,7 @@ export default function UiUxDesignPage() {
           {/* Right Column Accordion */}
           <div className="lg:col-span-2">
             <h5 className="text-[#b30d29] font-semibold mb-6 text-sm">
-              Outsourcing and Resource Supply
+              UI/UX Design Practices
             </h5>
             {faqs.map((faq, i) => (
               <FaqItem key={i} faq={faq} />
@@ -305,12 +306,12 @@ export default function UiUxDesignPage() {
         </div>
       </section>
 
-      {/* ══════════════ 6. INNOVATIVE MOBILE APP / UI UX BANNER ══════════════ */}
+      {/* ══════════════ 6. BANNER ══════════════ */}
       <section className="bg-white text-black rounded-[36px] mx-4 lg:mx-8 my-10 py-14 px-8 lg:px-16">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] leading-tight mb-8">
-              Innovative Mobile App Development Built to Power Your Growth
+              Transform Your Product with Human-Centric UI/UX Design
             </h2>
             <Link
               href="/contact"
@@ -321,8 +322,8 @@ export default function UiUxDesignPage() {
           </div>
           <div className="w-full md:w-auto flex justify-center">
             <Image
-              src="/assets/images/service/e-commerce4.png"
-              alt="Innovative Solutions"
+              src="/assets/images/service/ui-ux7.png"
+              alt="UI UX Innovation Concept"
               width={420}
               height={280}
               className="w-full max-w-md h-auto object-contain"

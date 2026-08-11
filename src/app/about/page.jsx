@@ -368,7 +368,7 @@ export default function AboutPage() {
                 world-class brands. We are a boutique digital transformation consultancy and software
                 development company that provides cutting edge engineering solutions.
               </p>
-              <Link href="#" className="text-[#B30D29] no-underline">
+              <Link href="/portfolio" className="text-[#B30D29] no-underline">
                 See more Informations →
               </Link>
             </div>

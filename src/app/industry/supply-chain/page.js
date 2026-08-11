@@ -21,72 +21,75 @@ import IndustryDetailPage from "@/components/IndustryDetailPage";
 
 const solutions = [
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/icon/graph.png",
     title: "Supply Chain Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Manage supply chain operations with greater efficiency.",
   },
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/about/vision2.png",
     title: "Warehouse Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Optimize warehouse operations, stock, and order handling.",
   },
   {
-    img: "/assets/images/industry/restaurant2.png",
+    img: "/assets/images/icon/trading-arrow.png",
     title: "Logistics & Fleet Tracking",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Track vehicles, deliveries, and logistics in real time.",
   },
   {
-    img: "/assets/images/industry/restaurant3.png",
+    img: "/assets/images/service/ui-ux5.png",
     title: "Inventory Optimization",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Maintain optimal stock levels and reduce inventory costs.",
   },
   {
-    img: "/assets/images/industry/restaurant4.png",
+    img: "/assets/images/icon/people.png",
     title: "Procurement Management",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Streamline purchasing and supplier management processes.",
   },
   {
-    img: "/assets/images/industry/restaurant5.png",
+    img: "/assets/images/about/vision1.png",
     title: "AI-Powered Demand Forecasting",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Predict demand accurately with AI-powered insights.",
   },
   {
-    img: "/assets/images/industry/restaurant6.png",
+    img: "/assets/images/icon/link.png",
     title: "Vendor & Supplier Portal",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Connect and manage vendors through one platform.",
   },
   {
-    img: "/assets/images/industry/restaurant7.png",
+    img: "/assets/images/icon/file.png",
     title: "Order Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Manage orders from placement to final delivery.",
   },
   {
-    img: "/assets/images/industry/restaurant8.png",
+    img: "/assets/images/icon/hash.png",
     title: "Supply Chain Analytics Dashboard",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Monitor supply chain performance with real-time analytics.",
   },
 ];
-
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "Can you build a real-time shipment tracking system?",
+    a: "Yes. We develop end-to-end shipment tracking platforms with GPS integration, live map views, delivery milestone notifications, proof-of-delivery capture, and automated customer status updates via SMS and email.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your platform remains safe and high-performing.",
+    q: "Do you build warehouse management systems (WMS)?",
+    a: "Absolutely. We build custom WMS solutions with bin/rack management, inbound/outbound workflows, barcode and RFID scanning, pick-pack-ship optimization, and real-time inventory visibility across multiple warehouse locations.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "Can your platform integrate with existing ERP systems like SAP or Oracle?",
+    a: "Yes. We build middleware and API connectors to integrate supply chain platforms with SAP, Oracle, Microsoft Dynamics, and custom ERP systems, enabling seamless data flow across procurement, production, and distribution.",
   },
   {
-    q: "Can you build a custom supply chain platform with real-time tracking?",
-    a: "Absolutely! We build custom supply chain platforms with real-time shipment tracking, inventory management, vendor portals, and seamless ERP integrations.",
+    q: "Do you offer AI-powered demand forecasting features?",
+    a: "Yes. We implement machine learning models that analyze historical sales data, seasonal patterns, and external market signals to generate accurate demand forecasts, reducing overstock and stockout situations.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "Can you build a vendor and supplier management portal?",
+    a: "Yes. We build supplier portals with RFQ management, purchase order workflows, invoice processing, performance scorecards, and compliance document management — giving you full visibility into your supplier network.",
+  },
+  {
+    q: "How do you handle supply chain data security and access control?",
+    a: "We implement role-based access control, encrypted data transmission, secure API authentication, and audit logs across all supply chain modules to protect sensitive procurement and logistics data from unauthorized access.",
   },
 ];
 
@@ -96,6 +99,7 @@ export default function SupplyChainPage() {
       title="Supply Chain"
       breadcrumb="Supply Chain"
       description="We design and develop robust, scalable supply chain management solutions that optimize logistics, reduce costs, and improve operational efficiency. From warehouse management to AI-powered demand forecasting — we deliver end-to-end supply chain technology tailored to your business."
+      heroImage="/assets/images/industry/I05.jpg"
       solutionTitle="Supply Chain"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable supply chain solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

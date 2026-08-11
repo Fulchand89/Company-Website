@@ -21,72 +21,76 @@ import IndustryDetailPage from "@/components/IndustryDetailPage";
 
 const solutions = [
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/about/vision4.png",
     title: "Travel Booking Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Seamless flight, hotel, and tour reservation engines with real-time availability.",
   },
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/icon/location.png",
     title: "Hotel Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Complete room reservation, check-in, billing, and housekeeping management software.",
   },
   {
-    img: "/assets/images/industry/restaurant2.png",
+    img: "/assets/images/service/ui-ux7.png",
     title: "Flight & Tour Booking App",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Intuitive mobile app for hassle-free ticket purchases and instant itinerary management.",
   },
   {
-    img: "/assets/images/industry/restaurant3.png",
+    img: "/assets/images/about/about-card1.png",
     title: "Online Travel Agency (OTA)",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Full-scale OTA web portals integrated with GDS platforms like Amadeus and Sabre.",
   },
   {
-    img: "/assets/images/industry/restaurant4.png",
+    img: "/assets/images/icon/people.png",
     title: "Travel CRM & ERP System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Automated customer relations, booking lead tracking, and tour operational workflows.",
   },
   {
-    img: "/assets/images/industry/restaurant5.png",
+    img: "/assets/images/service/ui-ux6.png",
     title: "AI-Powered Travel Recommendations",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Smart itinerary creation and personalized destination recommendations for travelers.",
   },
   {
-    img: "/assets/images/industry/restaurant6.png",
+    img: "/assets/images/icon/file.png",
     title: "Tour Package Management",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Dynamic pricing, custom itinerary creation, and group booking management tools.",
   },
   {
-    img: "/assets/images/industry/restaurant7.png",
+    img: "/assets/images/service/ui-ux5.png",
     title: "Multi-Currency Payment Gateway",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Secure international payment processing with multi-currency dynamic conversions.",
   },
   {
-    img: "/assets/images/industry/restaurant8.png",
+    img: "/assets/images/icon/link.png",
     title: "Travel Analytics Dashboard",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Real-time reporting on booking trends, revenue channels, and customer demographics.",
   },
 ];
 
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "Can you build a travel booking platform with flight and hotel search?",
+    a: "Yes. We develop Online Travel Agency (OTA) platforms with real-time flight, hotel, and activity search powered by GDS integrations (Amadeus, Sabre, Travelport) and hotel APIs like Expedia or Booking.com.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your platform remains safe and high-performing.",
+    q: "Do you build custom tour package management systems?",
+    a: "Absolutely. We build tour operator platforms where you can create, price, and sell customized tour packages with itinerary builders, group booking support, guide assignment, and automated customer communication.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "Can your platform handle multi-currency and international payments?",
+    a: "Yes. We implement multi-currency pricing, automatic exchange rate conversion, and international payment gateways including Stripe, PayPal, and local payment methods to serve global travelers seamlessly.",
   },
   {
-    q: "Can you build a travel booking platform with hotel and flight search?",
-    a: "Absolutely! We build custom travel platforms with real-time flight and hotel search, tour packages, booking management, and seamless payment gateway integrations.",
+    q: "How do you manage travel booking cancellations and refunds?",
+    a: "We build flexible cancellation policy engines with automated refund workflows, partial refund logic, cancellation fee deductions, and real-time notifications to both customers and service providers.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "Can you integrate AI-powered travel recommendations into the platform?",
+    a: "Yes. We use machine learning to deliver personalized destination recommendations, upsell relevant add-ons, suggest best travel dates based on pricing trends, and improve repeat bookings through behavior-based personalization.",
+  },
+  {
+    q: "Do you build mobile apps for travel platforms?",
+    a: "Yes. We build iOS and Android travel apps with offline itinerary access, push notifications for booking updates, mobile check-in support, digital boarding passes, and real-time trip alerts to keep travelers informed.",
   },
 ];
 
@@ -96,6 +100,7 @@ export default function TravelPage() {
       title="Travel"
       breadcrumb="Travel"
       description="We design and develop powerful, scalable travel technology solutions that simplify bookings, enhance traveler experiences, and grow your travel business online. From OTA platforms to AI-powered travel recommendations — we deliver end-to-end travel solutions tailored to your needs."
+      heroImage="/assets/images/industry/I07.png"
       solutionTitle="Travel"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable travel solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

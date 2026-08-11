@@ -21,72 +21,75 @@ import IndustryDetailPage from "@/components/IndustryDetailPage";
 
 const solutions = [
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/about/vision1.png",
     title: "E-Learning Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Create engaging digital learning experiences for students.",
   },
   {
-    img: "/assets/images/industry/restaurant1.png",
+    img: "/assets/images/icon/call.png",
     title: "Online Tutoring System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Connect students with tutors for convenient online learning.",
   },
   {
-    img: "/assets/images/industry/restaurant2.png",
+    img: "/assets/images/icon/search.png",
     title: "Learning Management System (LMS)",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Manage courses, students, and learning activities easily.",
   },
   {
-    img: "/assets/images/industry/restaurant3.png",
+    img: "/assets/images/icon/people.png",
     title: "Live Class & Webinar Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Deliver interactive live classes and online webinars.",
   },
   {
-    img: "/assets/images/industry/restaurant4.png",
+    img: "/assets/images/service/ui-ux7.png",
     title: "Student Management System",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Manage student records, activities, and academic progress.",
   },
   {
-    img: "/assets/images/industry/restaurant5.png",
+    img: "/assets/images/icon/file.png",
     title: "AI-Powered Personalized Learning",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Deliver personalized learning experiences using AI.",
   },
   {
-    img: "/assets/images/industry/restaurant6.png",
+    img: "/assets/images/service/ui-ux6.png",
     title: "Course & Content Management",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Create, organize, and manage educational content easily.",
   },
   {
-    img: "/assets/images/industry/restaurant7.png",
+    img: "/assets/images/icon/graph.png",
     title: "Exam & Assessment Platform",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Create and manage online exams and student assessments.",
   },
   {
-    img: "/assets/images/industry/restaurant8.png",
+    img: "/assets/images/about/vision2.png",
     title: "Tutor Marketplace & Portal",
-    desc: "Innovative solutions for growing businesses in tech and services.",
+    desc: "Connect students and tutors through one easy platform.",
   },
 ];
-
 const faqs = [
   {
-    q: "What is your cancellation policy for site management?",
-    a: "Our goal is to keep our clients happy and satisfied. If you wish to cancel your monthly plan, simply inform our team and we will assist you with the process.",
+    q: "What features should a good e-learning platform have?",
+    a: "A strong e-learning platform needs course creation tools, video streaming, live classes, quizzes and assessments, student progress tracking, certificates, discussion forums, and a mobile-friendly experience. We build all of these into your custom LMS.",
   },
   {
-    q: "How does Gupta Tech Web handle security and support?",
-    a: "We implement strong security protocols, regular updates, malware protection, and continuous technical support to ensure your platform remains safe and high-performing.",
+    q: "Can you build a platform that connects students with tutors?",
+    a: "Yes. We build tutor marketplace platforms where students can search, filter, and book sessions with tutors based on subject, rating, and availability — with integrated video calls, scheduling, and payment processing.",
   },
   {
-    q: "How do you clarify privacy policies and terms?",
-    a: "We clearly define privacy policies, terms & conditions, and user rights to ensure full transparency and compliance with data protection standards.",
+    q: "Do you support live classes and webinars in your LMS?",
+    a: "Absolutely. We integrate live video sessions using WebRTC, Zoom, or Agora APIs, complete with screen sharing, whiteboard tools, breakout rooms, session recording, and attendance tracking.",
   },
   {
-    q: "Can you build a custom e-learning platform with live classes and assessments?",
-    a: "Absolutely! We build custom tutoring platforms with live video classes, course management, student assessments, progress tracking, and seamless payment integrations.",
+    q: "Can students take exams and receive certificates on your platform?",
+    a: "Yes. We build full assessment modules including MCQs, subjective tests, time-bound exams, auto-grading, and AI-based proctoring. Upon completion, students receive verifiable digital certificates.",
   },
   {
-    q: "Can I request a specific deployment location?",
-    a: "Yes, we can customize hosting, deployment, and services based on your preferred location or regional requirements.",
+    q: "Can the platform support multiple languages and currencies?",
+    a: "Yes. We build multi-language and multi-currency support into every global EdTech platform, allowing you to serve students across different countries and regions seamlessly.",
+  },
+  {
+    q: "How do tutors get paid on your platform?",
+    a: "We integrate automated payout systems so tutors receive their earnings via bank transfer, UPI, PayPal, or Stripe based on completed sessions, course sales, or subscription revenue splits configured by the admin.",
   },
 ];
 
@@ -96,6 +99,7 @@ export default function TutorPage() {
       title="Tutors"
       breadcrumb="Tutors"
       description="We design and develop powerful, scalable e-learning and tutoring platforms that connect students with educators, deliver engaging content, and transform the way people learn. From LMS to AI-powered personalized learning — we deliver end-to-end education technology tailored to your vision."
+      heroImage="/assets/images/industry/I09.png"
       solutionTitle="Tutors"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable education solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}
