@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { imageBackground } from "@/lib/image-url";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import Pagination from "@/components/Pagination";
@@ -95,7 +96,7 @@ export default function TestimonialPage() {
           className="hero-content w-full text-white py-15"
           style={{
             background:
-              "url('/assets/images/testnomail/testnomial-bg.png') center/cover no-repeat",
+              `${imageBackground("/assets/images/testnomail/testnomial-bg.png")} center/cover no-repeat`,
           }} >
           <div className="text-center text-white max-w-7xl mx-auto w-full px-4" style={{ paddingTop: "140px", paddingBottom: "80px" }}>
             <h1 className="font-bold text-4xl md:text-5xl">Testimonials</h1>
@@ -134,7 +135,7 @@ export default function TestimonialPage() {
         className="relative text-white p-5 m-4 rounded-[1rem] overflow-hidden max-w-7xl lg:mx-auto"
         style={{
           background:
-            "url('/assets/images/testnomail/testnomial-bottom.png') center/cover no-repeat",
+            `${imageBackground("/assets/images/testnomail/testnomial-bottom.png")} center/cover no-repeat`,
         }}
       >
         <div className="max-w-7xl mx-auto w-full px-4 lg:px-8">

@@ -210,21 +210,6 @@ export async function ensureSchema() {
     // Set existing seed blogs to 'published' so they show on the frontend listing immediately
     await executeQuery("UPDATE blogs SET status = 'published' WHERE status IS NULL OR status = ''");
 
-    // Automatically update existing published blogs in MySQL database so their `content` column has the 2025 Core Update section if missing
-    try {
-      const publishedBlogs = await executeQuery("SELECT id, content FROM blogs WHERE status = 'published'");
-      if (publishedBlogs && publishedBlogs.length > 0) {
-        for (const b of publishedBlogs) {
-          if (b.content && !b.content.includes("Key Changes in the 2025 Core Update")) {
-            const updatedContent = inject2025CoreUpdateIfNeeded(b.content);
-            await executeQuery("UPDATE blogs SET content = ? WHERE id = ?", [updatedContent, b.id]);
-          }
-        }
-      }
-    } catch (updateErr) {
-      console.warn("Auto-update blog content error:", updateErr);
-    }
-
     schemaInitialized = true;
     console.log("Database schema verification for blogs table completed successfully.");
   } catch (err) {
@@ -345,7 +330,6 @@ export const blogService = {
       [blog.id]
     );
     blog.tags = tags || [];
-    blog.content = inject2025CoreUpdateIfNeeded(blog.content);
 
     return blog;
   },

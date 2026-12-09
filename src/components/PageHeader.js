@@ -1,5 +1,6 @@
 "use client";
 
+import { imageBackground } from "@/lib/image-url";
 import Link from "next/link";
 
 /**
@@ -24,7 +25,7 @@ export default function PageHeader({
   return (
     <section
       className="relative flex items-center justify-center min-h-[350px] mt-24 bg-cover bg-center bg-no-repeat text-white"
-      style={{ backgroundImage: `url('${bgImage}')` }}
+      style={{ backgroundImage: imageBackground(bgImage) }}
     >
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/60" />

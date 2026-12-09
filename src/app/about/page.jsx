@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { imageBackground } from "@/lib/image-url";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import TeamSkeleton from "@/components/TeamSkeleton";
@@ -287,7 +288,7 @@ export default function AboutPage() {
         <div
           className="p-5 flex items-center w-full text-white min-h-[260px] xl:min-h-[300px] 2xl:min-h-[360px]"
           style={{
-            background: "url('/assets/images/about/aboutbg.png') center/cover no-repeat",
+            background: `${imageBackground("/assets/images/about/aboutbg.png")} center/cover no-repeat`,
           }}
         >
           <div className="text-center text-white w-full max-w-7xl mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24 xl:pt-40 xl:pb-28 2xl:pt-48 2xl:pb-36">
@@ -516,7 +517,7 @@ export default function AboutPage() {
         <div
           className="absolute top-0 left-0 w-full h-full z-0"
           style={{
-            background: "url('/assets/images/about/bottom-card.png') center/cover no-repeat",
+            background: `${imageBackground("/assets/images/about/bottom-card.png")} center/cover no-repeat`,
             filter: "blur(6px) brightness(0.5)",
           }}
         />

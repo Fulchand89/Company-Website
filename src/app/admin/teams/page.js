@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAdminListSearch } from "@/hooks/useAdminListSearch";
 import {
   Search,
   Plus,
@@ -18,7 +19,7 @@ import {
   Link as LinkIcon
 } from "lucide-react";
 import Pagination from "@/components/Pagination";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 
 export default function TeamManagementPage() {
   const [teamMembers, setTeamMembers] = useState([]);
@@ -32,6 +33,7 @@ export default function TeamManagementPage() {
 
   // Pagination
   const [page, setPage] = useState(1);
+  const query = useAdminListSearch(searchTerm, setPage);
   const [totalPages, setTotalPages] = useState(1);
 
   // Form Modal state
@@ -63,7 +65,7 @@ export default function TeamManagementPage() {
       const searchParams = new URLSearchParams({
         page: page.toString(),
         limit: "6",
-        search: searchTerm,
+        search: query,
         status: selectedStatus,
       });
 
@@ -83,17 +85,7 @@ export default function TeamManagementPage() {
 
   useEffect(() => {
     fetchTeamMembers();
-  }, [page, selectedStatus]);
-
-  // Debounced search trigger
-  useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      setPage(1);
-      fetchTeamMembers();
-    }, 200);
-
-    return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm]);
+  }, [page, selectedStatus, query]);
 
   const openAddModal = () => {
     setEditingMember(null);

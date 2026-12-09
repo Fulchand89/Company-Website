@@ -79,7 +79,7 @@ export async function GET(request) {
             [tag, tag]
           ),
           executeQuery(
-            `SELECT DISTINCT b.*
+            `SELECT DISTINCT b.id, b.slug, b.title, b.excerpt, b.category, b.img, b.author, b.published_at
              FROM blogs b
              JOIN blog_tags bt ON b.id = bt.blog_id
              JOIN tags t ON bt.tag_id = t.id
@@ -99,7 +99,7 @@ export async function GET(request) {
             [category]
           ),
           executeQuery(
-            `SELECT * FROM blogs
+            `SELECT id, slug, title, excerpt, category, img, author, published_at FROM blogs
              WHERE status = 'published' AND LOWER(category) = LOWER(?)
              ORDER BY published_at DESC
              LIMIT ? OFFSET ?`,
@@ -113,7 +113,7 @@ export async function GET(request) {
         const [countResult, blogRows] = await Promise.all([
           executeQuery("SELECT COUNT(*) as count FROM blogs WHERE status = 'published'"),
           executeQuery(
-            `SELECT * FROM blogs
+            `SELECT id, slug, title, excerpt, category, img, author, published_at FROM blogs
              WHERE status = 'published'
              ORDER BY published_at DESC
              LIMIT ? OFFSET ?`,

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 
 function ResetPasswordForm() {

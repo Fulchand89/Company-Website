@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { imageBackground } from "@/lib/image-url";
+import Image from "@/components/SiteImage";
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -164,7 +165,7 @@ function ContactPageContent() {
         <div
           className="hero-content w-full h-[400px] text-white"
           style={{
-            background: "url('/assets/images/contact-us.png') center/cover no-repeat",
+            background: `${imageBackground("/assets/images/contact-us.png")} center/cover no-repeat`,
           }}
         >
           <div className="text-center text-white" style={{ paddingTop: "180px", paddingBottom: "80px" }}>

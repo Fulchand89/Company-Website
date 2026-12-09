@@ -1,4 +1,5 @@
-import Image from "next/image";
+import Image from "@/components/SiteImage";
+import { absoluteImageUrl } from "@/lib/image-url";
 import Link from "next/link";
 import { ChevronRight, ExternalLink, Hexagon, Layers, Globe, Clock, User, ArrowUpRight } from "lucide-react";
 import { portfolioService } from "@/services/portfolioService";
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }) {
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
   const canonicalUrl = item.canonicalUrl || `${baseUrl}/portfolio/${item.slug || item.id}`;
-  const imageUrl = item.image.startsWith("http") ? item.image : `${baseUrl}${item.image}`;
+  const imageUrl = absoluteImageUrl(item.image || "/assets/images/protfolio/protfolio1.png", baseUrl);
 
   return {
     title: item.seoTitle,
@@ -97,7 +98,7 @@ export default async function CaseStudyDetailPage({ params }) {
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
   const portfolioUrl = `${baseUrl}/portfolio/${item.slug || item.id}`;
-  const imageUrl = item.image?.startsWith("http") ? item.image : `${baseUrl}${item.image}`;
+  const imageUrl = absoluteImageUrl(item.image || "/assets/images/protfolio/protfolio1.png", baseUrl);
 
   // Structured Data Schema
   const creativeWorkSchema = {
@@ -196,8 +197,8 @@ export default async function CaseStudyDetailPage({ params }) {
                       alt={item.title}
                       fill
                       priority
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover object-top transition duration-700 group-hover:scale-105"
-                      unoptimized
                     />
                   </div>
                   {/* Laptop Base Stand Graphic */}
@@ -312,8 +313,8 @@ export default async function CaseStudyDetailPage({ params }) {
                           src={deliv.image || item.image}
                           alt={deliv.title}
                           fill
+                          sizes="(min-width: 768px) 50vw, 100vw"
                           className="object-cover"
-                          unoptimized
                         />
                       </div>
                     </div>
@@ -376,8 +377,8 @@ export default async function CaseStudyDetailPage({ params }) {
                     src={gImg}
                     alt={`${item.title} screenshot ${idx + 1}`}
                     fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover group-hover:scale-105 transition duration-500"
-                    unoptimized
                   />
                 </div>
               ))}
@@ -405,8 +406,8 @@ export default async function CaseStudyDetailPage({ params }) {
                         src={rel.image}
                         alt={rel.title}
                         fill
+                        sizes="(min-width: 768px) 33vw, 100vw"
                         className="object-cover group-hover:scale-105 transition duration-500"
-                        unoptimized
                       />
                     </div>
                   )}

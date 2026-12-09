@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const [openingDashboard, startDashboardTransition] = useTransition();
   const [isSignUp, setIsSignUp] = useState(false);
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [hasAdminUser, setHasAdminUser] = useState(true); // Default true until checked
@@ -121,6 +122,7 @@ export default function AdminLoginPage() {
       try {
         const res = await fetch("/api/auth/login", {
           method: "POST",
+          signal: AbortSignal.timeout(15000),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             email: formData.email,
@@ -130,13 +132,15 @@ export default function AdminLoginPage() {
 
         const data = await res.json();
         if (res.ok) {
-          router.push("/admin");
+          startDashboardTransition(() => router.replace("/admin/dashboard"));
         } else {
           setError(data.error || "Invalid email or password.");
         }
       } catch (err) {
         console.error(err);
-        setError("An error occurred during login.");
+        setError(err.name === "TimeoutError"
+          ? "Sign-in timed out. Please try again."
+          : "An error occurred during login.");
       } finally {
         setLoading(false);
       }
@@ -238,10 +242,10 @@ export default function AdminLoginPage() {
 
           <button
             type="submit"
-            disabled={loading || checkingUserCount}
+            disabled={loading || openingDashboard}
             className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-4 rounded-xl transition duration-200 shadow-lg shadow-red-900/20 disabled:opacity-50 cursor-pointer"
           >
-            {loading
+            {loading || openingDashboard
               ? isForgotPassword
                 ? "Sending Reset Link..."
                 : isSignUp

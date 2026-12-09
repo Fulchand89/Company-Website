@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { imageBackground } from "@/lib/image-url";
+import Image from "@/components/SiteImage";
+import Link from "@/components/IntentLink";
 import { useState, useEffect } from "react";
 
 const techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -143,7 +144,7 @@ export default function PortfolioPage() {
           className="flex items-center w-full text-white"
           style={{
             background:
-              "url('/assets/images/protfolio/protfolio-bg.png') center/cover no-repeat",
+              `${imageBackground("/assets/images/protfolio/protfolio-bg.png")} center/cover no-repeat`,
             minHeight: "500px",
             padding: "80px 0",
           }}

@@ -1,17 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
-import crypto from "crypto";
+import { imageContentType, storeImage } from "@/lib/image-storage";
 
-// Allowed MIME types and extensions for team member images
-const ALLOWED_MIME_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/svg+xml"
-];
-const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".svg"];
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
 // Helper to check admin authorization
@@ -58,14 +48,7 @@ export async function POST(request) {
       );
     }
 
-    // Validation: File type
-    const fileExtension = path.extname(file.name).toLowerCase();
-    const mimeType = file.type;
-
-    const isAllowedMime = ALLOWED_MIME_TYPES.includes(mimeType);
-    const isAllowedExt = ALLOWED_EXTENSIONS.includes(fileExtension);
-
-    if (!isAllowedMime && !isAllowedExt) {
+    if (!imageContentType(file.name)) {
       return NextResponse.json(
         { error: "Invalid file type. Only JPEG, PNG, WEBP and SVG images are allowed." },
         { status: 400 }
@@ -80,21 +63,7 @@ export async function POST(request) {
       );
     }
 
-    // Generate unique name and path
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const uniqueId = crypto.randomUUID();
-    const cleanOriginalName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
-    const uniqueFilename = `${uniqueId}-${cleanOriginalName}`;
-
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "teams");
-
-    // Ensure upload directory exists
-    await mkdir(uploadDir, { recursive: true });
-
-    const absoluteFilePath = path.join(uploadDir, uniqueFilename);
-    await writeFile(absoluteFilePath, buffer);
-
-    const relativeUrl = `/uploads/teams/${uniqueFilename}`;
+    const relativeUrl = await storeImage("teams", file);
 
     return NextResponse.json(
       { message: "Image uploaded successfully", url: relativeUrl },

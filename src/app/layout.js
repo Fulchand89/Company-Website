@@ -1,9 +1,14 @@
 import "./globals.css";
 import "swiper/css";
 import RootLayoutClient from "@/components/RootLayoutClient";
+import { imageBackground, imageUrl } from "@/lib/image-url";
+
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
+const socialImage = imageUrl("/assets/images/hero/hero-about.png");
+const favicon = imageUrl("/favicon.ico");
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Gupta Tech Web | Digital Solutions & IT Services",
     template: "%s | Gupta Tech Web",
@@ -30,7 +35,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/images/og-default.png",
+        url: socialImage,
         width: 1200,
         height: 630,
         alt: "Gupta Tech Web Logo",
@@ -41,11 +46,11 @@ export const metadata = {
     card: "summary_large_image",
     title: "Gupta Tech Web | Digital Solutions & IT Services",
     description: "Empowering businesses with innovative and next-gen IT Solutions. Gupta Tech Web delivers web development, mobile apps, UI/UX design, and custom software services.",
-    images: ["/assets/images/og-default.png"],
+    images: [socialImage],
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
+    icon: favicon,
+    shortcut: favicon,
   },
 };
 
@@ -56,7 +61,7 @@ export default function RootLayout({ children }) {
     "@id": "https://guptatechweb.com/#organization",
     "name": "Gupta Tech Web",
     "url": "https://guptatechweb.com",
-    "logo": "https://guptatechweb.com/favicon.ico",
+    "logo": new URL(favicon, siteUrl).href,
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+91 7400554294",
@@ -84,7 +89,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" style={{ "--arrow-image": imageBackground("/assets/images/arrow-down.png") }}>
       <body className="min-h-full flex flex-col bg-black text-white font-sans">
         <script
           type="application/ld+json"

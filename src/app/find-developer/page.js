@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { imageBackground } from "@/lib/image-url";
+import { useHeroBackground } from "@/hooks/useHeroBackground";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useState, useMemo, useEffect } from "react";
 // ─── Static Data ──────────────────────────────────────────────────────────────
@@ -52,6 +54,7 @@ const techLogos = [1, 2, 3, 4, 5, 6, 7, 8];
 // ─── Page Component ───────────────────────────────────────────────────────────
 
 export default function FindDeveloperPage() {
+  const heroBackground = useHeroBackground();
   const [search, setSearch] = useState("");
   const [selectedTech, setSelectedTech] = useState("All");
   const [selectedLevel, setSelectedLevel] = useState("All Levels");
@@ -99,7 +102,7 @@ export default function FindDeveloperPage() {
       <section
         className="relative min-h-[500px] flex items-center justify-center text-white text-center bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/assets/images/hero/bg-gif.gif')",
+          backgroundImage: heroBackground,
         }}
       >
         <div className="absolute inset-0 bg-black/50" />
@@ -263,10 +266,8 @@ export default function FindDeveloperPage() {
                       alt={dev.name}
                       width={300}
                       height={220}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain"
                     />
-                    {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#111] via-transparent to-transparent" />
                   </div>
 
                   {/* Card Content */}
@@ -385,7 +386,7 @@ export default function FindDeveloperPage() {
       <section
         className="relative w-full flex items-center bg-cover bg-center bg-no-repeat py-[90px] overflow-hidden"
         style={{
-          backgroundImage: "url('/assets/images/hero/bottom.png')",
+          backgroundImage: imageBackground("/assets/images/hero/bottom.png"),
         }}
       >
         <div className="max-w-7xl mx-auto w-full px-6 lg:px-12">

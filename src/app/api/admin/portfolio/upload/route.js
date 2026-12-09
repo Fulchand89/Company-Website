@@ -1,16 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
-import crypto from "crypto";
+import { imageContentType, storeImage } from "@/lib/image-storage";
 
-const ALLOWED_MIME_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/svg+xml"
-];
-const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".svg"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB limit for high-res portfolio images
 
 async function checkAuth() {
@@ -46,13 +37,7 @@ export async function POST(request) {
       return NextResponse.json({ error: "No valid image file provided" }, { status: 400 });
     }
 
-    const fileExtension = path.extname(file.name).toLowerCase();
-    const mimeType = file.type;
-
-    const isAllowedMime = ALLOWED_MIME_TYPES.includes(mimeType);
-    const isAllowedExt = ALLOWED_EXTENSIONS.includes(fileExtension);
-
-    if (!isAllowedMime && !isAllowedExt) {
+    if (!imageContentType(file.name)) {
       return NextResponse.json(
         { error: "Invalid file format. Allowed types: JPEG, PNG, WEBP, SVG." },
         { status: 400 }
@@ -66,18 +51,7 @@ export async function POST(request) {
       );
     }
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const uniqueId = crypto.randomUUID();
-    const cleanOriginalName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
-    const uniqueFilename = `${uniqueId}-${cleanOriginalName}`;
-
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "portfolio");
-    await mkdir(uploadDir, { recursive: true });
-
-    const absoluteFilePath = path.join(uploadDir, uniqueFilename);
-    await writeFile(absoluteFilePath, buffer);
-
-    const relativeUrl = `/uploads/portfolio/${uniqueFilename}`;
+    const relativeUrl = await storeImage("portfolio", file);
 
     return NextResponse.json(
       { message: "Portfolio image uploaded successfully", url: relativeUrl },

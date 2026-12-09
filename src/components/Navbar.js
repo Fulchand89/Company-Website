@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/IntentLink";
+import Image from "@/components/SiteImage";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

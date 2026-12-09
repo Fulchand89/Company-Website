@@ -1,5 +1,6 @@
 "use client";
 
+import { imageUrl } from "@/lib/image-url";
 import { useEffect, useRef } from "react";
 
 export default function TeamSwiper({ teamMembers = [] }) {
@@ -57,7 +58,9 @@ export default function TeamSwiper({ teamMembers = [] }) {
           <div className="swiper-slide" key={member.id || i}>
             <div className="text-center">
               <img
-                src={member.img || "/assets/images/hero/team-demo.png"}
+                loading="lazy"
+                decoding="async"
+                src={imageUrl(member.img || "/assets/images/hero/team-demo.png")}
                 className="w-full h-[280px] object-cover rounded mb-3"
                 alt={member.name || "Team Member"}
               />

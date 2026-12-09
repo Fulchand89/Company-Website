@@ -1,7 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { imageBackground } from "@/lib/image-url";
+import { useHeroBackground } from "@/hooks/useHeroBackground";
+import Image from "@/components/SiteImage";
+import Link from "@/components/IntentLink";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
@@ -128,6 +130,7 @@ const blogPosts = [
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
+  const heroBackground = useHeroBackground();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -250,7 +253,10 @@ export default function HomePage() {
         <div
           className="hero-content p-5 pt-[100px] lg:pt-[120px] xl:pt-[140px] 2xl:pt-[160px] flex items-center w-full text-white min-h-[500px] md:min-h-[550px] lg:min-h-[600px] xl:min-h-[680px] 2xl:min-h-[750px]"
           style={{
-            background: "url('/assets/images/hero/bg-gif.gif') center/cover no-repeat",
+            backgroundImage: heroBackground,
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
           }}
         >
           <div className="hero-text py-5 xl:py-8 2xl:py-12 px-4 md:px-6 lg:px-8 xl:px-12 2xl:px-16 max-w-7xl mx-auto w-full">
@@ -397,7 +403,7 @@ export default function HomePage() {
                        cursor-pointer"
                   style={{
                     background:
-                      "url('/assets/images/hero/card-bg.png') center/cover no-repeat",
+                      `${imageBackground("/assets/images/hero/card-bg.png")} center/cover no-repeat`,
                   }}
                 >
                   <div>
@@ -672,7 +678,7 @@ export default function HomePage() {
 
       {/* ── CTA BANNER ── */}
 
-      <section className="relative w-full flex items-center bg-[url('/assets/images/hero/bottom.png')] bg-cover bg-center bg-no-repeat py-[90px] overflow-hidden">
+      <section style={{ backgroundImage: imageBackground("/assets/images/hero/bottom.png") }} className="relative w-full flex items-center bg-cover bg-center bg-no-repeat py-[90px] overflow-hidden">
         <div className="max-w-7xl mx-auto w-full px-6 lg:px-12">
           <div className="flex flex-wrap">
             <div className="w-full text-white">

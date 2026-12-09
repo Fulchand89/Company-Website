@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { imageBackground } from "@/lib/image-url";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -152,7 +153,7 @@ export default function WebsiteDevelopmentPage() {
       {/* ══════════════ 1. HERO SECTION ══════════════ */}
       <section
         className="relative min-h-[550px] bg-cover bg-center bg-no-repeat text-white pt-28 pb-16"
-        style={{ backgroundImage: "url('/assets/images/about/aboutbg.png')" }}
+        style={{ backgroundImage: imageBackground("/assets/images/about/aboutbg.png") }}
       >
         <div className="absolute inset-0 bg-black/80" />
 
@@ -460,7 +461,7 @@ export default function WebsiteDevelopmentPage() {
       {/* ══════════════ 9. STRATEGIC SERVICES BANNER ══════════════ */}
       <section
         className="relative min-h-[300px] flex items-center bg-cover bg-center text-white mx-4 lg:mx-8 rounded-3xl overflow-hidden my-12"
-        style={{ backgroundImage: "url('/assets/images/service/bottom-bg.png')" }}
+        style={{ backgroundImage: imageBackground("/assets/images/service/bottom-bg.png") }}
       >
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 px-8 lg:px-16 py-12">

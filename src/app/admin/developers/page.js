@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, X, Check, Loader2 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 
 export default function DevelopersAdmin() {
   const [developers, setDevelopers] = useState([]);

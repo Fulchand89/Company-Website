@@ -1,3 +1,4 @@
+import { imageBackground } from "@/lib/image-url";
 import React from "react";
 
 export default function PortfolioLoading() {
@@ -9,7 +10,7 @@ export default function PortfolioLoading() {
           className="flex items-center w-full text-white"
           style={{
             background:
-              "url('/assets/images/protfolio/protfolio-bg.png') center/cover no-repeat",
+              `${imageBackground("/assets/images/protfolio/protfolio-bg.png")} center/cover no-repeat`,
             minHeight: "500px",
             padding: "80px 0",
           }}

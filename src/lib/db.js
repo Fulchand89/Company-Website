@@ -14,7 +14,7 @@ if (typeof dns.setDefaultResultOrder === "function") {
  * - Reuses a single connection pool across requests.
  * - Caches pool instance globally in development to prevent duplication during Next.js Hot Module Replacement (HMR).
  * - Reads all connection parameters strictly from process.env with Hostinger defaults.
- * - Enforces remote Hostinger database host (overriding any legacy localhost/127.0.0.1 values).
+ * - Supports local MySQL through environment overrides.
  * - Trims and cleans environment variable inputs.
  * - Provides connection logging (Host, Port, Database, User) without exposing password.
  * - Graceful error handling and query execution helper.
@@ -36,25 +36,11 @@ export function getDbPool() {
     const rawPassword = process.env.DB_PASSWORD || "Gtwwebsite@123";
 
     // Clean and trim environment values to prevent quotation or space issues
-    let host = rawHost.trim().replace(/^['"]|['"]$/g, "");
+    const host = rawHost.trim().replace(/^['"]|['"]$/g, "");
     const port = parseInt(rawPort.toString().trim(), 10) || 3306;
-    let database = rawDatabase.trim().replace(/^['"]|['"]$/g, "");
-    let user = rawUser.trim().replace(/^['"]|['"]$/g, "");
-    const password = rawPassword.trim().replace(/^['"]|['"]$/g, "");
-
-    // STRICT GUARD: Force remote Hostinger DB host if localhost/127.0.0.1 is passed or empty
-    if (!host || host === "localhost" || host === "127.0.0.1" || host === "::1") {
-      console.warn(`[MySQL Pool Warning] Invalid host '${host}' detected. Overriding with Hostinger server 'srv1823.hstgr.io'.`);
-      host = "srv1823.hstgr.io";
-    }
-
-    if (!user || user === "root") {
-      user = "u879279162_gtwwebsite";
-    }
-
-    if (!database || database === "company_db" || database === "gtnew") {
-      database = "u879279162_gtwwebsite";
-    }
+    const database = rawDatabase.trim().replace(/^['"]|['"]$/g, "");
+    const user = rawUser.trim().replace(/^['"]|['"]$/g, "");
+    const password = (process.env.DB_PASSWORD ?? rawPassword).trim().replace(/^['"]|['"]$/g, "");
 
     // Configuration object for Hostinger MySQL connection pool (optimized for serverless & remote latency)
     const poolConfig = {
@@ -74,7 +60,7 @@ export function getDbPool() {
     };
 
     // Connection logging (Host, Port, Database, User) without exposing password
-    console.log("[MySQL Pool] Initializing Hostinger Database Connection Pool:");
+    console.log("[MySQL Pool] Initializing database connection pool:");
     console.log(`  - Host: ${poolConfig.host}`);
     console.log(`  - Port: ${poolConfig.port}`);
     console.log(`  - Database: ${poolConfig.database}`);
@@ -135,7 +121,7 @@ export async function testDbConnection() {
     const connection = await dbPool.getConnection();
     await connection.ping();
     connection.release();
-    return { success: true, message: "Hostinger Database connection established successfully." };
+    return { success: true, message: "MySQL database connection established successfully." };
   } catch (error) {
     console.error("Database Connection Test Failed:", error.message);
     return { success: false, message: error.message };

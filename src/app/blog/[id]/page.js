@@ -1,5 +1,7 @@
 import { executeQuery } from "@/lib/db";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
+import { cache } from "react";
+import { absoluteImageUrl, resolveBlogImages } from "@/lib/image-url";
 import Link from "next/link";
 import { Clock, Calendar, User, Tag, ChevronRight } from "lucide-react";
 import { ensureSchema } from "@/services/blogService";
@@ -351,7 +353,7 @@ function inject2025CoreUpdateIfNeeded(contentHtml) {
 }
 
 // Helper to fetch blog post by ID or Slug
-async function getBlogPost(idOrSlug) {
+const getBlogPost = cache(async (idOrSlug) => {
   try {
     await ensureSchema();
     const results = await executeQuery(
@@ -361,19 +363,15 @@ async function getBlogPost(idOrSlug) {
     if (results && results.length > 0) {
       const post = results[0];
       
-      // Fetch tags
-      const tags = await executeQuery(
+      const [tags, relatedPosts] = await Promise.all([
+        executeQuery(
         `SELECT t.id, t.name, t.slug 
          FROM tags t 
          JOIN blog_tags bt ON t.id = bt.tag_id 
          WHERE bt.blog_id = ?`,
-        [post.id]
-      );
-
-      // Fetch related blogs based on category or sharing any tag
-      let relatedPosts = [];
-      try {
-        relatedPosts = await executeQuery(
+          [post.id]
+        ),
+        executeQuery(
           `SELECT DISTINCT b.id, b.slug, b.title, b.category, b.img, b.published_at 
            FROM blogs b
            LEFT JOIN blog_tags bt ON b.id = bt.blog_id
@@ -383,17 +381,18 @@ async function getBlogPost(idOrSlug) {
            ORDER BY b.published_at DESC
            LIMIT 3`,
           [post.id, post.category, post.id]
-        );
-      } catch (err) {
-        console.error("Related posts fetch error:", err);
-      }
+        ).catch((err) => {
+          console.error("Related posts fetch error:", err);
+          return [];
+        }),
+      ]);
 
       return {
         id: post.id,
         slug: post.slug,
         title: post.title,
         excerpt: post.excerpt,
-        content: inject2025CoreUpdateIfNeeded(post.content),
+        content: post.content,
         category: post.category,
         image: post.img,
         imgAlt: post.img_alt || post.title,
@@ -463,7 +462,7 @@ async function getBlogPost(idOrSlug) {
     excerpt: "The requested blog post could not be located.",
     content: "<p>The blog post you are looking for does not exist or has been moved.</p>",
     category: "Insights",
-    image: "/assets/images/og-default.png",
+    image: "/assets/images/hero/blog-img1.png",
     imgAlt: "Not found illustration",
     author: "Gupta Tech Web",
     publishedAt: new Date().toISOString(),
@@ -475,7 +474,7 @@ async function getBlogPost(idOrSlug) {
     tags: [],
     relatedPosts: []
   };
-}
+});
 
 // Helpers for Reading Time, Heading Injection, and TOC
 function calculateReadingTime(htmlContent) {
@@ -524,10 +523,9 @@ export async function generateMetadata({ params }) {
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
   const canonicalUrl = post.canonicalUrl || `${baseUrl}/blog/${post.slug || post.id}`;
-  const imageUrl = post.image.startsWith("http") ? post.image : `${baseUrl}${post.image}`;
-
-  const ogImg = post.ogImage ? (post.ogImage.startsWith("http") ? post.ogImage : `${baseUrl}${post.ogImage}`) : imageUrl;
-  const twImg = post.twitterImage ? (post.twitterImage.startsWith("http") ? post.twitterImage : `${baseUrl}${post.twitterImage}`) : imageUrl;
+  const cover = post.image || "/assets/images/hero/blog-img1.png";
+  const ogImg = absoluteImageUrl(post.ogImage || cover, baseUrl);
+  const twImg = absoluteImageUrl(post.twitterImage || cover, baseUrl);
 
   return {
     title: post.seoTitle,
@@ -571,12 +569,12 @@ export default async function BlogDetailPage({ params }) {
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
   const postUrl = `${baseUrl}/blog/${post.slug || post.id}`;
-  const imageUrl = post.image.startsWith("http") ? post.image : `${baseUrl}${post.image}`;
+  const imageUrl = absoluteImageUrl(post.image || "/assets/images/hero/blog-img1.png", baseUrl);
   
   // Calculate dynamic parameters
   const readingTime = calculateReadingTime(post.content);
   const toc = generateTableOfContents(post.content);
-  const contentWithHeadingIds = injectHeadingIds(post.content);
+  const contentWithHeadingIds = resolveBlogImages(injectHeadingIds(post.content));
 
   // Structured Data (JSON-LD)
   const articleSchema = {
@@ -600,7 +598,7 @@ export default async function BlogDetailPage({ params }) {
       "name": "Gupta Tech Web",
       "logo": {
         "@type": "ImageObject",
-        "url": `${baseUrl}/favicon.ico`
+        "url": absoluteImageUrl("/favicon.ico", baseUrl)
       }
     }
   };
@@ -635,7 +633,7 @@ export default async function BlogDetailPage({ params }) {
     "@type": "Organization",
     "name": "Gupta Tech Web",
     "url": baseUrl,
-    "logo": `${baseUrl}/favicon.ico`
+    "logo": absoluteImageUrl("/favicon.ico", baseUrl)
   };
 
   const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
@@ -722,14 +720,14 @@ export default async function BlogDetailPage({ params }) {
 
         {/* Banner image with descriptive Alt tag, lazy loading and Next.js Image component */}
         {post.image && (
-          <div className="relative w-full h-[300px] md:h-[500px] rounded-2xl overflow-hidden mb-10 border border-slate-800">
+          <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-10 border border-slate-800">
             <Image
               src={post.image}
               alt={post.imgAlt}
               fill
               priority={true} // First image above fold gets priority
               sizes="(max-width: 768px) 100vw, 1152px"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
         )}

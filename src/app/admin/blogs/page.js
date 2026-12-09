@@ -1,6 +1,9 @@
 "use client";
 
+import { imageUrl } from "@/lib/image-url";
 import { useEffect, useState } from "react";
+import { useAdminListSearch } from "@/hooks/useAdminListSearch";
+import Image from "@/components/SiteImage";
 import { Search, Plus, Edit2, Trash2, Image as ImageIcon, Upload, Globe, Check, X, FileText, Settings, Heart } from "lucide-react";
 import Pagination from "@/components/Pagination";
 
@@ -18,6 +21,7 @@ export default function BlogsManagementPage() {
   
   // Pagination
   const [page, setPage] = useState(1);
+  const query = useAdminListSearch(searchTerm, setPage);
   const [totalPages, setTotalPages] = useState(1);
 
   // Form Modal state
@@ -67,7 +71,7 @@ export default function BlogsManagementPage() {
       const searchParams = new URLSearchParams({
         page: page.toString(),
         limit: "5",
-        search: searchTerm,
+        search: query,
         category: selectedCategory,
         status: selectedStatus,
       });
@@ -90,17 +94,7 @@ export default function BlogsManagementPage() {
 
   useEffect(() => {
     fetchBlogs();
-  }, [page, selectedCategory, selectedStatus]);
-
-  // Debounced search trigger
-  useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      setPage(1);
-      fetchBlogs();
-    }, 500);
-
-    return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm]);
+  }, [page, selectedCategory, selectedStatus, query]);
 
   const slugify = (text) => {
     return text
@@ -410,9 +404,11 @@ export default function BlogsManagementPage() {
                     <tr key={blog.id} className="hover:bg-zinc-800/10">
                       <td className="py-4">
                         {blog.img ? (
-                          <img
+                          <Image
                             src={blog.img}
                             alt={blog.title}
+                            width={48}
+                            height={40}
                             className="w-12 h-10 object-cover rounded-lg border border-gray-800"
                           />
                         ) : (
@@ -748,7 +744,7 @@ export default function BlogsManagementPage() {
 
                       {form.img && (
                         <div className="flex items-center gap-2">
-                          <img src={form.img} className="w-12 h-9 object-cover rounded-lg border border-gray-700" alt="Preview" />
+                          <img src={imageUrl(form.img)} className="w-12 h-9 object-cover rounded-lg border border-gray-700" alt="Preview" />
                           <span className="text-xs text-gray-500 truncate max-w-[200px]">{form.img}</span>
                         </div>
                       )}
@@ -904,7 +900,7 @@ export default function BlogsManagementPage() {
 
                       {form.og_image && (
                         <div className="flex items-center gap-2">
-                          <img src={form.og_image} className="w-12 h-9 object-cover rounded-lg border border-gray-700" alt="Preview" />
+                          <img src={imageUrl(form.og_image)} className="w-12 h-9 object-cover rounded-lg border border-gray-700" alt="Preview" />
                           <span className="text-xs text-gray-500 truncate max-w-[200px]">{form.og_image}</span>
                         </div>
                       )}
@@ -982,7 +978,7 @@ export default function BlogsManagementPage() {
 
                       {form.twitter_image && (
                         <div className="flex items-center gap-2">
-                          <img src={form.twitter_image} className="w-12 h-9 object-cover rounded-lg border border-gray-700" alt="Preview" />
+                          <img src={imageUrl(form.twitter_image)} className="w-12 h-9 object-cover rounded-lg border border-gray-700" alt="Preview" />
                           <span className="text-xs text-gray-500 truncate max-w-[200px]">{form.twitter_image}</span>
                         </div>
                       )}

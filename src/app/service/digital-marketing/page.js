@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { imageBackground } from "@/lib/image-url";
+import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
@@ -172,7 +173,7 @@ export default function DigitalMarketingPage() {
       {/* ══════════════ 1. HERO SECTION ══════════════ */}
       <section
         className="relative min-h-[480px] bg-cover bg-center bg-no-repeat text-white pt-32 pb-20 flex items-center justify-center text-center"
-        style={{ backgroundImage: "url('/assets/images/about/bottom-card.png')" }}
+        style={{ backgroundImage: imageBackground("/assets/images/about/bottom-card.png") }}
       >
         <div className="absolute inset-0 bg-black/85" />
 

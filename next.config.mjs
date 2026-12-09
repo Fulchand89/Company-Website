@@ -4,6 +4,15 @@ const nextConfig = {
   // ── Compression ──────────────────────────────────────────────────────────
   compress: true,
 
+  async rewrites() {
+    return {
+      beforeFiles: [{
+        source: "/uploads/:category(blogs|events|portfolio|teams|testimonials)/:filename",
+        destination: "/api/media/:category/:filename",
+      }],
+    };
+  },
+
   // ── Image optimization ───────────────────────────────────────────────────
   images: {
     formats: ["image/avif", "image/webp"],

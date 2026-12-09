@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAdminListSearch } from "@/hooks/useAdminListSearch";
 import {
   Search,
   Plus,
@@ -15,7 +16,7 @@ import {
   AlertCircle
 } from "lucide-react";
 import Pagination from "@/components/Pagination";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 
 export default function TestimonialsManagementPage() {
   const [testimonials, setTestimonials] = useState([]);
@@ -29,6 +30,7 @@ export default function TestimonialsManagementPage() {
 
   // Pagination
   const [page, setPage] = useState(1);
+  const query = useAdminListSearch(searchTerm, setPage);
   const [totalPages, setTotalPages] = useState(1);
 
   // Form Modal state
@@ -56,7 +58,7 @@ export default function TestimonialsManagementPage() {
       const searchParams = new URLSearchParams({
         page: page.toString(),
         limit: "6",
-        search: searchTerm,
+        search: query,
         status: selectedStatus,
       });
 
@@ -76,17 +78,7 @@ export default function TestimonialsManagementPage() {
 
   useEffect(() => {
     fetchTestimonials();
-  }, [page, selectedStatus]);
-
-  // Debounced search trigger
-  useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      setPage(1);
-      fetchTestimonials();
-    }, 500);
-
-    return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm]);
+  }, [page, selectedStatus, query]);
 
   const openAddModal = () => {
     setEditingTestimonial(null);

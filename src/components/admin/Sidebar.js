@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 import {
   LayoutDashboard,
   FolderKanban,

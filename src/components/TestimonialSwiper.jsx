@@ -1,5 +1,6 @@
 "use client";
 
+import { imageUrl } from "@/lib/image-url";
 import { useEffect, useRef } from "react";
 
 export default function TestimonialSwiper({ testimonials = [] }) {
@@ -79,7 +80,9 @@ export default function TestimonialSwiper({ testimonials = [] }) {
                 }}
               >
                 <img
-                  src={item.img || "/assets/images/hero/client-img1.png"}
+                  loading="lazy"
+                  decoding="async"
+                  src={imageUrl(item.img || "/assets/images/hero/client-img1.png")}
                   alt={item.name || "Client"}
                   className="w-full h-full object-cover object-center aspect-square block shrink-0"
                   style={{

@@ -1,6 +1,9 @@
 "use client";
 
+import { imageUrl } from "@/lib/image-url";
 import { useEffect, useState } from "react";
+import { useAdminListSearch } from "@/hooks/useAdminListSearch";
+import Image from "@/components/SiteImage";
 import {
   Search,
   Plus,
@@ -35,6 +38,7 @@ export default function AdminPortfolioPage() {
 
   // Pagination
   const [page, setPage] = useState(1);
+  const query = useAdminListSearch(searchTerm, setPage);
   const [totalPages, setTotalPages] = useState(1);
 
   // Modal states
@@ -118,7 +122,7 @@ export default function AdminPortfolioPage() {
       const searchParams = new URLSearchParams({
         page: page.toString(),
         limit: "10",
-        search: searchTerm,
+        search: query,
         category: selectedCategory,
         status: selectedStatus,
       });
@@ -140,15 +144,7 @@ export default function AdminPortfolioPage() {
 
   useEffect(() => {
     fetchProjects();
-  }, [page, selectedCategory, selectedStatus]);
-
-  useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      setPage(1);
-      fetchProjects();
-    }, 500);
-    return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm]);
+  }, [page, selectedCategory, selectedStatus, query]);
 
   const handleTitleChange = (e) => {
     const title = e.target.value;
@@ -491,9 +487,11 @@ export default function AdminPortfolioPage() {
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 relative rounded-lg overflow-hidden bg-zinc-800 shrink-0 border border-gray-800">
                           {item.image ? (
-                            <img
+                            <Image
                               src={item.image}
                               alt={item.title}
+                              width={48}
+                              height={48}
                               className="w-full h-full object-cover"
                             />
                           ) : (
@@ -1024,7 +1022,7 @@ export default function AdminPortfolioPage() {
                       <div className="w-32 h-24 relative rounded-xl overflow-hidden bg-zinc-800 border border-gray-700 shrink-0 flex items-center justify-center">
                         {form.image ? (
                           <img
-                            src={form.image}
+                            src={imageUrl(form.image)}
                             alt="Preview"
                             className="w-full h-full object-cover"
                           />

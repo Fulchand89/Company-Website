@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { imageBackground } from "@/lib/image-url";
+import Image from "@/components/SiteImage";
+import Link from "@/components/IntentLink";
 import { useState, useEffect } from "react";
 import { BlogSkeleton } from "@/components/Skeleton";
 import Pagination from "@/components/Pagination";
@@ -104,7 +105,7 @@ export default function BlogPage() {
   return (
     <>
       <section className="hero-section">
-        <div className="hero-content w-full h-[440px] text-white bg-[url('/assets/images/blog/blog-bg.png')] bg-center bg-cover bg-no-repeat  py-35">
+        <div style={{ backgroundImage: imageBackground("/assets/images/blog/blog-bg.webp") }} className="hero-content w-full h-[440px] text-white bg-center bg-cover bg-no-repeat  py-35">
           <div className="text-center text-white my-5" style={{ paddingTop: "70px", paddingBottom: "0px" }}>
             <h1 className="font-bold text-4xl md:text-5xl">Our Blog</h1>
             <p className="text-xl mt-2">Insights, ideas, and stories from our team.</p>
@@ -171,7 +172,7 @@ export default function BlogPage() {
         </div>
 
         <div className="space-y-8">
-          <div className="flex flex-wrap justify-between gap-y-8 min-h-[300px]">
+          <div className="flex flex-wrap justify-start gap-y-8 min-h-[300px]">
             {loading ? (
               <BlogSkeleton count={3} />
             ) : displayList.length === 0 ? (
@@ -186,6 +187,7 @@ export default function BlogPage() {
                         alt={post.title}
                         width={400}
                         height={250}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                         loading="lazy"
                         className="w-full h-auto object-cover"
                       />
@@ -251,4 +253,4 @@ export default function BlogPage() {
       </section>
     </>
   );
-} 
+}

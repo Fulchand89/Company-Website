@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
-import crypto from "crypto";
+import { imageContentType, storeImage } from "@/lib/image-storage";
 
-const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/svg+xml"];
-const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".svg"];
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
 async function checkAuth() {
@@ -41,10 +37,7 @@ export async function POST(request) {
       return NextResponse.json({ error: "Invalid file object" }, { status: 400 });
     }
 
-    const fileExtension = path.extname(file.name).toLowerCase();
-    const mimeType = file.type;
-
-    if (!ALLOWED_MIME_TYPES.includes(mimeType) && !ALLOWED_EXTENSIONS.includes(fileExtension)) {
+    if (!imageContentType(file.name)) {
       return NextResponse.json(
         { error: "Invalid file type. Only JPEG, PNG, WEBP, and SVG images are allowed." },
         { status: 400 }
@@ -55,18 +48,7 @@ export async function POST(request) {
       return NextResponse.json({ error: "Image too large. Maximum size is 5 MB." }, { status: 400 });
     }
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const uniqueId = crypto.randomUUID();
-    const cleanOriginalName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
-    const uniqueFilename = `${uniqueId}-${cleanOriginalName}`;
-
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "events");
-    await mkdir(uploadDir, { recursive: true });
-
-    const absoluteFilePath = path.join(uploadDir, uniqueFilename);
-    await writeFile(absoluteFilePath, buffer);
-
-    const relativeUrl = `/uploads/events/${uniqueFilename}`;
+    const relativeUrl = await storeImage("events", file);
 
     return NextResponse.json(
       { message: "Event image uploaded successfully", url: relativeUrl },

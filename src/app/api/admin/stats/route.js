@@ -3,23 +3,17 @@ import { executeQuery } from "@/lib/db";
 
 export async function GET() {
   try {
-    const [jobsCount] = await executeQuery("SELECT COUNT(*) as count FROM jobs");
-    const [appsCount] = await executeQuery("SELECT COUNT(*) as count FROM applications");
-    const [contactsCount] = await executeQuery("SELECT COUNT(*) as count FROM contacts");
-
-    const recentApps = await executeQuery(
-      "SELECT id, name, position, created_at FROM applications ORDER BY created_at DESC LIMIT 5"
-    );
-    const recentContacts = await executeQuery(
-      "SELECT id, name, email, created_at FROM contacts ORDER BY created_at DESC LIMIT 5"
-    );
+    const [[counts], recentApps, recentContacts] = await Promise.all([
+      executeQuery(`SELECT
+        (SELECT COUNT(*) FROM jobs) AS totalJobs,
+        (SELECT COUNT(*) FROM applications) AS totalApplications,
+        (SELECT COUNT(*) FROM contacts) AS totalContacts`),
+      executeQuery("SELECT id, name, position, created_at FROM applications ORDER BY created_at DESC LIMIT 5"),
+      executeQuery("SELECT id, name, email, created_at FROM contacts ORDER BY created_at DESC LIMIT 5"),
+    ]);
 
     return NextResponse.json({
-      stats: {
-        totalJobs: jobsCount?.count || 0,
-        totalApplications: appsCount?.count || 0,
-        totalContacts: contactsCount?.count || 0,
-      },
+      stats: counts,
       recentApplications: recentApps,
       recentContacts: recentContacts,
     });

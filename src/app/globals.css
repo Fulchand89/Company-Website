@@ -106,7 +106,7 @@ aside nav::-webkit-scrollbar {
   transform: translateY(-50%);
   width: 12px;
   height: 12px;
-  background: url("/assets/images/arrow-down.png") no-repeat center/contain;
+  background: var(--arrow-image) no-repeat center/contain;
 }
 
 @media (max-width: 991px) {
@@ -182,6 +182,17 @@ aside nav::-webkit-scrollbar {
   color: #cbd5e1;
   line-height: 1.75;
   margin-bottom: 1rem;
+}
+
+.blog-rich-content a[href] {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.blog-rich-content a[href]:hover,
+.blog-rich-content a[href]:focus-visible {
+  color: #93c5fd;
 }
 
 .blog-rich-content ul,

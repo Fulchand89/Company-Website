@@ -13,7 +13,7 @@ import {
   AlertCircle
 } from "lucide-react";
 import Pagination from "@/components/Pagination";
-import Image from "next/image";
+import Image from "@/components/SiteImage";
 
 export default function EventsManagementPage() {
   const [events, setEvents] = useState([]);

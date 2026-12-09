@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/IntentLink";
+import Image from "@/components/SiteImage";
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2026);
