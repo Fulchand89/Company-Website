@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link, { useLinkStatus } from "next/link";
+import { primaryRoutes, warmDevRoute } from "@/lib/primary-navigation";
 
 function NavigationFeedback() {
   const { pending } = useLinkStatus();
@@ -14,21 +15,30 @@ function NavigationFeedback() {
 
 export default function IntentLink({ children, onMouseEnter, onFocus, onTouchStart, ...props }) {
   const [prefetch, setPrefetch] = useState(false);
+  const primary = primaryRoutes.includes(props.href);
+
+  const prepareLink = () => {
+    if (primary) {
+      if (!navigator.connection?.saveData) warmDevRoute(props.href);
+    } else {
+      setPrefetch(true);
+    }
+  };
 
   return (
     <Link
       {...props}
-      prefetch={prefetch ? null : false}
+      prefetch={primary ? true : prefetch ? null : false}
       onMouseEnter={(event) => {
-        setPrefetch(true);
+        prepareLink();
         onMouseEnter?.(event);
       }}
       onFocus={(event) => {
-        setPrefetch(true);
+        prepareLink();
         onFocus?.(event);
       }}
       onTouchStart={(event) => {
-        setPrefetch(true);
+        prepareLink();
         onTouchStart?.(event);
       }}
     >

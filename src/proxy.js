@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-export function middleware(request) {
+export function proxy(request) {
   const { pathname } = request.nextUrl;
 
   // Protect admin routes except login and reset-password
@@ -25,7 +25,7 @@ export function middleware(request) {
         return response;
       }
     } catch (error) {
-      console.error("Middleware Session Parsing Error:", error);
+      console.error("Proxy Session Parsing Error:", error);
       const response = NextResponse.redirect(new URL("/admin/login", request.url));
       response.cookies.delete(cookieName);
       return response;

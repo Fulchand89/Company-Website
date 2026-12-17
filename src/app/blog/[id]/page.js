@@ -1,6 +1,6 @@
 import { executeQuery } from "@/lib/db";
 import Image from "@/components/SiteImage";
-import { cache } from "react";
+import { cache, Suspense } from "react";
 import { absoluteImageUrl, resolveBlogImages } from "@/lib/image-url";
 import Link from "next/link";
 import { Clock, Calendar, User, Tag, ChevronRight } from "lucide-react";
@@ -356,37 +356,13 @@ function inject2025CoreUpdateIfNeeded(contentHtml) {
 const getBlogPost = cache(async (idOrSlug) => {
   try {
     await ensureSchema();
-    const results = await executeQuery(
-      "SELECT * FROM blogs WHERE (id = ? OR slug = ?) AND status = 'published'", 
-      [idOrSlug, idOrSlug]
-    );
+    const numericId = /^\d+$/.test(idOrSlug);
+    const results = numericId
+      ? await executeQuery("SELECT * FROM blogs WHERE (id = ? OR slug = ?) AND status = 'published' LIMIT 1", [idOrSlug, idOrSlug])
+      : await executeQuery("SELECT * FROM blogs WHERE slug = ? AND status = 'published' LIMIT 1", [idOrSlug]);
     if (results && results.length > 0) {
       const post = results[0];
       
-      const [tags, relatedPosts] = await Promise.all([
-        executeQuery(
-        `SELECT t.id, t.name, t.slug 
-         FROM tags t 
-         JOIN blog_tags bt ON t.id = bt.tag_id 
-         WHERE bt.blog_id = ?`,
-          [post.id]
-        ),
-        executeQuery(
-          `SELECT DISTINCT b.id, b.slug, b.title, b.category, b.img, b.published_at 
-           FROM blogs b
-           LEFT JOIN blog_tags bt ON b.id = bt.blog_id
-           WHERE b.id != ? AND b.status = 'published' AND (b.category = ? OR bt.tag_id IN (
-             SELECT tag_id FROM blog_tags WHERE blog_id = ?
-           ))
-           ORDER BY b.published_at DESC
-           LIMIT 3`,
-          [post.id, post.category, post.id]
-        ).catch((err) => {
-          console.error("Related posts fetch error:", err);
-          return [];
-        }),
-      ]);
-
       return {
         id: post.id,
         slug: post.slug,
@@ -413,9 +389,7 @@ const getBlogPost = cache(async (idOrSlug) => {
         twitterCard: post.twitter_card,
         twitterTitle: post.twitter_title,
         twitterDescription: post.twitter_description,
-        twitterImage: post.twitter_image,
-        tags: tags || [],
-        relatedPosts: relatedPosts || []
+        twitterImage: post.twitter_image
       };
     }
   } catch (err) {
@@ -562,6 +536,89 @@ export async function generateMetadata({ params }) {
   };
 }
 
+async function ArticleTags({ post }) {
+  const tags = post.tags ?? await executeQuery(
+    `SELECT t.id, t.name, t.slug
+     FROM tags t JOIN blog_tags bt ON t.id = bt.tag_id
+     WHERE bt.blog_id = ?`,
+    [post.id]
+  ).catch(() => []);
+  if (!tags.length) return null;
+
+  return (
+    <div className="flex flex-wrap gap-2 mb-4">
+      <span className="flex items-center text-slate-400 text-xs gap-1 mr-1">
+        <Tag size={14} /> Tags:
+      </span>
+      {tags.map((tag) => (
+        <Link
+          key={tag.id}
+          href={`/blog?tag=${tag.slug}`}
+          className="bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-medium px-3 py-1 rounded-full transition-all no-underline"
+        >
+          #{tag.name}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+async function RelatedArticles({ post }) {
+  const relatedPosts = post.relatedPosts ?? await executeQuery(
+    `SELECT DISTINCT b.id, b.slug, b.title, b.category, b.img, b.published_at
+     FROM blogs b LEFT JOIN blog_tags bt ON b.id = bt.blog_id
+     WHERE b.id != ? AND b.status = 'published' AND (b.category = ? OR bt.tag_id IN (
+       SELECT tag_id FROM blog_tags WHERE blog_id = ?
+     ))
+     ORDER BY b.published_at DESC
+     LIMIT 3`,
+    [post.id, post.category, post.id]
+  ).catch(() => []);
+  if (!relatedPosts.length) return null;
+
+  return (
+    <section className="mt-16 pt-10 border-t border-slate-900">
+      <h4 className="text-xl md:text-2xl font-bold text-white mb-6">
+        Related Articles
+      </h4>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {relatedPosts.map((related) => (
+          <article key={related.id} className="bg-slate-950 border border-slate-900 hover:border-slate-800 rounded-xl overflow-hidden shadow-sm flex flex-col h-full group transition-all">
+            {related.img && (
+              <div className="relative w-full h-[160px]">
+                <Image
+                  src={related.img}
+                  alt={related.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 350px"
+                  loading="lazy"
+                  className="object-cover group-hover:scale-102 transition-transform duration-300"
+                />
+              </div>
+            )}
+            <div className="p-4 flex flex-col flex-grow">
+              <span className="text-[10px] font-bold text-[#dc3545] uppercase tracking-wider block mb-1.5">
+                {related.category}
+              </span>
+              <h6 className="font-semibold text-white text-sm md:text-base leading-snug line-clamp-2 mb-3 group-hover:text-red-400 transition-colors">
+                {related.title}
+              </h6>
+              <div className="mt-auto pt-2">
+                <Link
+                  href={`/blog/${related.slug || related.id}`}
+                  className="text-[#dc3545] text-xs font-semibold no-underline hover:underline inline-flex items-center gap-1"
+                >
+                  Read Post <ChevronRight size={12} />
+                </Link>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function BlogDetailPage({ params }) {
   const resolvedParams = await params;
   const id = resolvedParams.id;
@@ -699,23 +756,9 @@ export default async function BlogDetailPage({ params }) {
             </span>
           </div>
 
-          {/* Tag Badges rendering */}
-          {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-4">
-              <span className="flex items-center text-slate-400 text-xs gap-1 mr-1">
-                <Tag size={14} /> Tags:
-              </span>
-              {post.tags.map((tag) => (
-                <Link
-                  key={tag.id}
-                  href={`/blog?tag=${tag.slug}`}
-                  className="bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-medium px-3 py-1 rounded-full transition-all no-underline"
-                >
-                  #{tag.name}
-                </Link>
-              ))}
-            </div>
-          )}
+          <Suspense fallback={null}>
+            <ArticleTags post={post} />
+          </Suspense>
         </header>
 
         {/* Banner image with descriptive Alt tag, lazy loading and Next.js Image component */}
@@ -788,48 +831,9 @@ export default async function BlogDetailPage({ params }) {
 
         </div>
 
-        {/* Related Blogs Section */}
-        {post.relatedPosts && post.relatedPosts.length > 0 && (
-          <section className="mt-16 pt-10 border-t border-slate-900">
-            <h4 className="text-xl md:text-2xl font-bold text-white mb-6">
-              Related Articles
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {post.relatedPosts.map((related) => (
-                <article key={related.id} className="bg-slate-950 border border-slate-900 hover:border-slate-800 rounded-xl overflow-hidden shadow-sm flex flex-col h-full group transition-all">
-                  {related.img && (
-                    <div className="relative w-full h-[160px]">
-                      <Image
-                        src={related.img}
-                        alt={related.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 350px"
-                        loading="lazy"
-                        className="object-cover group-hover:scale-102 transition-transform duration-300"
-                      />
-                    </div>
-                  )}
-                  <div className="p-4 flex flex-col flex-grow">
-                    <span className="text-[10px] font-bold text-[#dc3545] uppercase tracking-wider block mb-1.5">
-                      {related.category}
-                    </span>
-                    <h6 className="font-semibold text-white text-sm md:text-base leading-snug line-clamp-2 mb-3 group-hover:text-red-400 transition-colors">
-                      {related.title}
-                    </h6>
-                    <div className="mt-auto pt-2">
-                      <Link 
-                        href={`/blog/${related.slug || related.id}`} 
-                        className="text-[#dc3545] text-xs font-semibold no-underline hover:underline inline-flex items-center gap-1"
-                      >
-                        Read Post <ChevronRight size={12} />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
+        <Suspense fallback={null}>
+          <RelatedArticles post={post} />
+        </Suspense>
       </div>
     </>
   );

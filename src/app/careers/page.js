@@ -122,7 +122,8 @@ export default function CareerPage() {
   });
   const [appStatus, setAppStatus] = useState({ type: "", message: "" });
   const [appLoading, setAppLoading] = useState(false);
-  const [allActiveJobs, setAllActiveJobs] = useState([]);
+  const [allActiveJobs, setAllActiveJobs] = useState(null);
+  const applicationJobs = allActiveJobs ?? jobs;
 
   const openApplyModal = (jobTitle = "") => {
     setAppForm({
@@ -210,21 +211,26 @@ export default function CareerPage() {
     fetchJobs();
   }, [page]);
 
-  // Fetch all active jobs dynamically to populate position select dropdown
   useEffect(() => {
+    if (!showApplyModal || allActiveJobs !== null) return;
+
+    const controller = new AbortController();
     async function fetchAllActiveJobs() {
       try {
-        const res = await fetch("/api/jobs");
+        const res = await fetch("/api/jobs", { signal: controller.signal });
         if (res.ok) {
           const data = await res.json();
-          setAllActiveJobs(data || []);
+          if (!controller.signal.aborted) setAllActiveJobs(data || []);
         }
       } catch (err) {
-        console.error("Failed to fetch all jobs for application dropdown:", err);
+        if (!controller.signal.aborted) {
+          console.error("Failed to fetch all jobs for application dropdown:", err);
+        }
       }
     }
     fetchAllActiveJobs();
-  }, []);
+    return () => controller.abort();
+  }, [showApplyModal, allActiveJobs]);
 
   const steps = [
     {
@@ -268,6 +274,7 @@ export default function CareerPage() {
         description="We are looking for creative problem solvers, ambitious builders, and detail-oriented thinkers to help shape the future of technology."
         ctaText="View Open Positions"
         ctaHref="#openings"
+        bgImage="/assets/images/about/aboutbg.webp"
       />
 
       {/* Why Work With Us */}
@@ -595,7 +602,11 @@ export default function CareerPage() {
                   required
                 >
                   <option value="General Application">General Application</option>
-                  {allActiveJobs.map((job) => (
+                  {appForm.position !== "General Application" &&
+                    !applicationJobs.some((job) => job.title === appForm.position) && (
+                      <option value={appForm.position}>{appForm.position}</option>
+                    )}
+                  {applicationJobs.map((job) => (
                     <option key={job.id} value={job.title}>
                       {job.title}
                     </option>

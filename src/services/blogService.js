@@ -117,11 +117,15 @@ export function inject2025CoreUpdateIfNeeded(contentHtml) {
   return contentHtml + "\n" + CORE_UPDATE_2025_HTML;
 }
 
-let schemaInitialized = false;
+let schemaReady;
 
 // Ensure database schema matches target requirements dynamically without overwriting existing data
-export async function ensureSchema() {
-  if (schemaInitialized) return;
+export function ensureSchema() {
+  schemaReady ??= initializeSchema();
+  return schemaReady;
+}
+
+async function initializeSchema() {
   try {
     // 1. Ensure blogs table exists
     await executeQuery(`
@@ -210,9 +214,9 @@ export async function ensureSchema() {
     // Set existing seed blogs to 'published' so they show on the frontend listing immediately
     await executeQuery("UPDATE blogs SET status = 'published' WHERE status IS NULL OR status = ''");
 
-    schemaInitialized = true;
     console.log("Database schema verification for blogs table completed successfully.");
   } catch (err) {
+    schemaReady = undefined;
     console.error("Failed to dynamically verify or update database schema for blogs:", err);
   }
 }

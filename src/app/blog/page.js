@@ -2,18 +2,23 @@
 
 import { imageBackground } from "@/lib/image-url";
 import Image from "@/components/SiteImage";
-import Link from "@/components/IntentLink";
+import Link, { useLinkStatus } from "next/link";
+import Script from "next/script";
 import { useState, useEffect } from "react";
 import { BlogSkeleton } from "@/components/Skeleton";
 import Pagination from "@/components/Pagination";
 
+function ReadMoreLabel() {
+  const { pending } = useLinkStatus();
+  return pending ? <span role="status">Loading…</span> : "Read More →";
+}
+
 export default function BlogPage() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(null);
   const [totalPages, setTotalPages] = useState(1);
   const [selectedTag, setSelectedTag] = useState("");
-  const [clickedBlogSlug, setClickedBlogSlug] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [categories, setCategories] = useState([
     { name: "All Posts", slug: "" }
@@ -30,9 +35,23 @@ export default function BlogPage() {
     }
   };
 
-  // Existing effect to fetch blogs already reacts to `page` changes
+  useEffect(() => {
+    function restoreFilters() {
+      const params = new URLSearchParams(window.location.search);
+      const pageNumber = Number(params.get("page"));
+      setPage(Number.isSafeInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1);
+      setSelectedCategory(params.get("category") || "");
+      setSelectedTag(params.get("tag") || "");
+    }
+
+    restoreFilters();
+    window.addEventListener("popstate", restoreFilters);
+    return () => window.removeEventListener("popstate", restoreFilters);
+  }, []);
 
   useEffect(() => {
+    if (page === null) return;
+    const controller = new AbortController();
     async function fetchBlogs() {
       setLoading(true);
       try {
@@ -44,7 +63,7 @@ export default function BlogPage() {
           queryParams += `&tag=${encodeURIComponent(selectedTag)}`;
         }
 
-        const res = await fetch(`/api/blog?${queryParams}`);
+        const res = await fetch(`/api/blog?${queryParams}`, { signal: controller.signal });
         if (res.ok) {
           const data = await res.json();
           if (data.data) {
@@ -67,12 +86,13 @@ export default function BlogPage() {
           }
         }
       } catch (err) {
-        console.error("Failed to fetch blogs:", err);
+        if (!controller.signal.aborted) console.error("Failed to fetch blogs:", err);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
     fetchBlogs();
+    return () => controller.abort();
   }, [page, selectedCategory, selectedTag]);
 
   const handleCategoryClick = (catName) => {
@@ -101,9 +121,19 @@ export default function BlogPage() {
   };
 
   const displayList = blogs || [];
+  // Next's router only prefetches in production. Local Chrome and Edge can prepare
+  // the article document as the reader browses the three cards on this page.
+  const prefetchDocuments = process.env.NODE_ENV === "development" &&
+    typeof HTMLScriptElement !== "undefined" && HTMLScriptElement.supports?.("speculationrules");
+  const ArticleLink = prefetchDocuments ? "a" : Link;
 
   return (
     <>
+      {prefetchDocuments && displayList.length > 0 && (
+        <Script id="local-blog-articles" type="speculationrules">{JSON.stringify({
+          prefetch: [{ where: { selector_matches: "a[data-blog-article]" }, eagerness: "eager" }]
+        })}</Script>
+      )}
       <section className="hero-section">
         <div style={{ backgroundImage: imageBackground("/assets/images/blog/blog-bg.webp") }} className="hero-content w-full h-[440px] text-white bg-center bg-cover bg-no-repeat  py-35">
           <div className="text-center text-white my-5" style={{ paddingTop: "70px", paddingBottom: "0px" }}>
@@ -113,7 +143,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="w-full p-5 bg-white rounded-[32px] my-4 relative">
+      <section className="relative w-full bg-white p-5">
         {/* Active Filter Banner */}
         {(selectedCategory || selectedTag) && (
           <div className="mb-6 p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between mx-3">
@@ -215,23 +245,14 @@ export default function BlogPage() {
                       <h6 className="font-semibold text-[#0f172a] text-base leading-snug">{post.title}</h6>
                       <p className="text-[#6c757d] text-sm mt-2 line-clamp-3">{post.excerpt}</p>
                       <div className="mt-auto pt-3">
-                        <Link
+                        <ArticleLink
                           href={`/blog/${post.slug || post.id}`}
+                          data-blog-article=""
+                          prefetch={prefetchDocuments ? undefined : true}
                           className="text-[#dc3545] no-underline text-sm font-medium hover:underline inline-flex items-center gap-1.5"
-                          onClick={() => setClickedBlogSlug(post.slug || post.id)}
                         >
-                          {clickedBlogSlug === (post.slug || post.id) ? (
-                            <>
-                              Loading
-                              <svg className="animate-spin h-3.5 w-3.5 text-[#dc3545]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                              </svg>
-                            </>
-                          ) : (
-                            "Read More →"
-                          )}
-                        </Link>
+                          {prefetchDocuments ? "Read More →" : <ReadMoreLabel />}
+                        </ArticleLink>
                       </div>
                     </div>
                   </div>

@@ -67,24 +67,27 @@ export default function TestimonialPage() {
   const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function fetchTestimonials() {
-      setLoading(true);
       try {
-        const res = await fetch(`/api/testimonials?page=${page}&limit=9`);
+        const res = await fetch(`/api/testimonials?page=${page}&limit=9`, {
+          signal: controller.signal,
+        });
         if (res.ok) {
           const data = await res.json();
-          if (data.data && data.data.length > 0) {
+          if (!controller.signal.aborted && data.data?.length > 0) {
             setTestimonials(data.data);
             setTotalPages(data.pagination?.totalPages || 1);
           }
         }
       } catch (err) {
-        console.error("Failed to fetch testimonials:", err);
+        if (!controller.signal.aborted) console.error("Failed to fetch testimonials:", err);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
     fetchTestimonials();
+    return () => controller.abort();
   }, [page]);
 
   const displayList = testimonials.length > 0 ? testimonials : INITIAL_TESTIMONIALS;
@@ -96,7 +99,7 @@ export default function TestimonialPage() {
           className="hero-content w-full text-white py-15"
           style={{
             background:
-              `${imageBackground("/assets/images/testnomail/testnomial-bg.png")} center/cover no-repeat`,
+              `${imageBackground("/assets/images/testnomail/testnomial-bg.webp")} center/cover no-repeat`,
           }} >
           <div className="text-center text-white max-w-7xl mx-auto w-full px-4" style={{ paddingTop: "140px", paddingBottom: "80px" }}>
             <h1 className="font-bold text-4xl md:text-5xl">Testimonials</h1>
@@ -123,7 +126,11 @@ export default function TestimonialPage() {
               <Pagination
                 currentPage={page}
                 totalPages={totalPages}
-                onPageChange={(p) => setPage(p)}
+                onPageChange={(nextPage) => {
+                  if (nextPage === page) return;
+                  setLoading(true);
+                  setPage(nextPage);
+                }}
               />
             </div>
           )}

@@ -1,5 +1,4 @@
 import "./globals.css";
-import "swiper/css";
 import RootLayoutClient from "@/components/RootLayoutClient";
 import { imageBackground, imageUrl } from "@/lib/image-url";
 

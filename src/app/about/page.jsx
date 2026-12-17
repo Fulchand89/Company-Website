@@ -288,7 +288,7 @@ export default function AboutPage() {
         <div
           className="p-5 flex items-center w-full text-white min-h-[260px] xl:min-h-[300px] 2xl:min-h-[360px]"
           style={{
-            background: `${imageBackground("/assets/images/about/aboutbg.png")} center/cover no-repeat`,
+            background: `${imageBackground("/assets/images/about/aboutbg.webp")} center/cover no-repeat`,
           }}
         >
           <div className="text-center text-white w-full max-w-7xl mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24 xl:pt-40 xl:pb-28 2xl:pt-48 2xl:pb-36">

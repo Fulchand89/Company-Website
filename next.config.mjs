@@ -34,16 +34,6 @@ const nextConfig = {
     if (process.env.NODE_ENV !== "production") return [];
     return [
       {
-        // Versioned static assets Next.js emits (JS chunks, CSS, fonts)
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
         // Public images, icons, favicons, fonts
         source: "/assets/:path*",
         headers: [

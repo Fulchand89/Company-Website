@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
-    "start": "next start",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 node --require ./production-env.cjs node_modules/next/dist/bin/next build",
+    "start": "node --require ./production-env.cjs node_modules/next/dist/bin/next start",
     "lint": "eslint"
   },
   "dependencies": {

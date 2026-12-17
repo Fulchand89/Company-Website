@@ -5,14 +5,60 @@ import { useHeroBackground } from "@/hooks/useHeroBackground";
 import Image from "@/components/SiteImage";
 import Link from "@/components/IntentLink";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import TestimonialSkeleton from "@/components/TestimonialSkeleton";
 import BlogSkeleton from "@/components/BlogSkeleton";
 import TeamSkeleton from "@/components/TeamSkeleton";
 
-const TestimonialSwiper = dynamic(() => import("@/components/TestimonialSwiper"), { ssr: false });
-const TeamSwiper = dynamic(() => import("@/components/TeamSwiper"), { ssr: false });
+const TestimonialSwiper = dynamic(() => import("@/components/TestimonialSwiper"), {
+  ssr: false,
+  loading: () => <TestimonialSkeleton count={6} />,
+});
+const TeamSwiper = dynamic(() => import("@/components/TeamSwiper"), {
+  ssr: false,
+  loading: () => <TeamSkeleton count={4} />,
+});
+
+function useSectionData(url, errorMessage) {
+  const sectionRef = useRef(null);
+  const [result, setResult] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const load = async () => {
+      try {
+        const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const { data } = await response.json();
+        if (!controller.signal.aborted) setResult({ data: data ?? [] });
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error(errorMessage, error);
+        setResult({ error: errorMessage });
+      }
+    };
+
+    let observer;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting || controller.signal.aborted) return;
+        observer.disconnect();
+        load();
+      }, { rootMargin: "600px 0px" });
+      observer.observe(sectionRef.current);
+    } else {
+      load();
+    }
+
+    return () => {
+      observer?.disconnect();
+      controller.abort();
+    };
+  }, [url, errorMessage]);
+
+  return [sectionRef, result];
+}
 
 
 
@@ -140,77 +186,13 @@ export default function HomePage() {
   const [status, setStatus] = useState({ type: "", message: "" });
   const [loading, setLoading] = useState(false);
 
-  const [dynamicBlogs, setDynamicBlogs] = useState([]);
-  const [dynamicTestimonials, setDynamicTestimonials] = useState([]);
-  const [dynamicTeam, setDynamicTeam] = useState([]);
-
-  const [blogsLoading, setBlogsLoading] = useState(true);
-  const [testimonialsLoading, setTestimonialsLoading] = useState(true);
-  const [teamLoading, setTeamLoading] = useState(true);
+  const [blogsRef, blogs] = useSectionData("/api/blog?limit=3", "Failed to load blogs.");
+  const [testimonialsRef, testimonialData] = useSectionData(
+    "/api/testimonials?limit=10",
+    "Failed to load testimonials.",
+  );
+  const [teamRef, team] = useSectionData("/api/teams", "Failed to load team members.");
   const [clickedBlogSlug, setClickedBlogSlug] = useState(null);
-
-  const [blogsError, setBlogsError] = useState(null);
-  const [testimonialsError, setTestimonialsError] = useState(null);
-  const [teamError, setTeamError] = useState(null);
-
-  useEffect(() => {
-    // Fetch blogs
-    fetch("/api/blog?limit=3", { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch blogs");
-        return res.json();
-      })
-      .then((data) => {
-        if (data?.data) {
-          setDynamicBlogs(data.data);
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching blogs:", err);
-        setBlogsError("Failed to load blogs.");
-      })
-      .finally(() => {
-        setBlogsLoading(false);
-      });
-
-    // Fetch testimonials
-    fetch("/api/testimonials?limit=10", { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch testimonials");
-        return res.json();
-      })
-      .then((data) => {
-        if (data?.data) {
-          setDynamicTestimonials(data.data);
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching testimonials:", err);
-        setTestimonialsError("Failed to load testimonials.");
-      })
-      .finally(() => {
-        setTestimonialsLoading(false);
-      });
-
-    // Fetch team members
-    fetch("/api/teams", { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch team members");
-        return res.json();
-      })
-      .then((data) => {
-        if (data?.data) {
-          setDynamicTeam(data.data);
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching team members:", err);
-        setTeamError("Failed to load team members.");
-      })
-      .finally(() => {
-        setTeamLoading(false);
-      });
-  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -432,7 +414,7 @@ export default function HomePage() {
         </div>
       </section>
       {/* ── INDUSTRIES WE SERVE ── */}
-      <section className="p-6 lg:p-10 bg-white" suppressHydrationWarning>
+      <section ref={testimonialsRef} className="p-6 lg:p-10 bg-white" suppressHydrationWarning>
         <div className="max-w-7xl mx-auto w-full text-[#0f172a]">
           <h2 className="text-black text-2xl lg:text-3xl font-bold mb-4">
             Industries We Serve
@@ -585,35 +567,35 @@ export default function HomePage() {
             We take pride in building lasting partnerships through quality work, timely delivery, and transparent
             communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.
           </p>
-          {testimonialsLoading ? (
+          {!testimonialData ? (
             <TestimonialSkeleton count={6} />
-          ) : testimonialsError ? (
-            <div className="text-red-500 font-semibold p-4 text-center">{testimonialsError}</div>
+          ) : testimonialData.error ? (
+            <div className="text-red-500 font-semibold p-4 text-center">{testimonialData.error}</div>
           ) : (
-            <TestimonialSwiper testimonials={dynamicTestimonials} />
+            <TestimonialSwiper testimonials={testimonialData.data} />
           )}
         </div>
       </section>
 
       {/* ── OUR TEAMS ── */}
-      <section className="p-6 lg:p-10 text-white">
+      <section ref={teamRef} className="p-6 lg:p-10 text-white">
         <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-2xl lg:text-3xl font-bold mb-4">Our Teams</h2>
           <p className="text-base lg:text-lg text-gray-300 leading-relaxed mb-8 max-w-4xl">
             Showcasing innovation, creativity, and results through impactful digital solutions.
           </p>
-          {teamLoading ? (
+          {!team ? (
             <TeamSkeleton count={4} />
-          ) : teamError ? (
-            <div className="text-red-500 font-semibold p-4 text-center">{teamError}</div>
+          ) : team.error ? (
+            <div className="text-red-500 font-semibold p-4 text-center">{team.error}</div>
           ) : (
-            <TeamSwiper teamMembers={dynamicTeam} />
+            <TeamSwiper teamMembers={team.data} />
           )}
         </div>
       </section>
 
       {/* ── BLOG ── */}
-      <section className="p-6 lg:p-10 bg-white">
+      <section ref={blogsRef} className="p-6 lg:p-10 bg-white">
         <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-2xl lg:text-3xl font-bold text-[#0f172a] mb-4">Blog</h2>
           <p className="text-base lg:text-base text-[#0f172a] leading-relaxed mb-8 max-w-4xl">
@@ -621,14 +603,14 @@ export default function HomePage() {
             and transparent communication. Our client testimonials reflect the trust and satisfaction
             we strive to achieve in every project.
           </p>
-          {blogsLoading ? (
+          {!blogs ? (
             <BlogSkeleton count={3} />
-          ) : blogsError ? (
-            <div className="text-red-500 font-semibold p-4 text-center">{blogsError}</div>
+          ) : blogs.error ? (
+            <div className="text-red-500 font-semibold p-4 text-center">{blogs.error}</div>
           ) : (
             <>
               <div className="flex flex-wrap -mx-3 gap-4">
-                {dynamicBlogs.map((item, i) => (
+                {blogs.data.map((item, i) => (
                   <div key={i} className="w-full lg:w-[calc(33.333%-11px)] md:w-[calc(50%-8px)] px-3">
                     <div className="h-full flex flex-col gap-3">
                       <Image
@@ -678,8 +660,9 @@ export default function HomePage() {
 
       {/* ── CTA BANNER ── */}
 
-      <section style={{ backgroundImage: imageBackground("/assets/images/hero/bottom.png") }} className="relative w-full flex items-center bg-cover bg-center bg-no-repeat py-[90px] overflow-hidden">
-        <div className="max-w-7xl mx-auto w-full px-6 lg:px-12">
+      <section className="relative w-full flex items-center py-[90px] overflow-hidden">
+        <Image src="/assets/images/hero/bottom.png" alt="" fill sizes="100vw" className="object-cover" />
+        <div className="relative max-w-7xl mx-auto w-full px-6 lg:px-12">
           <div className="flex flex-wrap">
             <div className="w-full text-white">
               <h2 className="font-bold text-2xl lg:text-3xl leading-tight">

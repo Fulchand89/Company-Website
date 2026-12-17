@@ -144,7 +144,7 @@ export default function PortfolioPage() {
           className="flex items-center w-full text-white"
           style={{
             background:
-              `${imageBackground("/assets/images/protfolio/protfolio-bg.png")} center/cover no-repeat`,
+              `${imageBackground("/assets/images/protfolio/protfolio-bg.webp")} center/cover no-repeat`,
             minHeight: "500px",
             padding: "80px 0",
           }}

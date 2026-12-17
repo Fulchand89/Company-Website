@@ -1,10 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @import "swiper/css";
 @import "swiper/css/navigation";
 @import "swiper/css/pagination";
-
-@source "../../src/app/**/*.{js,jsx,ts,tsx}";
-@source "../../src/components/**/*.{js,jsx,ts,tsx}";
 
 :root {
   --background: #000000;
