@@ -4,7 +4,9 @@ import { cookies } from "next/headers";
 
 export async function POST(request) {
   try {
-    const { email, password } = await request.json();
+    const body = await request.json().catch(() => null);
+    const email = body?.email;
+    const password = body?.password;
 
     if (!email || !password) {
       return NextResponse.json(

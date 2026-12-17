@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { blogService } from "@/services/blogService";
+import { clearBlogCache } from "@/app/api/blog/route";
+
+export const dynamic = "force-dynamic";
 
 // Helper to check admin authorization
 async function checkAuth() {
@@ -36,17 +40,17 @@ export async function GET(request) {
     const category = searchParams.get("category") || "";
     const status = searchParams.get("status") || "";
 
-    const result = await blogService.getPaginatedBlogsForAdmin({
-      search,
-      category,
-      status,
-      page,
-      limit
-    });
-
-    // Also get categories and tags list for dropdown filters/inputs
-    const categories = await blogService.getAllCategories();
-    const tags = await blogService.getAllTags();
+    const [result, categories, tags] = await Promise.all([
+      blogService.getPaginatedBlogsForAdmin({
+        search,
+        category,
+        status,
+        page,
+        limit
+      }),
+      blogService.getAllCategories(),
+      blogService.getAllTags()
+    ]);
 
     return NextResponse.json({
       ...result,
@@ -80,6 +84,15 @@ export async function POST(request) {
     }
 
     const newBlog = await blogService.createBlog(body);
+
+    try {
+      clearBlogCache();
+      revalidatePath("/");
+      revalidatePath("/blog");
+      if (newBlog?.slug) revalidatePath(`/blog/${newBlog.slug}`);
+    } catch (rErr) {
+      console.warn("Blog revalidate warning:", rErr);
+    }
 
     return NextResponse.json(
       { message: "Blog post created successfully", data: newBlog },

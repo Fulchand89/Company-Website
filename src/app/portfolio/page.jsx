@@ -2,15 +2,28 @@
 
 import { imageBackground } from "@/lib/image-url";
 import Image from "@/components/SiteImage";
-import Link from "@/components/IntentLink";
+import Link, { useLinkStatus } from "next/link";
+import Script from "next/script";
 import { useState, useEffect } from "react";
 
 const techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
 
+function PortfolioPendingStatus() {
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+
+  return (
+    <span role="status" className="inline-block mt-3 text-xs font-semibold text-red-400 animate-pulse">
+      Opening case study...
+    </span>
+  );
+}
+
 // ─── Portfolio Card ───────────────────────────────────────────────────────────
 
-function PortfolioCard({ num, title, img, text, href, onClick }) {
+function PortfolioCard({ num, title, img, text, href, prefetchDocuments }) {
   const imageSrc = img || "/assets/images/protfolio/protfolio1.png";
+  const ProjectLink = prefetchDocuments ? "a" : Link;
 
   const inner = (
     <div className="bg-[#212529] text-white rounded-2xl mb-8 overflow-hidden p-4 min-h-[380px] hover:border-red-600/50 transition duration-300">
@@ -31,6 +44,7 @@ function PortfolioCard({ num, title, img, text, href, onClick }) {
             {num} <br /> {title}
           </h2>
           <p className="text-base text-gray-300 leading-relaxed">{text}</p>
+          {!prefetchDocuments && href && <PortfolioPendingStatus />}
         </div>
       </div>
     </div>
@@ -38,9 +52,14 @@ function PortfolioCard({ num, title, img, text, href, onClick }) {
 
   if (href) {
     return (
-      <Link href={href} onClick={onClick} className="no-underline block">
+      <ProjectLink
+        href={href}
+        data-portfolio-card={prefetchDocuments ? "" : undefined}
+        prefetch={prefetchDocuments ? undefined : true}
+        className="no-underline block"
+      >
         {inner}
-      </Link>
+      </ProjectLink>
     );
   }
   return inner;
@@ -58,9 +77,17 @@ export default function PortfolioPage() {
     { id: "digitalmarketing", label: "Digital Marketing" },
   ]);
   const [loading, setLoading] = useState(true);
-  const [navigatingProject, setNavigatingProject] = useState(false);
+  const [prefetchDocuments, setPrefetchDocuments] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 5;
+
+  useEffect(() => {
+    setPrefetchDocuments(
+      process.env.NODE_ENV === "development" &&
+        typeof HTMLScriptElement !== "undefined" &&
+        Boolean(HTMLScriptElement.supports?.("speculationrules"))
+    );
+  }, []);
 
   useEffect(() => {
     async function loadPortfolioData() {
@@ -138,6 +165,18 @@ export default function PortfolioPage() {
 
   return (
     <>
+      {prefetchDocuments && paginatedProjects.length > 0 && (
+        <Script id="local-portfolio-projects" type="speculationrules">
+          {JSON.stringify({
+            prefetch: [
+              {
+                where: { selector_matches: "a[data-portfolio-card]" },
+                eagerness: "eager",
+              },
+            ],
+          })}
+        </Script>
+      )}
       {/* ── HERO ── */}
       <section className="hero-section">
         <div
@@ -149,7 +188,7 @@ export default function PortfolioPage() {
             padding: "80px 0",
           }}
         >
-          <div className="max-w-7xl mx-auto w-full px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto w-full px-6 lg:px-10">
             <div className="flex flex-wrap items-center">
               {/* Text Column */}
               <div className="w-full lg:w-1/2 mb-4 mt-5 lg:mb-0 text-center lg:text-left">
@@ -177,9 +216,10 @@ export default function PortfolioPage() {
       </section>
 
       {/* ── TABS + PROJECTS ── */}
-      <section className="p-5 max-w-7xl mx-auto">
+      <section className="py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
         {/* Dynamic Tab Pills */}
-        <ul className="flex flex-col md:flex-row md:flex-wrap justify-center items-stretch md:items-center gap-3 md:gap-35 mb-8 list-none p-0 m-0">
+        <ul className="flex flex-col md:flex-row md:flex-wrap justify-center items-stretch md:items-center gap-3 md:gap-4 mb-10 mt-0 mx-0 list-none p-0">
           {categories.map((tab) => (
             <li key={tab.id} className="w-full md:w-auto">
               <button
@@ -241,12 +281,7 @@ export default function PortfolioPage() {
                     img={item.img}
                     text={item.text}
                     href={item.href || `/portfolio/${item.slug || item.id}`}
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || (e.button && e.button !== 0)) {
-                        return;
-                      }
-                      setNavigatingProject(true);
-                    }}
+                    prefetchDocuments={prefetchDocuments}
                   />
                 );
               })}
@@ -294,10 +329,11 @@ export default function PortfolioPage() {
             </>
           )}
         </div>
+        </div>
       </section>
 
       {/* ── TECH LOGO AUTO-SCROLL ── */}
-      <div className="py-8 overflow-hidden">
+      <div className="py-10 lg:py-12 overflow-hidden">
         <div className="flex gap-8 animate-[slide_4s_linear_infinite]">
           {techLogos.map((n, i) => (
             <div key={i} className="shrink-0">
@@ -313,21 +349,6 @@ export default function PortfolioPage() {
           ))}
         </div>
       </div>
-
-      {/* Full-screen loader overlay when navigating to a project */}
-      {navigatingProject && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-[9999] flex flex-col items-center justify-center">
-          <div className="flex flex-col items-center gap-4 text-center">
-            <div className="relative w-16 h-16">
-              <div className="absolute inset-0 rounded-full border-4 border-zinc-800" />
-              <div className="absolute inset-0 rounded-full border-4 border-[#B30D29] border-t-transparent animate-spin" />
-            </div>
-            <p className="text-gray-300 text-lg font-semibold animate-pulse mt-2">
-              Loading Project Details...
-            </p>
-          </div>
-        </div>
-      )}
     </>
   );
 }

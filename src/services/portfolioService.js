@@ -1,4 +1,4 @@
-import { executeQuery } from "@/lib/db";
+import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
 function parseJsonSafe(val, defaultVal = []) {
   if (!val) return defaultVal;
@@ -10,14 +10,29 @@ function parseJsonSafe(val, defaultVal = []) {
   }
 }
 
-let isSchemaEnsured = false;
+const PORTFOLIO_SCHEMA_KEY = "_portfolioSchemaChecked";
+const DETAIL_CACHE_KEY = "_portfolioDetailCache";
+const DETAIL_CACHE_TTL = 60_000;
+
+function getDetailCacheMap() {
+  if (!globalThis[DETAIL_CACHE_KEY]) {
+    globalThis[DETAIL_CACHE_KEY] = new Map();
+  }
+  return globalThis[DETAIL_CACHE_KEY];
+}
+
+/**
+ * Clears cached portfolio case study detail records across route modules.
+ */
+export function clearPortfolioDetailCache() {
+  getDetailCacheMap().clear();
+}
 
 /**
  * Ensures that the 'portfolio' database table exists and contains initial seed projects if empty.
  */
 export async function ensureSchema() {
-  if (isSchemaEnsured) return;
-  try {
+  return ensureSchemaOnce(PORTFOLIO_SCHEMA_KEY, async () => {
     const createTableQuery = `
       CREATE TABLE IF NOT EXISTS portfolio (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -267,10 +282,11 @@ export async function ensureSchema() {
         defaultDeliverables, defaultTech, defaultGallery
       ]);
     }
-    isSchemaEnsured = true;
-  } catch (error) {
-    console.error("[portfolioService] ensureSchema Error:", error);
-  }
+  });
+}
+
+function runWithPortfolioSchema(queryFn) {
+  return runWithSchema(PORTFOLIO_SCHEMA_KEY, ensureSchema, queryFn);
 }
 
 /**
@@ -290,10 +306,11 @@ export function generateSlug(title) {
  * Retrieves dynamic list of unique categories currently in database
  */
 export async function getCategories() {
-  await ensureSchema();
   try {
-    const rows = await executeQuery(
-      "SELECT DISTINCT category FROM portfolio WHERE status = 'published' AND category IS NOT NULL AND category != ''"
+    const rows = await runWithPortfolioSchema(() =>
+      executeQuery(
+        "SELECT DISTINCT category FROM portfolio WHERE status = 'published' AND category IS NOT NULL AND category != ''"
+      )
     );
     const dbCategories = (rows || []).map(r => r.category);
 
@@ -323,7 +340,6 @@ export async function getCategories() {
  * Public GET: Retrieves published portfolio projects with pagination & category filtering
  */
 export async function getPublicProjects({ category = "all", page = 1, limit = 20 } = {}) {
-  await ensureSchema();
   const offset = (page - 1) * limit;
 
   let countSql = "SELECT COUNT(*) as total FROM portfolio WHERE status = 'published'";
@@ -344,10 +360,12 @@ export async function getPublicProjects({ category = "all", page = 1, limit = 20
 
   dataSql += " ORDER BY display_order ASC, created_at DESC LIMIT ? OFFSET ?";
 
-  const [countResult, rows] = await Promise.all([
-    executeQuery(countSql, params),
-    executeQuery(dataSql, [...params, limit, offset])
-  ]);
+  const [countResult, rows] = await runWithPortfolioSchema(() =>
+    Promise.all([
+      executeQuery(countSql, params),
+      executeQuery(dataSql, [...params, limit, offset])
+    ])
+  );
 
   const total = countResult[0]?.total || 0;
   const totalPages = Math.ceil(total / limit) || 1;
@@ -383,10 +401,26 @@ export async function getPublicProjects({ category = "all", page = 1, limit = 20
  * Retrieves a single project detail by slug or numeric ID with full Case Study data
  */
 export async function getProjectBySlugOrId(slugOrId) {
-  await ensureSchema();
-  const rows = await executeQuery(
-    "SELECT * FROM portfolio WHERE (slug = ? OR id = ?) AND status = 'published'",
-    [slugOrId, slugOrId]
+  const cacheKey = String(slugOrId || "").trim().toLowerCase();
+  if (!cacheKey) return null;
+
+  const detailCache = getDetailCacheMap();
+  const cached = detailCache.get(cacheKey);
+  if (cached && Date.now() - cached.ts <= DETAIL_CACHE_TTL) {
+    return cached.data;
+  }
+
+  const isNumericId = /^\d+$/.test(String(slugOrId).trim());
+  const rows = await runWithPortfolioSchema(() =>
+    isNumericId
+      ? executeQuery(
+          "SELECT * FROM portfolio WHERE (id = ? OR slug = ?) AND status = 'published' LIMIT 1",
+          [Number(slugOrId), slugOrId]
+        )
+      : executeQuery(
+          "SELECT * FROM portfolio WHERE slug = ? AND status = 'published' LIMIT 1",
+          [slugOrId]
+        )
   );
 
   if (!rows || rows.length === 0) {
@@ -441,7 +475,7 @@ export async function getProjectBySlugOrId(slugOrId) {
     "/assets/images/protfolio/protfolio3.png"
   ]);
 
-  return {
+  const projectData = {
     id: item.id,
     slug: item.slug,
     title: item.title,
@@ -471,13 +505,19 @@ export async function getProjectBySlugOrId(slugOrId) {
     updated_at: item.updated_at,
     relatedItems: relatedItems || []
   };
+
+  const entry = { data: projectData, ts: Date.now() };
+  detailCache.set(cacheKey, entry);
+  if (item.slug) detailCache.set(String(item.slug).toLowerCase(), entry);
+  detailCache.set(String(item.id), entry);
+
+  return projectData;
 }
 
 /**
  * Admin GET: Returns paginated list of projects with search and filters
  */
 export async function getAdminProjects({ search = "", category = "", status = "", page = 1, limit = 10 } = {}) {
-  await ensureSchema();
   const offset = (page - 1) * limit;
 
   let countSql = "SELECT COUNT(*) as total FROM portfolio WHERE 1=1";
@@ -505,10 +545,12 @@ export async function getAdminProjects({ search = "", category = "", status = ""
 
   dataSql += " ORDER BY display_order ASC, created_at DESC LIMIT ? OFFSET ?";
 
-  const [countResult, rows] = await Promise.all([
-    executeQuery(countSql, params),
-    executeQuery(dataSql, [...params, limit, offset])
-  ]);
+  const [countResult, rows] = await runWithPortfolioSchema(() =>
+    Promise.all([
+      executeQuery(countSql, params),
+      executeQuery(dataSql, [...params, limit, offset])
+    ])
+  );
 
   const total = countResult[0]?.total || 0;
   const totalPages = Math.ceil(total / limit) || 1;
@@ -528,188 +570,193 @@ export async function getAdminProjects({ search = "", category = "", status = ""
  * Admin POST: Creates a new portfolio project with Case Study fields
  */
 export async function createProject(data) {
-  await ensureSchema();
+  return await runWithPortfolioSchema(async () => {
+    const title = data.title?.trim();
+    const category = data.category?.trim();
+    const image = data.image?.trim() || "/assets/images/protfolio/protfolio1.png";
+    const full_description = data.full_description || data.short_description || title;
 
-  const title = data.title?.trim();
-  const category = data.category?.trim();
-  const image = data.image?.trim() || "/assets/images/protfolio/protfolio1.png";
-  const full_description = data.full_description || data.short_description || title;
+    if (!title || !category) {
+      throw new Error("Title and category are required.");
+    }
 
-  if (!title || !category) {
-    throw new Error("Title and category are required.");
-  }
+    let slug = data.slug?.trim() ? generateSlug(data.slug) : generateSlug(title);
+    if (!slug) slug = `project-${Date.now()}`;
 
-  let slug = data.slug?.trim() ? generateSlug(data.slug) : generateSlug(title);
-  if (!slug) slug = `project-${Date.now()}`;
+    const existing = await executeQuery("SELECT id FROM portfolio WHERE slug = ?", [slug]);
+    if (existing && existing.length > 0) {
+      slug = `${slug}-${Date.now()}`;
+    }
 
-  const existing = await executeQuery("SELECT id FROM portfolio WHERE slug = ?", [slug]);
-  if (existing && existing.length > 0) {
-    slug = `${slug}-${Date.now()}`;
-  }
+    const query = `
+      INSERT INTO portfolio (
+        slug, title, category, short_description, full_description,
+        image, image_alt, hero_image, client_name, client_location, industry,
+        development_time, target_audience, deliverables, technologies, gallery,
+        project_url, status, featured, display_order,
+        seo_title, seo_description, seo_keywords, robots, canonical_url
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `;
 
-  const query = `
-    INSERT INTO portfolio (
-      slug, title, category, short_description, full_description,
-      image, image_alt, hero_image, client_name, client_location, industry,
-      development_time, target_audience, deliverables, technologies, gallery,
-      project_url, status, featured, display_order,
-      seo_title, seo_description, seo_keywords, robots, canonical_url
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `;
+    const deliverablesJson = typeof data.deliverables === "string" ? data.deliverables : JSON.stringify(data.deliverables || []);
+    const technologiesJson = typeof data.technologies === "string" ? data.technologies : JSON.stringify(data.technologies || []);
+    const galleryJson = typeof data.gallery === "string" ? data.gallery : JSON.stringify(data.gallery || []);
 
-  const deliverablesJson = typeof data.deliverables === "string" ? data.deliverables : JSON.stringify(data.deliverables || []);
-  const technologiesJson = typeof data.technologies === "string" ? data.technologies : JSON.stringify(data.technologies || []);
-  const galleryJson = typeof data.gallery === "string" ? data.gallery : JSON.stringify(data.gallery || []);
+    const params = [
+      slug,
+      title,
+      category,
+      data.short_description || null,
+      full_description,
+      image,
+      data.image_alt || title,
+      data.hero_image || image,
+      data.client_name || null,
+      data.client_location || null,
+      data.industry || null,
+      data.development_time || null,
+      data.target_audience || null,
+      deliverablesJson,
+      technologiesJson,
+      galleryJson,
+      data.project_url || null,
+      data.status || "published",
+      data.featured ? 1 : 0,
+      parseInt(data.display_order || 0, 10),
+      data.seo_title || title,
+      data.seo_description || data.short_description || null,
+      data.seo_keywords || category,
+      data.robots || "index, follow",
+      data.canonical_url || null
+    ];
 
-  const params = [
-    slug,
-    title,
-    category,
-    data.short_description || null,
-    full_description,
-    image,
-    data.image_alt || title,
-    data.hero_image || image,
-    data.client_name || null,
-    data.client_location || null,
-    data.industry || null,
-    data.development_time || null,
-    data.target_audience || null,
-    deliverablesJson,
-    technologiesJson,
-    galleryJson,
-    data.project_url || null,
-    data.status || "published",
-    data.featured ? 1 : 0,
-    parseInt(data.display_order || 0, 10),
-    data.seo_title || title,
-    data.seo_description || data.short_description || null,
-    data.seo_keywords || category,
-    data.robots || "index, follow",
-    data.canonical_url || null
-  ];
-
-  const result = await executeQuery(query, params);
-  return { id: result.insertId, slug, ...data };
+    const result = await executeQuery(query, params);
+    clearPortfolioDetailCache();
+    return { id: result.insertId, slug, ...data };
+  });
 }
 
 /**
  * Admin PUT: Updates an existing portfolio project with Case Study fields
  */
 export async function updateProject(id, data) {
-  await ensureSchema();
-
-  const existing = await executeQuery("SELECT * FROM portfolio WHERE id = ?", [id]);
-  if (!existing || existing.length === 0) {
-    throw new Error("Portfolio project not found.");
-  }
-
-  const current = existing[0];
-  const title = data.title?.trim() || current.title;
-  const category = data.category?.trim() || current.category;
-  const image = data.image?.trim() || current.image;
-  const full_description = data.full_description || current.full_description;
-
-  let slug = current.slug;
-  if (data.slug && data.slug.trim() !== current.slug) {
-    slug = generateSlug(data.slug);
-    const slugCheck = await executeQuery("SELECT id FROM portfolio WHERE slug = ? AND id != ?", [slug, id]);
-    if (slugCheck && slugCheck.length > 0) {
-      slug = `${slug}-${Date.now()}`;
+  return await runWithPortfolioSchema(async () => {
+    const existing = await executeQuery("SELECT * FROM portfolio WHERE id = ?", [id]);
+    if (!existing || existing.length === 0) {
+      throw new Error("Portfolio project not found.");
     }
-  }
 
-  const deliverablesJson = data.deliverables !== undefined
-    ? (typeof data.deliverables === "string" ? data.deliverables : JSON.stringify(data.deliverables))
-    : current.deliverables;
+    const current = existing[0];
+    const title = data.title?.trim() || current.title;
+    const category = data.category?.trim() || current.category;
+    const image = data.image?.trim() || current.image;
+    const full_description = data.full_description || current.full_description;
 
-  const technologiesJson = data.technologies !== undefined
-    ? (typeof data.technologies === "string" ? data.technologies : JSON.stringify(data.technologies))
-    : current.technologies;
+    let slug = current.slug;
+    if (data.slug && data.slug.trim() !== current.slug) {
+      slug = generateSlug(data.slug);
+      const slugCheck = await executeQuery("SELECT id FROM portfolio WHERE slug = ? AND id != ?", [slug, id]);
+      if (slugCheck && slugCheck.length > 0) {
+        slug = `${slug}-${Date.now()}`;
+      }
+    }
 
-  const galleryJson = data.gallery !== undefined
-    ? (typeof data.gallery === "string" ? data.gallery : JSON.stringify(data.gallery))
-    : current.gallery;
+    const deliverablesJson = data.deliverables !== undefined
+      ? (typeof data.deliverables === "string" ? data.deliverables : JSON.stringify(data.deliverables))
+      : current.deliverables;
 
-  const query = `
-    UPDATE portfolio SET
-      slug = ?,
-      title = ?,
-      category = ?,
-      short_description = ?,
-      full_description = ?,
-      image = ?,
-      image_alt = ?,
-      hero_image = ?,
-      client_name = ?,
-      client_location = ?,
-      industry = ?,
-      development_time = ?,
-      target_audience = ?,
-      deliverables = ?,
-      technologies = ?,
-      gallery = ?,
-      project_url = ?,
-      status = ?,
-      featured = ?,
-      display_order = ?,
-      seo_title = ?,
-      seo_description = ?,
-      seo_keywords = ?,
-      robots = ?,
-      canonical_url = ?,
-      updated_at = CURRENT_TIMESTAMP
-    WHERE id = ?
-  `;
+    const technologiesJson = data.technologies !== undefined
+      ? (typeof data.technologies === "string" ? data.technologies : JSON.stringify(data.technologies))
+      : current.technologies;
 
-  const params = [
-    slug,
-    title,
-    category,
-    data.short_description ?? current.short_description,
-    full_description,
-    image,
-    data.image_alt ?? current.image_alt,
-    data.hero_image ?? current.hero_image ?? image,
-    data.client_name ?? current.client_name,
-    data.client_location ?? current.client_location,
-    data.industry ?? current.industry,
-    data.development_time ?? current.development_time,
-    data.target_audience ?? current.target_audience,
-    deliverablesJson,
-    technologiesJson,
-    galleryJson,
-    data.project_url ?? current.project_url,
-    data.status ?? current.status,
-    data.featured !== undefined ? (data.featured ? 1 : 0) : current.featured,
-    parseInt(data.display_order ?? current.display_order, 10),
-    data.seo_title ?? current.seo_title,
-    data.seo_description ?? current.seo_description,
-    data.seo_keywords ?? current.seo_keywords,
-    data.robots ?? current.robots,
-    data.canonical_url ?? current.canonical_url,
-    id
-  ];
+    const galleryJson = data.gallery !== undefined
+      ? (typeof data.gallery === "string" ? data.gallery : JSON.stringify(data.gallery))
+      : current.gallery;
 
-  await executeQuery(query, params);
-  return { id, slug, ...data };
+    const query = `
+      UPDATE portfolio SET
+        slug = ?,
+        title = ?,
+        category = ?,
+        short_description = ?,
+        full_description = ?,
+        image = ?,
+        image_alt = ?,
+        hero_image = ?,
+        client_name = ?,
+        client_location = ?,
+        industry = ?,
+        development_time = ?,
+        target_audience = ?,
+        deliverables = ?,
+        technologies = ?,
+        gallery = ?,
+        project_url = ?,
+        status = ?,
+        featured = ?,
+        display_order = ?,
+        seo_title = ?,
+        seo_description = ?,
+        seo_keywords = ?,
+        robots = ?,
+        canonical_url = ?,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE id = ?
+    `;
+
+    const params = [
+      slug,
+      title,
+      category,
+      data.short_description ?? current.short_description,
+      full_description,
+      image,
+      data.image_alt ?? current.image_alt,
+      data.hero_image ?? current.hero_image ?? image,
+      data.client_name ?? current.client_name,
+      data.client_location ?? current.client_location,
+      data.industry ?? current.industry,
+      data.development_time ?? current.development_time,
+      data.target_audience ?? current.target_audience,
+      deliverablesJson,
+      technologiesJson,
+      galleryJson,
+      data.project_url ?? current.project_url,
+      data.status ?? current.status,
+      data.featured !== undefined ? (data.featured ? 1 : 0) : current.featured,
+      parseInt(data.display_order ?? current.display_order, 10),
+      data.seo_title ?? current.seo_title,
+      data.seo_description ?? current.seo_description,
+      data.seo_keywords ?? current.seo_keywords,
+      data.robots ?? current.robots,
+      data.canonical_url ?? current.canonical_url,
+      id
+    ];
+
+    await executeQuery(query, params);
+    clearPortfolioDetailCache();
+    return { id, slug, ...data };
+  });
 }
 
 /**
  * Admin DELETE: Deletes a portfolio project
  */
 export async function deleteProject(id) {
-  await ensureSchema();
-  const existing = await executeQuery("SELECT * FROM portfolio WHERE id = ?", [id]);
-  if (!existing || existing.length === 0) {
-    throw new Error("Portfolio project not found.");
-  }
-  await executeQuery("DELETE FROM portfolio WHERE id = ?", [id]);
-  return { success: true, id };
+  return await runWithPortfolioSchema(async () => {
+    const existing = await executeQuery("SELECT * FROM portfolio WHERE id = ?", [id]);
+    if (!existing || existing.length === 0) {
+      throw new Error("Portfolio project not found.");
+    }
+    await executeQuery("DELETE FROM portfolio WHERE id = ?", [id]);
+    clearPortfolioDetailCache();
+    return { success: true, id };
+  });
 }
 
 export const portfolioService = {
   ensureSchema,
+  clearPortfolioDetailCache,
   generateSlug,
   getCategories,
   getPublicProjects,

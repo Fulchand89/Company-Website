@@ -152,12 +152,12 @@ export default function WebsiteDevelopmentPage() {
     <>
       {/* ══════════════ 1. HERO SECTION ══════════════ */}
       <section
-        className="relative min-h-[550px] bg-cover bg-center bg-no-repeat text-white pt-28 pb-16"
+        className="relative min-h-[550px] bg-cover bg-center bg-no-repeat text-white pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 lg:px-10"
         style={{ backgroundImage: imageBackground("/assets/images/about/aboutbg.png") }}
       >
         <div className="absolute inset-0 bg-black/80" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Hero Text */}
             <div>
@@ -190,8 +190,8 @@ export default function WebsiteDevelopmentPage() {
       </section>
 
       {/* ══════════════ 2. WHAT IS WEBSITE DEVELOPMENT ══════════════ */}
-      <section className="bg-white rounded-[32px] mx-4 lg:mx-8 my-10 py-16 px-6 lg:px-12 text-black">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10 text-black">
+        <div className="max-w-7xl mx-auto w-full">
           {/* Top Row: Description */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="flex justify-center">
@@ -245,8 +245,8 @@ export default function WebsiteDevelopmentPage() {
       </section>
 
       {/* ══════════════ 3. HOW WE WORK ══════════════ */}
-      <section className="py-16 px-6 lg:px-8 bg-black text-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-black text-white">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold">
               How We <span className="text-[#b30d29]">Work</span>
@@ -286,8 +286,8 @@ export default function WebsiteDevelopmentPage() {
       </section>
 
       {/* ══════════════ 4. SERVICES USED BY DEVELOPERS ══════════════ */}
-      <section className="bg-white rounded-[32px] mx-4 lg:mx-8 my-10 py-16 px-6 lg:px-12 text-black">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10 text-black">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-[#111827] mb-3">
               Services Offered by Our{" "}
@@ -314,8 +314,8 @@ export default function WebsiteDevelopmentPage() {
       </section>
 
       {/* ══════════════ 5. POWERFUL & SCALABLE ══════════════ */}
-      <section className="py-16 px-6 lg:px-8 bg-black text-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-black text-white">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
@@ -340,8 +340,8 @@ export default function WebsiteDevelopmentPage() {
       </section>
 
       {/* ══════════════ 6. WHY CHOOSE GUPTA TECH WEB ══════════════ */}
-      <section className="bg-white rounded-[32px] mx-4 lg:mx-8 my-10 py-16 px-6 lg:px-12 text-black">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10 text-black">
+        <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-2xl md:text-3xl font-bold text-[#111827] mb-3">
             Why choose <span className="text-[#b30d29]">Gupta Tech Web</span>
           </h2>
@@ -395,8 +395,8 @@ export default function WebsiteDevelopmentPage() {
       </section>
 
       {/* ══════════════ 7. TECH STACK WE USE ══════════════ */}
-      <section className="py-16 px-6 lg:px-8 bg-black text-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-black text-white">
+        <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-3xl font-bold text-center mb-12">
             Tech <span className="text-[#b30d29]">Stack</span> We Use
           </h2>
@@ -422,8 +422,8 @@ export default function WebsiteDevelopmentPage() {
       </section>
 
       {/* ══════════════ 8. FAQ ══════════════ */}
-      <section className="w-full py-16 px-6 lg:px-8 bg-white text-gray-900 border-t border-b border-gray-100">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
             {/* Left Column */}
             <div>
@@ -460,11 +460,11 @@ export default function WebsiteDevelopmentPage() {
 
       {/* ══════════════ 9. STRATEGIC SERVICES BANNER ══════════════ */}
       <section
-        className="relative min-h-[300px] flex items-center bg-cover bg-center text-white mx-4 lg:mx-8 rounded-3xl overflow-hidden my-12"
+        className="relative min-h-[300px] flex items-center bg-cover bg-center text-white overflow-hidden py-16 lg:py-20 px-6 lg:px-10"
         style={{ backgroundImage: imageBackground("/assets/images/service/bottom-bg.png") }}
       >
         <div className="absolute inset-0 bg-black/60" />
-        <div className="relative z-10 px-8 lg:px-16 py-12">
+        <div className="relative z-10 max-w-7xl mx-auto w-full">
           <h2 className="text-3xl sm:text-4xl font-bold max-w-xl mb-6 leading-tight">
             Strategic Services Designed to Transform Your Business
           </h2>

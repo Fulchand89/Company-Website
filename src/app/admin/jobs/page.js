@@ -24,23 +24,29 @@ export default function JobsManagementPage() {
     description: ""
   });
 
-  const fetchJobs = async () => {
+  const fetchJobs = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     try {
-      const res = await fetch(`/api/jobs?page=${page}&limit=5`);
+      const res = await fetch(`/api/jobs?page=${page}&limit=5`, abortSignal ? { signal: abortSignal } : undefined);
       if (!res.ok) throw new Error("Failed to load jobs.");
       const data = await res.json();
       setJobs(data.data || []);
       setTotalPages(data.pagination?.totalPages || 1);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load job listings.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchJobs();
+    const controller = new AbortController();
+    fetchJobs(controller.signal);
+    return () => controller.abort();
   }, [page]);
 
   const openAddModal = () => {

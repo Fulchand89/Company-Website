@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { applicationService } from "@/services/applicationService";
-import { emailService } from "@/services/emailService";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import crypto from "crypto";
@@ -182,6 +181,7 @@ export async function POST(request) {
 
     // Send email notifications. Wrap in try/catch to avoid breaking the response if SMTP fails.
     try {
+      const { emailService } = await import("@/services/emailService");
       await emailService.sendCareerEmails({
         id: application.id,
         name,

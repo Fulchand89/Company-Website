@@ -16,20 +16,25 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadStats() {
       try {
-        const res = await fetch("/api/admin/stats");
+        const res = await fetch("/api/admin/stats", { signal: controller.signal });
         if (!res.ok) throw new Error("Failed to retrieve dashboard stats.");
         const statsData = await res.json();
         setData(statsData);
       } catch (err) {
+        if (err?.name === "AbortError") return;
         console.error(err);
         setError("Could not load stats. Verify your session.");
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
     loadStats();
+    return () => controller.abort();
   }, []);
 
   return (

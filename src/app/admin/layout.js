@@ -1,9 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Sidebar from "@/components/admin/Sidebar";
-import Navbar from "@/components/admin/Navbar";
+
+const Sidebar = dynamic(() => import("@/components/admin/Sidebar"));
+const Navbar = dynamic(() => import("@/components/admin/Navbar"));
 
 export default function AdminLayout({ children }) {
   const pathname = usePathname();

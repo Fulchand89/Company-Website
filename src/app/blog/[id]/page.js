@@ -5,6 +5,7 @@ import { absoluteImageUrl, resolveBlogImages } from "@/lib/image-url";
 import Link from "next/link";
 import { Clock, Calendar, User, Tag, ChevronRight } from "lucide-react";
 import { ensureSchema } from "@/services/blogService";
+import { ensureFormattedBlogHtml } from "@/lib/blogContent";
 
 const STATIC_BLOG_POSTS = [
   {
@@ -628,10 +629,13 @@ export default async function BlogDetailPage({ params }) {
   const postUrl = `${baseUrl}/blog/${post.slug || post.id}`;
   const imageUrl = absoluteImageUrl(post.image || "/assets/images/hero/blog-img1.png", baseUrl);
   
+  // Normalize plain-text articles into semantic HTML before TOC/heading extraction
+  const formattedContent = ensureFormattedBlogHtml(post.content);
+
   // Calculate dynamic parameters
-  const readingTime = calculateReadingTime(post.content);
-  const toc = generateTableOfContents(post.content);
-  const contentWithHeadingIds = resolveBlogImages(injectHeadingIds(post.content));
+  const readingTime = calculateReadingTime(formattedContent);
+  const toc = generateTableOfContents(formattedContent);
+  const contentWithHeadingIds = resolveBlogImages(injectHeadingIds(formattedContent));
 
   // Structured Data (JSON-LD)
   const articleSchema = {
@@ -715,7 +719,7 @@ export default async function BlogDetailPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 py-8 md:py-12 text-slate-300">
+      <div className="max-w-7xl mx-auto w-full px-6 lg:px-10 pt-28 pb-16 lg:pt-32 lg:pb-20 text-slate-300">
         
         {/* Breadcrumb UI */}
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center text-xs md:text-sm text-slate-400 gap-1.5 flex-wrap">

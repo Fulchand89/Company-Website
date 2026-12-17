@@ -269,7 +269,6 @@ export default function CareerPage() {
     <div className="bg-[#fafbfd] text-[#1e293b]">
       {/* Hero Section */}
       <PageHeader
-        breadcrumb="Careers"
         title="Join Our Team"
         description="We are looking for creative problem solvers, ambitious builders, and detail-oriented thinkers to help shape the future of technology."
         ctaText="View Open Positions"
@@ -278,8 +277,8 @@ export default function CareerPage() {
       />
 
       {/* Why Work With Us */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-white">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-gray-600 font-semibold uppercase tracking-wider text-sm">Our Philosophy</span>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-2 text-[#0f172a]">
@@ -308,8 +307,8 @@ export default function CareerPage() {
       </section>
 
       {/* Employee Benefits */}
-      <section className="py-20 bg-gradient-to-b from-[#fafbfd] to-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-gradient-to-b from-[#fafbfd] to-white">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-gray-600 font-semibold uppercase tracking-wider text-sm">Perks & Benefits</span>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-2 text-[#0f172a]">
@@ -340,12 +339,12 @@ export default function CareerPage() {
       </section>
 
       {/* Hiring Process */}
-      <section className="py-20 bg-gray-900 text-white relative overflow-hidden">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-gray-900 text-white relative overflow-hidden">
         {/* Glow Effects */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gray-800/30 rounded-full blur-3xl -z-10" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-zinc-800/30 rounded-full blur-3xl -z-10" />
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-gray-400 font-semibold uppercase tracking-wider text-sm">How it works</span>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-2">
@@ -378,8 +377,8 @@ export default function CareerPage() {
       </section>
 
       {/* Current Job Openings */}
-      <section id="openings" className="py-20 bg-white scroll-mt-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section id="openings" className="py-16 lg:py-20 px-6 lg:px-10 bg-white scroll-mt-10">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-gray-600 font-semibold uppercase tracking-wider text-sm">Opportunities</span>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-2 text-[#0f172a]">
@@ -486,12 +485,12 @@ export default function CareerPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-800 to-gray-900 text-white relative overflow-hidden">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-gradient-to-br from-gray-800 to-gray-900 text-white relative overflow-hidden">
         {/* Abstract background graphics */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.08),transparent_50%)]" />
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-white/5 rounded-full blur-2xl" />
 
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10 space-y-8">
+        <div className="max-w-4xl mx-auto w-full text-center relative z-10 space-y-8">
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">
             Ready to Join Our Team?
           </h2>

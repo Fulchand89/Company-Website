@@ -1,14 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Plus, Pencil, Trash2, X, Check, Loader2 } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Check, Loader2, Upload } from "lucide-react";
 import Image from "@/components/SiteImage";
+import { imageUrl } from "@/lib/image-url";
 
 export default function DevelopersAdmin() {
   const [developers, setDevelopers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingDev, setEditingDev] = useState(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
   
   // Form State
   const [formData, setFormData] = useState({
@@ -20,21 +22,27 @@ export default function DevelopersAdmin() {
     img: "/assets/images/hero/team-demo.png"
   });
 
-  const fetchDevelopers = async () => {
+  const fetchDevelopers = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     try {
       setLoading(true);
-      const res = await fetch("/api/developers");
+      const res = await fetch("/api/developers", abortSignal ? { signal: abortSignal } : undefined);
       const data = await res.json();
       setDevelopers(data.data || []);
     } catch (error) {
+      if (error?.name === "AbortError") return;
       console.error("Error fetching developers:", error);
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchDevelopers();
+    const controller = new AbortController();
+    fetchDevelopers(controller.signal);
+    return () => controller.abort();
   }, []);
 
   const handleOpenModal = (dev = null) => {
@@ -105,6 +113,33 @@ export default function DevelopersAdmin() {
       } catch (error) {
         console.error("Error deleting developer:", error);
       }
+    }
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingImage(true);
+    try {
+      const uploadData = new FormData();
+      uploadData.append("file", file);
+      const res = await fetch("/api/admin/developers/upload", {
+        method: "POST",
+        body: uploadData,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Image upload failed.");
+        return;
+      }
+      setFormData((prev) => ({ ...prev, img: data.url || "" }));
+    } catch (error) {
+      console.error("Error uploading developer image:", error);
+      alert("Error uploading image.");
+    } finally {
+      setUploadingImage(false);
+      e.target.value = "";
     }
   };
 
@@ -207,7 +242,20 @@ export default function DevelopersAdmin() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-400 mb-1.5">Image URL</label>
-                  <input type="text" value={formData.img} onChange={(e) => setFormData({...formData, img: e.target.value})} className="w-full bg-[#1a1a1a] border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#B30D29]" placeholder="/assets/images/hero/team-demo.png" />
+                  <div className="flex items-center gap-2">
+                    <input type="text" value={formData.img} onChange={(e) => setFormData({...formData, img: e.target.value})} className="w-full bg-[#1a1a1a] border border-white/10 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-[#B30D29]" placeholder="/assets/images/hero/team-demo.png" />
+                    <label className="shrink-0 inline-flex items-center gap-2 bg-[#1a1a1a] hover:bg-[#252525] border border-white/10 text-white px-4 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-colors">
+                      {uploadingImage ? <Loader2 size={16} className="animate-spin text-[#B30D29]" /> : <Upload size={16} />}
+                      <span>{uploadingImage ? "Uploading..." : "Upload"}</span>
+                      <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploadingImage} className="hidden" />
+                    </label>
+                  </div>
+                  {formData.img && (
+                    <div className="mt-2 flex items-center gap-3">
+                      <img src={imageUrl(formData.img)} alt="Developer preview" className="w-12 h-12 rounded-lg object-cover border border-white/10 bg-[#1a1a1a]" />
+                      <span className="text-xs text-gray-400 truncate">{imageUrl(formData.img)}</span>
+                    </div>
+                  )}
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-400 mb-1.5">Skills (comma separated)</label>

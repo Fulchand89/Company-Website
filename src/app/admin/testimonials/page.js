@@ -52,7 +52,8 @@ export default function TestimonialsManagementPage() {
     status: "published",
   });
 
-  const fetchTestimonials = async () => {
+  const fetchTestimonials = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     setLoading(true);
     try {
       const searchParams = new URLSearchParams({
@@ -62,22 +63,27 @@ export default function TestimonialsManagementPage() {
         status: selectedStatus,
       });
 
-      const res = await fetch(`/api/admin/testimonials?${searchParams.toString()}`);
+      const res = await fetch(`/api/admin/testimonials?${searchParams.toString()}`, abortSignal ? { signal: abortSignal } : undefined);
       if (!res.ok) throw new Error("Failed to load testimonials.");
       const data = await res.json();
 
       setTestimonials(data.data || []);
       setTotalPages(data.pagination?.totalPages || 1);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load testimonials. Ensure you are logged in.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchTestimonials();
+    const controller = new AbortController();
+    fetchTestimonials(controller.signal);
+    return () => controller.abort();
   }, [page, selectedStatus, query]);
 
   const openAddModal = () => {

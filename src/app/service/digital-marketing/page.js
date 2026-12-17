@@ -172,12 +172,12 @@ export default function DigitalMarketingPage() {
     <div className="bg-black text-white font-sans">
       {/* ══════════════ 1. HERO SECTION ══════════════ */}
       <section
-        className="relative min-h-[480px] bg-cover bg-center bg-no-repeat text-white pt-32 pb-20 flex items-center justify-center text-center"
+        className="relative min-h-[480px] bg-cover bg-center bg-no-repeat text-white pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 lg:px-10 flex items-center justify-center text-center"
         style={{ backgroundImage: imageBackground("/assets/images/about/bottom-card.png") }}
       >
         <div className="absolute inset-0 bg-black/85" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6">
+        <div className="relative z-10 max-w-4xl mx-auto w-full">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight tracking-tight">
             Digital Marketing &amp; Brand Growth
           </h1>
@@ -188,8 +188,8 @@ export default function DigitalMarketingPage() {
       </section>
 
       {/* ══════════════ 2. OUR APPROACH & KEY FEATURES ══════════════ */}
-      <section className="bg-white text-black rounded-[36px] mx-4 lg:mx-8 py-16 px-6 lg:px-16 my-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white text-black py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
           {/* Top Row: Dashboards Image & Description */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="flex justify-center">
@@ -243,7 +243,8 @@ export default function DigitalMarketingPage() {
       </section>
 
       {/* ══════════════ 3. HOW IT WORKS ══════════════ */}
-      <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
+      <section className="py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-extrabold">
             How Our <span className="text-[#b30d29]">Digital Marketing</span> Works
@@ -292,11 +293,12 @@ export default function DigitalMarketingPage() {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* ══════════════ 4. DIGITAL MARKETING BENEFITS ══════════════ */}
-      <section className="bg-white text-black rounded-[36px] mx-4 lg:mx-8 py-16 px-6 lg:px-16 my-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white text-black py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="space-y-6">
@@ -343,7 +345,8 @@ export default function DigitalMarketingPage() {
       </section>
 
       {/* ══════════════ 5. BLOG SECTION ══════════════ */}
-      <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
+      <section className="py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
         <div className="mb-10">
           <h2 className="text-3xl font-extrabold mb-3">Blog</h2>
           <p className="text-gray-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
@@ -393,11 +396,12 @@ export default function DigitalMarketingPage() {
             Read More →
           </Link>
         </div>
+        </div>
       </section>
 
       {/* ══════════════ 6. FAQ ══════════════ */}
-      <section className="w-full py-20 px-6 lg:px-12 bg-white text-gray-900 border-t border-b border-gray-100">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+      <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
           {/* Left Column */}
           <div>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-1">FAQ's</h2>

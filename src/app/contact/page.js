@@ -169,7 +169,7 @@ function ContactPageContent() {
             background: `${imageBackground("/assets/images/contact-us.webp")} center/cover no-repeat`,
           }}
         >
-          <div className="text-center text-white" style={{ paddingTop: "180px", paddingBottom: "80px" }}>
+          <div className="text-center text-white px-6 lg:px-10 max-w-7xl mx-auto w-full" style={{ paddingTop: "180px", paddingBottom: "80px" }}>
             <h1 className="font-bold text-4xl md:text-5xl">{jobTitle ? `Apply for ${jobTitle}` : "Contact Us"}</h1>
             <p className="text-2xl mt-3">Transform Your Ideas into Impactful Solutions</p>
           </div>
@@ -177,8 +177,8 @@ function ContactPageContent() {
       </section>
 
       {/* ── CONTACT SECTION ── */}
-      <section className="bg-white rounded-[2rem] p-5">
-        <div className="max-w-7xl mx-auto w-full px-4 lg:px-8">
+      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
           {/* Top info block */}
           <div className="mb-6">
             <h3 className="font-bold text-[#0f172a] text-2xl leading-snug">

@@ -24,13 +24,13 @@ export default function PageHeader({
 }) {
   return (
     <section
-      className="relative flex items-center justify-center min-h-[350px] mt-24 bg-cover bg-center bg-no-repeat text-white"
+      className="relative flex items-center justify-center min-h-[350px] mt-24 py-16 lg:py-20 px-6 lg:px-10 bg-cover bg-center bg-no-repeat text-white"
       style={{ backgroundImage: imageBackground(bgImage) }}
     >
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/60" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full text-center">
 
         {/* Breadcrumb */}
         {breadcrumb && (

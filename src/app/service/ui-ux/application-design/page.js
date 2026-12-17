@@ -131,8 +131,8 @@ export default function ApplicationDesignPage() {
   return (
     <div className="bg-black text-white font-sans">
       {/* ══════════════ 1. HERO SECTION ══════════════ */}
-      <section className="relative pt-32 pb-20 px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Hero Text */}
           <div>
             <h1 className="text-4xl sm:text-5xl font-bold text-white mb-8 tracking-tight">
@@ -161,8 +161,8 @@ export default function ApplicationDesignPage() {
       </section>
 
       {/* ══════════════ 2. HOW APPLICATION DESIGN WORKS & KEY FEATURES ══════════════ */}
-      <section className="bg-white text-black rounded-[36px] mx-4 lg:mx-8 py-16 px-6 lg:px-16 my-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white text-black py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
           {/* Top Title & Subtitle */}
           <div className="text-center mb-16 max-w-4xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] mb-4 tracking-tight">
@@ -219,8 +219,8 @@ export default function ApplicationDesignPage() {
       </section>
 
       {/* ══════════════ 3. WHY APP DESIGN IS ESSENTIAL FOR BUSINESS GROWTH ══════════════ */}
-      <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-6">
               Why <span className="text-[#b30d29]">Ergonomic App UI</span>
@@ -246,8 +246,8 @@ export default function ApplicationDesignPage() {
       </section>
 
       {/* ══════════════ 4. SECURE, SCALABLE & FUTURE-READY ══════════════ */}
-      <section className="bg-white text-black rounded-[36px] mx-4 lg:mx-8 py-16 px-6 lg:px-16 my-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white text-black py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
@@ -271,8 +271,8 @@ export default function ApplicationDesignPage() {
       </section>
 
       {/* ══════════════ 5. FAQ ══════════════ */}
-      <section className="w-full py-20 px-6 lg:px-12 bg-white text-gray-900 border-t border-b border-gray-100">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+      <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
           {/* Left Column */}
           <div>
             <h2 className="text-3xl font-extrabold text-gray-900 mb-1">FAQ's</h2>
@@ -306,8 +306,8 @@ export default function ApplicationDesignPage() {
       </section>
 
       {/* ══════════════ 6. BANNER ══════════════ */}
-      <section className="bg-white text-black rounded-[36px] mx-4 lg:mx-8 my-10 py-14 px-8 lg:px-16">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <section className="bg-white text-black py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] leading-tight mb-8">
               Design an Application Interface That Users Love to Interact With

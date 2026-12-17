@@ -3,6 +3,7 @@ import { executeQuery } from "@/lib/db";
 import { blogService, ensureSchema } from "@/services/blogService";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 // ── In-memory cache (60 s TTL) ────────────────────────────────────────────────
 // Keyed by a string that encodes the query params so different filter
@@ -47,7 +48,7 @@ export async function GET(request) {
     if (cached) {
       return NextResponse.json(cached, {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+          "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
           "X-Cache": "HIT",
         },
       });
@@ -57,15 +58,13 @@ export async function GET(request) {
       let blogs = [];
       let total = 0;
 
-      // Fetch dynamic categories from database
+      // Fetch only categories that currently have at least one published blog post
       let dbCategories = [];
       try {
-        dbCategories = await blogService.getAllCategories();
+        dbCategories = await blogService.getPublishedCategories();
       } catch (catErr) {
         console.warn("Failed to fetch dynamic categories:", catErr);
       }
-
-      // blogService.getAllCategories() already includes required categories (Branding, Social, Growth)
 
       if (tag) {
         // Query database filtering by tag slug/name and published status
@@ -172,7 +171,7 @@ export async function GET(request) {
 
       return NextResponse.json(responsePayload, {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+          "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
           "X-Cache": "MISS",
         },
       });
@@ -181,7 +180,7 @@ export async function GET(request) {
       console.error("Database error:", dbError.message);
       return NextResponse.json({
         data: [],
-        categories: ["Branding", "Social", "Growth"],
+        categories: [],
         pagination: { total: 0, page, limit, totalPages: 0 }
       });
     }

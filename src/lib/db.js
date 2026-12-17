@@ -127,3 +127,55 @@ export async function testDbConnection() {
     return { success: false, message: error.message };
   }
 }
+
+/**
+ * Returns true when a MySQL error indicates a missing table or column.
+ */
+export function isMissingSchemaError(err) {
+  return (
+    err?.code === "ER_NO_SUCH_TABLE" ||
+    err?.errno === 1146 ||
+    err?.code === "ER_BAD_FIELD_ERROR" ||
+    err?.errno === 1054
+  );
+}
+
+/**
+ * Deduplicates and caches schema verification across HMR reloads on globalThis.
+ */
+export async function ensureSchemaOnce(schemaKey, ensureBodyFn) {
+  if (globalThis[schemaKey]) return true;
+  const promiseKey = `${schemaKey}Promise`;
+  if (globalThis[promiseKey]) return globalThis[promiseKey];
+
+  globalThis[promiseKey] = (async () => {
+    try {
+      await ensureBodyFn();
+      globalThis[schemaKey] = true;
+      return true;
+    } catch (err) {
+      console.error(`Schema verification failed for ${schemaKey}:`, err);
+      return false;
+    } finally {
+      globalThis[promiseKey] = null;
+    }
+  })();
+
+  return globalThis[promiseKey];
+}
+
+/**
+ * Executes a query directly and lazily runs ensureSchemaFn only when
+ * MySQL reports a missing table or column.
+ */
+export async function runWithSchema(schemaKey, ensureSchemaFn, queryFn) {
+  try {
+    return await queryFn();
+  } catch (err) {
+    if (!isMissingSchemaError(err)) throw err;
+    globalThis[schemaKey] = false;
+    await ensureSchemaFn();
+    if (!globalThis[schemaKey]) throw err;
+    return await queryFn();
+  }
+}

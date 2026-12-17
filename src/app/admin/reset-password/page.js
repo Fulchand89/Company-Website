@@ -73,8 +73,9 @@ function ResetPasswordForm() {
         <Image
           src="/assets/images/logo-gtw.png"
           alt="GTW Logo"
-          width={120}
-          height={40}
+          width={96}
+          height={70}
+          priority
           className="mx-auto mb-4"
         />
         <h2 className="text-2xl font-bold text-white tracking-tight">Set New Password</h2>

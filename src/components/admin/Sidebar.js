@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "@/components/IntentLink";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "@/components/SiteImage";
 import {
@@ -17,6 +17,16 @@ import {
   Calendar,
   Code
 } from "lucide-react";
+
+const warmedAdminRoutes = new Set();
+
+function warmAdminRoute(href) {
+  if (process.env.NODE_ENV !== "development" || warmedAdminRoutes.has(href)) return;
+  warmedAdminRoutes.add(href);
+  fetch(href, { method: "HEAD", cache: "no-store", priority: "low" }).catch(() => {
+    warmedAdminRoutes.delete(href);
+  });
+}
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -56,8 +66,8 @@ export default function Sidebar() {
           <Image
             src="/assets/images/logo-gtw.png"
             alt="GTW Logo"
-            width={100}
-            height={30}
+            width={96}
+            height={70}
           />
         </Link>
       </div>
@@ -70,6 +80,8 @@ export default function Sidebar() {
             <Link
               key={item.name}
               href={item.href}
+              onMouseEnter={() => warmAdminRoute(item.href)}
+              onFocus={() => warmAdminRoute(item.href)}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition ${isActive
                 ? "bg-red-600 text-white shadow-lg shadow-red-900/10 font-semibold"
                 : "text-gray-400 hover:text-white hover:bg-zinc-800/40"

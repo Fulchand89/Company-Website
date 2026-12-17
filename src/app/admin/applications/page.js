@@ -29,20 +29,23 @@ export default function ApplicationsPage() {
   const [selectedApplication, setSelectedApplication] = useState(null);
 
   // Fetch unique positions applied for
-  const fetchPositions = async () => {
+  const fetchPositions = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     try {
-      const res = await fetch("/api/applications?getPositions=true");
+      const res = await fetch("/api/applications?getPositions=true", abortSignal ? { signal: abortSignal } : undefined);
       if (res.ok) {
         const data = await res.json();
         setAvailablePositions(data.positions || []);
       }
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error("Failed to load unique positions:", err);
     }
   };
 
   // Fetch applications from server with parameters
-  const fetchApplications = async () => {
+  const fetchApplications = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     setLoading(true);
     try {
       const queryParams = new URLSearchParams({
@@ -56,27 +59,34 @@ export default function ApplicationsPage() {
         sort
       });
 
-      const res = await fetch(`/api/applications?${queryParams.toString()}`);
+      const res = await fetch(`/api/applications?${queryParams.toString()}`, abortSignal ? { signal: abortSignal } : undefined);
       if (!res.ok) throw new Error("Failed to load applications.");
       const data = await res.json();
       setApplications(data.data || []);
       setTotalPages(data.pagination?.totalPages || 1);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load candidate applications.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   // Fetch applications when parameters change
   useEffect(() => {
-    fetchApplications();
+    const controller = new AbortController();
+    fetchApplications(controller.signal);
+    return () => controller.abort();
   }, [page, search, position, status, dateFrom, dateTo, sort]);
 
   // Fetch position categories on mount
   useEffect(() => {
-    fetchPositions();
+    const controller = new AbortController();
+    fetchPositions(controller.signal);
+    return () => controller.abort();
   }, []);
 
   // Update application status

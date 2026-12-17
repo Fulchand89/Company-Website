@@ -1,11 +1,13 @@
 "use client";
 
 import { imageUrl } from "@/lib/image-url";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAdminListSearch } from "@/hooks/useAdminListSearch";
 import Image from "@/components/SiteImage";
-import { Search, Plus, Edit2, Trash2, Image as ImageIcon, Upload, Globe, Check, X, FileText, Settings, Heart } from "lucide-react";
+import { Search, Plus, Edit2, Trash2, Image as ImageIcon, Upload, Globe, Check, X, FileText, Settings, Heart, AlertTriangle, CheckCircle2, AlertCircle } from "lucide-react";
 import Pagination from "@/components/Pagination";
+import BlogRichEditor from "@/components/admin/BlogRichEditor";
+import { ensureFormattedBlogHtml, hasMeaningfulBlogContent } from "@/lib/blogContent";
 
 export default function BlogsManagementPage() {
   const [blogs, setBlogs] = useState([]);
@@ -30,6 +32,17 @@ export default function BlogsManagementPage() {
   const [editingBlog, setEditingBlog] = useState(null);
   const [isSlugManual, setIsSlugManual] = useState(false);
   const [uploadingField, setUploadingField] = useState(null); // 'img', 'og_image', 'twitter_image'
+  const [blogToDelete, setBlogToDelete] = useState(null);
+  const [deletingLoading, setDeletingLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [actionStatus, setActionStatus] = useState(null);
+
+  const showStatusMessage = useCallback((type, message) => {
+    setActionStatus({ type, message });
+    window.setTimeout(() => {
+      setActionStatus((prev) => (prev?.message === message ? null : prev));
+    }, 4000);
+  }, []);
 
   // Form fields
   const [form, setForm] = useState({
@@ -65,7 +78,8 @@ export default function BlogsManagementPage() {
     tagsString: "",
   });
 
-  const fetchBlogs = async () => {
+  const fetchBlogs = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     setLoading(true);
     try {
       const searchParams = new URLSearchParams({
@@ -76,7 +90,10 @@ export default function BlogsManagementPage() {
         status: selectedStatus,
       });
 
-      const res = await fetch(`/api/admin/blogs?${searchParams.toString()}`);
+      const res = await fetch(`/api/admin/blogs?${searchParams.toString()}`, {
+        cache: "no-store",
+        ...(abortSignal ? { signal: abortSignal } : {}),
+      });
       if (!res.ok) throw new Error("Failed to load blog posts.");
       const data = await res.json();
       
@@ -85,15 +102,20 @@ export default function BlogsManagementPage() {
       if (data.categories) setCategories(data.categories);
       if (data.tags) setExistingTags(data.tags);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load blogs. Ensure you are logged in.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchBlogs();
+    const controller = new AbortController();
+    fetchBlogs(controller.signal);
+    return () => controller.abort();
   }, [page, selectedCategory, selectedStatus, query]);
 
   const slugify = (text) => {
@@ -243,8 +265,19 @@ export default function BlogsManagementPage() {
     }
   };
 
+  const handleContentChange = useCallback((nextHtml) => {
+    setForm((prev) => (prev.content === nextHtml ? prev : { ...prev, content: nextHtml }));
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const formattedContent = ensureFormattedBlogHtml(form.content || "");
+    if (!form.title?.trim() || !form.excerpt?.trim() || !hasMeaningfulBlogContent(formattedContent)) {
+      setActiveTab("content");
+      alert("Title, short description, and blog content are required.");
+      return;
+    }
+
     const url = editingBlog ? `/api/admin/blogs/${editingBlog.id}` : "/api/admin/blogs";
     const method = editingBlog ? "PUT" : "POST";
 
@@ -256,6 +289,7 @@ export default function BlogsManagementPage() {
 
     const payload = {
       ...form,
+      content: formattedContent,
       tags
     };
 
@@ -269,8 +303,9 @@ export default function BlogsManagementPage() {
       if (res.ok) {
         fetchBlogs();
         setShowModal(false);
+        showStatusMessage("success", editingBlog ? "Blog post updated successfully." : "Blog post created successfully.");
       } else {
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         alert(data.error || "Failed to save blog post.");
       }
     } catch (err) {
@@ -279,19 +314,41 @@ export default function BlogsManagementPage() {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this blog post? All tag associations will be removed.")) return;
+  const openDeleteModal = (blog) => {
+    setDeleteError("");
+    setBlogToDelete(blog);
+  };
+
+  const handleDelete = async () => {
+    if (!blogToDelete || deletingLoading) return;
+    setDeletingLoading(true);
+    setDeleteError("");
     try {
-      const res = await fetch(`/api/admin/blogs/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/admin/blogs/${blogToDelete.id}`, {
+        method: "DELETE",
+        cache: "no-store",
+      });
+      const data = await res.json().catch(() => ({}));
+
       if (res.ok) {
-        setBlogs(blogs.filter((b) => b.id !== id));
+        const deletedId = blogToDelete.id;
+        setBlogToDelete(null);
+        showStatusMessage("success", "Blog post deleted successfully.");
+
+        if (blogs.length === 1 && page > 1) {
+          setPage((prev) => Math.max(1, prev - 1));
+        } else {
+          setBlogs((prev) => prev.filter((b) => b.id !== deletedId));
+          fetchBlogs();
+        }
       } else {
-        const data = await res.json();
-        alert(data.error || "Failed to delete blog.");
+        setDeleteError(data.error || "Failed to delete blog post.");
       }
     } catch (err) {
       console.error(err);
-      alert("Error deleting blog.");
+      setDeleteError("Network error occurred while deleting blog post.");
+    } finally {
+      setDeletingLoading(false);
     }
   };
 
@@ -336,6 +393,33 @@ export default function BlogsManagementPage() {
           <Plus className="w-4 h-4" /> Add Blog Post
         </button>
       </div>
+
+      {actionStatus && (
+        <div
+          className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm ${
+            actionStatus.type === "success"
+              ? "bg-emerald-950/40 border-emerald-800/60 text-emerald-300"
+              : "bg-red-950/40 border-red-800/60 text-red-300"
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            {actionStatus.type === "success" ? (
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            ) : (
+              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            )}
+            <span>{actionStatus.message}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActionStatus(null)}
+            className="text-current/70 hover:text-white cursor-pointer bg-transparent border-none p-0.5"
+            aria-label="Dismiss notification"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* Search and Filters */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -478,7 +562,8 @@ export default function BlogsManagementPage() {
                           <Edit2 className="w-3.5 h-3.5" /> Edit
                         </button>
                         <button
-                          onClick={() => handleDelete(blog.id)}
+                          type="button"
+                          onClick={() => openDeleteModal(blog)}
                           className="text-red-500 hover:text-red-400 font-medium cursor-pointer inline-flex items-center gap-1"
                         >
                           <Trash2 className="w-3.5 h-3.5" /> Delete
@@ -576,7 +661,7 @@ export default function BlogsManagementPage() {
             </div>
 
             {/* Modal Body / Form */}
-            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-4">
+            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto scrollbar-hide p-6 space-y-4">
               
               {/* TAB 1: Content Details */}
               {activeTab === "content" && (
@@ -652,14 +737,18 @@ export default function BlogsManagementPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-400 mb-1">Full Content (HTML Supported) *</label>
-                    <textarea
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <label className="block text-xs font-semibold text-gray-400">
+                        Full Content (Visual Editor or Plain Text / HTML) *
+                      </label>
+                      <span className="text-[11px] text-gray-500">
+                        Bina HTML tags ke seedhe likhein ya paste karein
+                      </span>
+                    </div>
+                    <BlogRichEditor
                       value={form.content}
-                      onChange={(e) => setForm({ ...form, content: e.target.value })}
-                      placeholder="<h2>Section Title</h2><p>Article body paragraphs...</p>"
-                      rows="8"
-                      className="w-full border border-gray-700 bg-[#1e1e21] text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-red-600 font-mono"
-                      required
+                      onChange={handleContentChange}
+                      editorKey={editingBlog ? String(editingBlog.id) : "new"}
                     />
                   </div>
                 </div>
@@ -1031,6 +1120,70 @@ export default function BlogsManagementPage() {
                 </div>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Delete Confirmation Modal */}
+      {blogToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-[#161618] border border-gray-800 rounded-3xl p-6 shadow-2xl space-y-5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
+                  <AlertTriangle className="w-5 h-5 text-red-500" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white">Delete Blog Post</h3>
+                  <p className="text-xs text-gray-400 mt-0.5">Permanent action</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => !deletingLoading && setBlogToDelete(null)}
+                disabled={deletingLoading}
+                className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-zinc-800/60 transition cursor-pointer bg-transparent border-none disabled:opacity-50"
+                aria-label="Close delete dialog"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-2 text-sm text-gray-300 leading-relaxed">
+              <p>
+                Are you sure you want to delete{" "}
+                <span className="font-semibold text-white">&ldquo;{blogToDelete.title}&rdquo;</span>?
+              </p>
+              <p className="text-xs text-gray-400">
+                This will permanently remove the article and unlink its associated tags from your website. This action cannot be undone.
+              </p>
+            </div>
+
+            {deleteError && (
+              <div className="px-3.5 py-2.5 rounded-xl bg-red-950/50 border border-red-800/60 text-xs text-red-300 flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                <span>{deleteError}</span>
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setBlogToDelete(null)}
+                disabled={deletingLoading}
+                className="px-4 py-2 rounded-xl border border-gray-700 text-gray-300 hover:text-white hover:bg-zinc-800 text-sm font-medium transition cursor-pointer disabled:opacity-50 bg-transparent"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={deletingLoading}
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition cursor-pointer border-none flex items-center gap-2 shadow-lg shadow-red-900/20 disabled:opacity-60"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>{deletingLoading ? "Deleting..." : "Delete Post"}</span>
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "@/components/IntentLink";
 import Image from "@/components/SiteImage";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2026);
@@ -11,13 +12,13 @@ export default function Footer() {
     setCurrentYear(new Date().getFullYear());
   }, []);
   return (
-    <footer className="text-white p-5 bg-black">
-      <div className="max-w-7xl mx-auto w-full px-4 lg:px-8">
+    <footer className="text-white py-12 lg:py-16 px-6 lg:px-10 bg-black">
+      <div className="max-w-7xl mx-auto w-full">
         <div className="flex flex-wrap -mx-3 gap-y-4">
           {/* Logo and description */}
           <div className="w-full px-3 md:w-1/4">
             <div className="mb-3">
-              <Image src="/assets/images/logo-gtw.png" alt="GTW Logo" width={120} height={30} />
+              <BrandLogo width={120} height={30} />
             </div>
             <p className="text-sm text-slate-300">
               Gupta Tech Web is a premier IT solutions provider, delivering cutting-edge software development, UI/UX design, and digital marketing to empower your business.

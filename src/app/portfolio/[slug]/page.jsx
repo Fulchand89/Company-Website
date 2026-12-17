@@ -1,5 +1,7 @@
+import { cache } from "react";
 import Image from "@/components/SiteImage";
-import { absoluteImageUrl } from "@/lib/image-url";
+import { absoluteImageUrl, resolveBlogImages } from "@/lib/image-url";
+import { ensureFormattedBlogHtml, hasMeaningfulBlogContent } from "@/lib/blogContent";
 import Link from "next/link";
 import { ChevronRight, ExternalLink, Hexagon, Layers, Globe, Clock, User, ArrowUpRight } from "lucide-react";
 import { portfolioService } from "@/services/portfolioService";
@@ -7,8 +9,8 @@ import { portfolioService } from "@/services/portfolioService";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-// Helper to fetch portfolio item from MySQL database by Slug or ID
-async function getPortfolioItem(slugOrId) {
+// Deduplicate detail fetch across generateMetadata and CaseStudyDetailPage within a render.
+const getPortfolioItem = cache(async function getPortfolioItem(slugOrId) {
   try {
     const item = await portfolioService.getProjectBySlugOrId(slugOrId);
     if (item) {
@@ -43,7 +45,7 @@ async function getPortfolioItem(slugOrId) {
     robots: "noindex, nofollow",
     relatedItems: []
   };
-}
+});
 
 // Icon mapper for tech badges
 const techIconMap = {
@@ -132,7 +134,7 @@ export default async function CaseStudyDetailPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* ── BREADCRUMB ── */}
-      <div className="max-w-7xl mx-auto px-6 pt-6">
+      <div className="max-w-7xl mx-auto w-full px-6 lg:px-10 pt-24 lg:pt-28">
         <nav aria-label="Breadcrumb" className="flex items-center text-xs md:text-sm text-gray-400 gap-2 flex-wrap">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight size={14} className="text-gray-600" />
@@ -145,11 +147,11 @@ export default async function CaseStudyDetailPage({ params }) {
       </div>
 
       {/* ── 1. HERO SECTION ── */}
-      <section className="relative pt-8 pb-16 md:py-20 overflow-hidden">
+      <section className="relative py-16 lg:py-20 px-6 lg:px-10 overflow-hidden">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[radial-gradient(#1f2937_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left Content */}
@@ -167,7 +169,10 @@ export default async function CaseStudyDetailPage({ params }) {
 
               {/* Short Description */}
               <p className="text-base md:text-lg text-gray-300 leading-relaxed max-w-2xl font-light">
-                {item.shortDescription || item.fullDescription}
+                {item.shortDescription ||
+                  (item.fullDescription
+                    ? item.fullDescription.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
+                    : "")}
               </p>
 
               {/* Optional Live Demo Link Button */}
@@ -212,13 +217,23 @@ export default async function CaseStudyDetailPage({ params }) {
       </section>
 
       {/* ── 2. PROJECT OVERVIEW STATS GRID ── */}
-      <section className="py-12 border-t border-zinc-900/80 bg-[#0E0E11]">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 border-t border-zinc-900/80 bg-[#0E0E11]">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="mb-8">
             <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
               Project <span className="text-[#B30D29]">Overview</span>
             </h2>
           </div>
+
+          {hasMeaningfulBlogContent(item.fullDescription) &&
+            item.fullDescription.trim() !== (item.shortDescription || "").trim() && (
+              <div
+                className="blog-rich-content mb-10 max-w-4xl text-gray-300 leading-relaxed"
+                dangerouslySetInnerHTML={{
+                  __html: resolveBlogImages(ensureFormattedBlogHtml(item.fullDescription)),
+                }}
+              />
+            )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Stat 1: Client Location */}
@@ -266,8 +281,8 @@ export default async function CaseStudyDetailPage({ params }) {
 
       {/* ── 3. WHAT WE DELIVERED SECTION ── */}
       {item.deliverables && item.deliverables.length > 0 && (
-        <section className="py-16 md:py-24 bg-white text-gray-900">
-          <div className="max-w-7xl mx-auto px-6">
+        <section className="py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900">
+          <div className="max-w-7xl mx-auto w-full">
             <div className="mb-12">
               <span className="text-sm font-semibold text-[#B30D29] uppercase tracking-wider block mb-1">
                 Our Work
@@ -328,8 +343,8 @@ export default async function CaseStudyDetailPage({ params }) {
       )}
 
       {/* ── 4. TECHNOLOGY USED ── */}
-      <section className="py-16 md:py-24 bg-[#0A0A0C] border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-[#0A0A0C] border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="max-w-3xl mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
               Technology <span className="text-[#B30D29]">Used</span>
@@ -362,8 +377,8 @@ export default async function CaseStudyDetailPage({ params }) {
 
       {/* ── 5. GALLERY SECTION ── */}
       {item.gallery && item.gallery.length > 0 && (
-        <section className="py-16 bg-[#0E0E11] border-t border-zinc-900">
-          <div className="max-w-7xl mx-auto px-6">
+        <section className="py-16 lg:py-20 px-6 lg:px-10 bg-[#0E0E11] border-t border-zinc-900">
+          <div className="max-w-7xl mx-auto w-full">
             <div className="mb-10">
               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
                 Project <span className="text-[#B30D29]">Gallery</span>
@@ -389,8 +404,8 @@ export default async function CaseStudyDetailPage({ params }) {
 
       {/* ── 6. RELATED PROJECTS ── */}
       {item.relatedItems && item.relatedItems.length > 0 && (
-        <section className="py-16 md:py-24 bg-[#0A0A0C] border-t border-zinc-900">
-          <div className="max-w-7xl mx-auto px-6">
+        <section className="py-16 lg:py-20 px-6 lg:px-10 bg-[#0A0A0C] border-t border-zinc-900">
+          <div className="max-w-7xl mx-auto w-full">
             <div className="mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
                 Related <span className="text-[#B30D29]">Case Studies</span>
@@ -421,6 +436,7 @@ export default async function CaseStudyDetailPage({ params }) {
                     <div className="mt-auto pt-2">
                       <Link
                         href={`/portfolio/${rel.slug || rel.id}`}
+                        prefetch={true}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-500 hover:text-red-400 no-underline"
                       >
                         <span>View Case Study</span>

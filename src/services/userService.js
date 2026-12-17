@@ -1,4 +1,4 @@
-import { executeQuery } from "@/lib/db";
+import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
 /**
  * User Management Service for Hostinger MySQL Database
@@ -10,12 +10,11 @@ import { executeQuery } from "@/lib/db";
  * - Supports full CRUD operations (Create, Read, Update, Delete) for admin/user accounts.
  */
 
-let schemaChecked = false;
+const USERS_SCHEMA_KEY = "_usersSchemaChecked";
 
 // Ensure users table and required columns exist
 export async function ensureUsersSchema() {
-  if (schemaChecked) return;
-  try {
+  return ensureSchemaOnce(USERS_SCHEMA_KEY, async () => {
     // 1. Create table if missing
     await executeQuery(`
       CREATE TABLE IF NOT EXISTS users (
@@ -32,7 +31,7 @@ export async function ensureUsersSchema() {
 
     // 2. Safely add missing columns for pre-existing databases
     const cols = await executeQuery("SHOW COLUMNS FROM users");
-    const existingColNames = cols.map(c => c.Field.toLowerCase());
+    const existingColNames = cols.map((c) => c.Field.toLowerCase());
 
     if (!existingColNames.includes("password_hash")) {
       if (existingColNames.includes("password")) {
@@ -61,119 +60,131 @@ export async function ensureUsersSchema() {
     if (!existingColNames.includes("reset_token_expiry")) {
       await executeQuery("ALTER TABLE users ADD COLUMN reset_token_expiry DATETIME DEFAULT NULL AFTER reset_token");
     }
+  });
+}
 
-    schemaChecked = true;
-  } catch (err) {
-    console.error("Users schema verification warning:", err);
-  }
+function runWithUsersSchema(queryFn) {
+  return runWithSchema(USERS_SCHEMA_KEY, ensureUsersSchema, queryFn);
 }
 
 export const userService = {
   // Get all users
   async getAllUsers() {
-    await ensureUsersSchema();
-    return await executeQuery(
-      "SELECT id, name, email, role, created_at, updated_at FROM users ORDER BY created_at DESC"
+    return await runWithUsersSchema(() =>
+      executeQuery(
+        "SELECT id, name, email, role, created_at, updated_at FROM users ORDER BY created_at DESC"
+      )
     );
   },
 
   // Get user by ID
   async getUserById(id) {
-    await ensureUsersSchema();
-    const results = await executeQuery(
-      "SELECT id, name, email, role, created_at, updated_at FROM users WHERE id = ?",
-      [id]
+    const results = await runWithUsersSchema(() =>
+      executeQuery(
+        "SELECT id, name, email, role, created_at, updated_at FROM users WHERE id = ?",
+        [id]
+      )
     );
     return results[0] || null;
   },
 
   // Get user by Email
   async getUserByEmail(email) {
-    await ensureUsersSchema();
-    const results = await executeQuery(
-      "SELECT * FROM users WHERE email = ?",
-      [email.toLowerCase().trim()]
+    const cleanEmail = email.toLowerCase().trim();
+    const results = await runWithUsersSchema(() =>
+      executeQuery(
+        "SELECT id, name, email, password_hash, role, reset_token, reset_token_expiry, created_at, updated_at FROM users WHERE email = ?",
+        [cleanEmail]
+      )
     );
     return results[0] || null;
   },
 
   // Get total count of users
   async getUserCount() {
-    await ensureUsersSchema();
-    const results = await executeQuery("SELECT COUNT(*) as count FROM users");
+    const results = await runWithUsersSchema(() =>
+      executeQuery("SELECT COUNT(*) as count FROM users")
+    );
     return Number(results[0]?.count || 0);
   },
 
   // Save password reset token for a user
   async saveResetToken(userId, token, expiryDate) {
-    await ensureUsersSchema();
-    return await executeQuery(
-      "UPDATE users SET reset_token = ?, reset_token_expiry = ? WHERE id = ?",
-      [token, expiryDate, userId]
+    return await runWithUsersSchema(() =>
+      executeQuery(
+        "UPDATE users SET reset_token = ?, reset_token_expiry = ? WHERE id = ?",
+        [token, expiryDate, userId]
+      )
     );
   },
 
   // Find user by active reset token
   async getUserByResetToken(token) {
-    await ensureUsersSchema();
-    const results = await executeQuery(
-      "SELECT * FROM users WHERE reset_token = ? AND reset_token_expiry > NOW()",
-      [token]
+    const results = await runWithUsersSchema(() =>
+      executeQuery(
+        "SELECT id, name, email, password_hash, role, reset_token, reset_token_expiry FROM users WHERE reset_token = ? AND reset_token_expiry > NOW()",
+        [token]
+      )
     );
     return results[0] || null;
   },
 
   // Clear reset token after successful password reset
   async clearResetToken(userId) {
-    await ensureUsersSchema();
-    return await executeQuery(
-      "UPDATE users SET reset_token = NULL, reset_token_expiry = NULL WHERE id = ?",
-      [userId]
+    return await runWithUsersSchema(() =>
+      executeQuery(
+        "UPDATE users SET reset_token = NULL, reset_token_expiry = NULL WHERE id = ?",
+        [userId]
+      )
     );
   },
 
   // Create new user (restricted to single admin user)
   async createUser({ name, email, passwordHash, role = "user" }) {
-    await ensureUsersSchema();
     const count = await this.getUserCount();
     if (count >= 1) {
       throw new Error("Only one administrator account is allowed in the system. Further user registration is restricted.");
     }
     const cleanEmail = email.toLowerCase().trim();
     const cleanName = name.trim();
-    
-    const result = await executeQuery(
-      "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)",
-      [cleanName, cleanEmail, passwordHash, role]
+
+    const result = await runWithUsersSchema(() =>
+      executeQuery(
+        "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)",
+        [cleanName, cleanEmail, passwordHash, role]
+      )
     );
     return { id: result.insertId, name: cleanName, email: cleanEmail, role };
   },
 
   // Update user
   async updateUser(id, { name, email, role }) {
-    await ensureUsersSchema();
     const cleanEmail = email ? email.toLowerCase().trim() : undefined;
     const cleanName = name ? name.trim() : undefined;
-    
-    await executeQuery(
-      "UPDATE users SET name = ?, email = ?, role = ? WHERE id = ?",
-      [cleanName, cleanEmail, role, id]
+
+    await runWithUsersSchema(() =>
+      executeQuery(
+        "UPDATE users SET name = ?, email = ?, role = ? WHERE id = ?",
+        [cleanName, cleanEmail, role, id]
+      )
     );
     return { id, name: cleanName, email: cleanEmail, role };
   },
 
   // Update user password
   async updatePassword(id, passwordHash) {
-    await ensureUsersSchema();
-    return await executeQuery(
-      "UPDATE users SET password_hash = ?, reset_token = NULL, reset_token_expiry = NULL WHERE id = ?",
-      [passwordHash, id]
+    return await runWithUsersSchema(() =>
+      executeQuery(
+        "UPDATE users SET password_hash = ?, reset_token = NULL, reset_token_expiry = NULL WHERE id = ?",
+        [passwordHash, id]
+      )
     );
   },
 
   // Delete user
   async deleteUser(id) {
-    await ensureUsersSchema();
-    return await executeQuery("DELETE FROM users WHERE id = ?", [id]);
+    return await runWithUsersSchema(() =>
+      executeQuery("DELETE FROM users WHERE id = ?", [id])
+    );
   }
 };

@@ -59,7 +59,8 @@ export default function TeamManagementPage() {
     status: "active",
   });
 
-  const fetchTeamMembers = async () => {
+  const fetchTeamMembers = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     setLoading(true);
     try {
       const searchParams = new URLSearchParams({
@@ -69,22 +70,27 @@ export default function TeamManagementPage() {
         status: selectedStatus,
       });
 
-      const res = await fetch(`/api/admin/teams?${searchParams.toString()}`);
+      const res = await fetch(`/api/admin/teams?${searchParams.toString()}`, abortSignal ? { signal: abortSignal } : undefined);
       if (!res.ok) throw new Error("Failed to load team members.");
       const data = await res.json();
 
       setTeamMembers(data.data || []);
       setTotalPages(data.pagination?.totalPages || 1);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load team members. Ensure you are logged in.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchTeamMembers();
+    const controller = new AbortController();
+    fetchTeamMembers(controller.signal);
+    return () => controller.abort();
   }, [page, selectedStatus, query]);
 
   const openAddModal = () => {

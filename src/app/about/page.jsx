@@ -237,7 +237,7 @@ function TeamSwiper({ members = teamMembers }) {
                 priority
                 alt={member.name || "Team Member"}
               />
-              <div className="rounded-[1.5rem] p-2 bg-[#212529]">
+              <div className="rounded-[1.5rem] py-2.5 px-4 bg-[#212529]">
                 <h6 className="mb-0 text-white font-semibold">{member.name}</h6>
                 <small className="text-white">{member.designation || member.role}</small>
               </div>
@@ -284,14 +284,14 @@ export default function AboutPage() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="hero-section py-8 xl:py-12 2xl:py-16">
+      <section className="hero-section">
         <div
-          className="p-5 flex items-center w-full text-white min-h-[260px] xl:min-h-[300px] 2xl:min-h-[360px]"
+          className="px-6 lg:px-10 pt-28 pb-16 lg:pt-36 lg:pb-20 flex items-center w-full text-white min-h-[260px] xl:min-h-[300px] 2xl:min-h-[360px]"
           style={{
             background: `${imageBackground("/assets/images/about/aboutbg.webp")} center/cover no-repeat`,
           }}
         >
-          <div className="text-center text-white w-full max-w-7xl mx-auto px-4 pt-24 pb-16 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24 xl:pt-40 xl:pb-28 2xl:pt-48 2xl:pb-36">
+          <div className="text-center text-white w-full max-w-7xl mx-auto">
             <h1 className="font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl">About Us</h1>
             <p className="text-lg md:text-xl lg:text-2xl xl:text-2xl 2xl:text-3xl mt-2 xl:mt-4 2xl:mt-6 text-gray-200 max-w-3xl xl:max-w-4xl 2xl:max-w-5xl mx-auto">Your Trusted Partner in Technology and Innovation</p>
           </div>
@@ -299,14 +299,14 @@ export default function AboutPage() {
       </section>
 
       {/* ── ABOUT INTRO ── */}
-      <section className="bg-[#f4f4f6] rounded-[2rem] p-5">
+      <section className="bg-[#f4f4f6] py-20 lg:py-24 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto w-full">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
 
 
             {/* Left: Image Stack */}
             {/* Mobile: horizontal row */}
-            <div className="flex md:hidden gap-3 justify-center items-end w-full mb-5">
+            <div className="flex md:hidden gap-3 justify-center items-end w-full mb-4">
               <Image
                 src="/assets/images/about/a1.png"
                 className="rounded-[16px] object-cover"
@@ -331,7 +331,7 @@ export default function AboutPage() {
             </div>
 
             {/* Desktop: absolute positioned stack */}
-            <div className="h-[260px] w-full md:w-1/2 relative hidden md:block mb-5">
+            <div className="h-[305px] w-full md:w-1/2 relative hidden md:block">
               <Image
                 src="/assets/images/about/a1.png"
                 className="absolute rounded-[16px] object-cover left-0 top-[20px] z-10 scale-90"
@@ -358,18 +358,18 @@ export default function AboutPage() {
 
             {/* Right: Content */}
             <div className="w-full md:w-1/2 md:ps-5 text-center md:text-left">
-              <h2 className="font-bold text-[#0f172a] mb-3 text-3xl leading-snug">
+              <h2 className="font-bold text-[#0f172a] mb-4 text-3xl leading-snug">
                 Smart <span className="text-[#B30D29]">Digital Solutions for <br /> Real Business</span> Growth
               </h2>
-              <p className="text-[#6D758F] font-semibold mb-3">
+              <p className="text-[#6D758F] font-semibold mb-4">
                 We are a boutique digital transformation consultancy and development company.
               </p>
-              <p className="text-[#6D758F] text-sm mb-3">
+              <p className="text-[#6D758F] text-sm mb-5 leading-relaxed">
                 Since 2007 we have been a visionary and a reliable software engineering partner for
                 world-class brands. We are a boutique digital transformation consultancy and software
                 development company that provides cutting edge engineering solutions.
               </p>
-              <Link href="/portfolio" className="text-[#B30D29] no-underline">
+              <Link href="/portfolio" className="text-[#B30D29] font-semibold no-underline inline-block">
                 See more Informations →
               </Link>
             </div>
@@ -378,23 +378,23 @@ export default function AboutPage() {
       </section>
 
       {/* ── OUR VISION ── */}
-      <section className="p-5 text-white text-center md:text-left">
+      <section className="py-20 lg:py-24 px-6 lg:px-10 text-white text-center md:text-left">
         <div className="max-w-7xl mx-auto w-full">
-          <h2 className="font-semibold mb-3 text-3xl">Our Vision</h2>
-          <p className="mb-5">
-            Our team of dedicated experts brings vision and innovation together to turn your <br /> concepts into reality. We
-            combine aesthetic excellence with meticulous execution to <br /> create impactful results.
+          <h2 className="font-semibold mb-4 text-3xl">Our Vision</h2>
+          <p className="mb-8 lg:mb-10 text-gray-300 leading-relaxed">
+            Our team of dedicated experts brings vision and innovation together to turn your <br className="hidden md:inline" /> concepts into reality. We
+            combine aesthetic excellence with meticulous execution to <br className="hidden md:inline" /> create impactful results.
           </p>
 
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {visionCards.map((card, i) => (
-              <div key={i} className="w-full lg:w-[calc(25%-12px)] md:w-[calc(50%-8px)] sm:w-[calc(50%-8px)]">
-                <div className="bg-gradient-to-t from-[#232324] to-[#1b1b1b] text-white transition-all duration-300 rounded-[0.75rem] text-center p-4 h-full flex flex-col items-center">
-                  <div className="mb-3">
+              <div key={i}>
+                <div className="bg-gradient-to-t from-[#232324] to-[#1b1b1b] text-white transition-all duration-300 rounded-[0.75rem] text-center p-6 lg:p-7 h-full flex flex-col items-center gap-2">
+                  <div className="mb-2">
                     <Image src={card.img} alt={card.alt} height={40} width={40} />
                   </div>
-                  <h5 className="font-semibold">{card.title}</h5>
-                  <p className="text-sm">{card.text}</p>
+                  <h5 className="font-semibold text-lg">{card.title}</h5>
+                  <p className="text-sm text-gray-300 leading-relaxed">{card.text}</p>
                 </div>
               </div>
             ))}
@@ -403,9 +403,9 @@ export default function AboutPage() {
       </section>
 
       {/* ── WORKFLOW ── */}
-      <section className="p-5 bg-white rounded-[2rem] text-[#0f172a]">
+      <section className="py-20 lg:py-24 px-6 lg:px-10 bg-white text-[#0f172a]">
         <div className="max-w-7xl mx-auto w-full">
-          <div className="flex flex-col lg:flex-row gap-5 items-center justify-between">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center justify-between">
 
             {/* Left Menu */}
             <div className="w-full lg:w-auto">
@@ -438,7 +438,7 @@ export default function AboutPage() {
                 height={400}
                 className="w-full max-w-[520px] rounded-[18px] transition-all duration-300 mx-auto"
               />
-              <p className="mt-4 text-base text-black leading-relaxed">
+              <p className="mt-6 text-base text-black leading-relaxed">
                 {workflowItems[activeWorkflow].text}
               </p>
             </div>
@@ -447,11 +447,11 @@ export default function AboutPage() {
       </section>
 
       {/* ── EVENTS (auto-slider) ── */}
-      <section className="p-5 text-white">
+      <section className="py-20 lg:py-24 px-6 lg:px-10 text-white">
         <div className="max-w-7xl mx-auto w-full">
-          <h2 className="font-semibold mb-3 text-3xl">Events</h2>
-          <p className="mb-5">
-            Beyond tech events, we host interactive office sessions, workshops, <br /> and team activities that encourage
+          <h2 className="font-semibold mb-4 text-3xl">Events</h2>
+          <p className="mb-8 lg:mb-10 text-gray-300 leading-relaxed">
+            Beyond tech events, we host interactive office sessions, workshops, <br className="hidden md:inline" /> and team activities that encourage
             creativity, knowledge sharing, and stronger collaboration.
           </p>
 
@@ -460,9 +460,9 @@ export default function AboutPage() {
       </section>
 
       {/* ── HOW WE WORK ── */}
-      <section className="rounded-[2rem] bg-white p-8 text-[#0f172a] lg:p-12">
+      <section className="bg-white py-20 lg:py-24 px-6 lg:px-10 text-[#0f172a]">
         <div className="max-w-7xl mx-auto w-full">
-          <div className="grid min-h-[424px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
+          <div className="grid min-h-[424px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
 
             {/* Left Content */}
             <div className="max-w-[510px]">
@@ -471,17 +471,17 @@ export default function AboutPage() {
                 Gupta Tech Web: <span className="text-[#B30D29]">Crafting Success</span><br />
                 Through Collaboration.
               </h2>
-              <p className="text-base leading-6 text-[#525b6b]">
+              <p className="text-base leading-relaxed text-[#525b6b]">
                 We believe in a structured, transparent, and collaborative approach. From initial ideation to final deployment, our agile methodology ensures that every project is delivered on time, within budget, and exceeds expectations.
               </p>
             </div>
 
             {/* Right Cards */}
             <div className="w-full">
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 lg:gap-7 sm:grid-cols-2">
                 {workCards.map((card, i) => (
                   <div key={i}>
-                    <div className="min-h-[196px] rounded-lg border border-[#f1f1f1] bg-white p-6 shadow-[0_10px_24px_rgba(15,23,42,0.05)]">
+                    <div className="min-h-[196px] rounded-lg border border-[#f1f1f1] bg-white p-6 lg:p-7 shadow-[0_10px_24px_rgba(15,23,42,0.05)]">
                       <div className="relative mb-5 inline-block">
                         <Image src={card.img} alt={card.title} width={36} height={36} />
                       </div>
@@ -497,10 +497,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── OUR TEAMS ── */}
-      <section className="p-5 text-white">
+      <section className="py-20 lg:py-24 px-6 lg:px-10 text-white">
         <div className="max-w-7xl mx-auto w-full">
-          <h2 className="font-semibold mb-3 text-3xl">Our Teams</h2>
-          <p className="mb-4">
+          <h2 className="font-semibold mb-4 text-3xl">Our Teams</h2>
+          <p className="mb-8 lg:mb-10 text-gray-300 leading-relaxed">
             Showcasing innovation, creativity, and results through impactful digital solutions.
           </p>
           {teamLoading ? (
@@ -512,10 +512,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── JOIN OUR TEAM CTA ── */}
-      <section className="relative overflow-hidden text-white p-5">
+      <section className="relative overflow-hidden text-white py-20 lg:py-24 px-6 lg:px-10">
         {/* Blurred background */}
         <div
-          className="absolute top-0 left-0 w-full h-full z-0"
+          className="absolute inset-0 w-full h-full z-0 scale-110"
           style={{
             background: `${imageBackground("/assets/images/about/bottom-card.png")} center/cover no-repeat`,
             filter: "blur(6px) brightness(0.5)",
@@ -523,25 +523,25 @@ export default function AboutPage() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full">
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12">
 
             {/* Text Column */}
-            <div className="w-full lg:w-1/2 text-start">
+            <div className="text-start">
               <h2 className="text-3xl font-bold">Want to join Our Team?</h2>
-              <p className="mt-2">
+              <p className="mt-4 text-gray-200 leading-relaxed">
                 Work on impactful projects that challenge your skills and inspire continuous learning.
                 Collaborate with passionate professionals who believe in quality, innovation, and growth.
               </p>
               <Link
                 href="/contact"
-                className="inline-block mt-5 mb-3 rounded-[0.75rem] border border-white px-4 py-2 text-white no-underline transition-colors duration-200 hover:bg-white hover:text-[#0f172a]"
+                className="inline-block mt-6 rounded-[0.75rem] border border-white px-6 py-2.5 text-white no-underline transition-colors duration-200 hover:bg-white hover:text-[#0f172a]"
               >
                 Contact Us →
               </Link>
             </div>
 
             {/* Image Column */}
-            <div className="w-full lg:w-[calc(50%-20px)] text-center">
+            <div className="text-center lg:text-right">
               <div className="rounded-lg shadow-lg overflow-hidden inline-block">
                 <Image
                   src="/assets/images/about/bottom-card-small.png"

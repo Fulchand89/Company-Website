@@ -1,9 +1,11 @@
 "use client";
 
 import { imageUrl } from "@/lib/image-url";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAdminListSearch } from "@/hooks/useAdminListSearch";
 import Image from "@/components/SiteImage";
+import BlogRichEditor from "@/components/admin/BlogRichEditor";
+import { ensureFormattedBlogHtml, hasMeaningfulBlogContent } from "@/lib/blogContent";
 import {
   Search,
   Plus,
@@ -116,7 +118,8 @@ export default function AdminPortfolioPage() {
     }
   };
 
-  const fetchProjects = async () => {
+  const fetchProjects = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     setLoading(true);
     try {
       const searchParams = new URLSearchParams({
@@ -127,7 +130,7 @@ export default function AdminPortfolioPage() {
         status: selectedStatus,
       });
 
-      const res = await fetch(`/api/admin/portfolio?${searchParams.toString()}`);
+      const res = await fetch(`/api/admin/portfolio?${searchParams.toString()}`, abortSignal ? { signal: abortSignal } : undefined);
       if (!res.ok) throw new Error("Failed to load portfolio items.");
       const data = await res.json();
 
@@ -135,15 +138,20 @@ export default function AdminPortfolioPage() {
       setTotalPages(data.pagination?.totalPages || 1);
       if (data.categories) setCategories(data.categories);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load portfolio items. Please verify admin access.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchProjects();
+    const controller = new AbortController();
+    fetchProjects(controller.signal);
+    return () => controller.abort();
   }, [page, selectedCategory, selectedStatus, query]);
 
   const handleTitleChange = (e) => {
@@ -286,6 +294,12 @@ export default function AdminPortfolioPage() {
     }
   };
 
+  const handleFullDescriptionChange = useCallback((nextHtml) => {
+    setForm((prev) =>
+      prev.full_description === nextHtml ? prev : { ...prev, full_description: nextHtml }
+    );
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -306,13 +320,17 @@ export default function AdminPortfolioPage() {
       ? form.gallery.split(",").map(g => g.trim()).filter(Boolean)
       : [];
 
+    const formattedFullDescription = hasMeaningfulBlogContent(form.full_description)
+      ? ensureFormattedBlogHtml(form.full_description || "")
+      : (form.short_description || form.title);
+
     const payload = {
       ...form,
       image: imageToSave,
       category: categoryToSave,
       technologies: techArray,
       gallery: galleryArray,
-      full_description: form.full_description || form.short_description || form.title
+      full_description: formattedFullDescription
     };
 
     try {
@@ -791,15 +809,21 @@ export default function AdminPortfolioPage() {
 
                   {/* Full Description */}
                   <div>
-                    <label className="block text-xs font-medium text-gray-300 mb-1">
-                      Full Overview Description
-                    </label>
-                    <textarea
-                      rows={5}
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <label className="block text-xs font-medium text-gray-300">
+                        Full Overview Description (Visual Editor or Plain Text / HTML)
+                      </label>
+                      <span className="text-[11px] text-gray-500">
+                        Visual aur HTML tags dono modes me likh ya paste kar sakte hain
+                      </span>
+                    </div>
+                    <BlogRichEditor
                       value={form.full_description}
-                      onChange={(e) => setForm({ ...form, full_description: e.target.value })}
-                      placeholder="Comprehensive details about the project..."
-                      className="w-full bg-zinc-900 border border-gray-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-red-600"
+                      onChange={handleFullDescriptionChange}
+                      editorKey={editingProject ? String(editingProject.id) : "new"}
+                      uploadEndpoint="/api/admin/portfolio/upload"
+                      defaultImageAlt="Project image"
+                      placeholder="Write or paste full project overview without HTML tags (or switch to HTML for tags)..."
                     />
                   </div>
 

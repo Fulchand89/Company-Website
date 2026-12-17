@@ -101,7 +101,7 @@ export default function TestimonialPage() {
             background:
               `${imageBackground("/assets/images/testnomail/testnomial-bg.webp")} center/cover no-repeat`,
           }} >
-          <div className="text-center text-white max-w-7xl mx-auto w-full px-4" style={{ paddingTop: "140px", paddingBottom: "80px" }}>
+          <div className="text-center text-white max-w-7xl mx-auto w-full px-6 lg:px-10" style={{ paddingTop: "140px", paddingBottom: "80px" }}>
             <h1 className="font-bold text-4xl md:text-5xl">Testimonials</h1>
             <p className="text-2xl mt-2">Partnerships Built on Performance and Reliability</p>
           </div>
@@ -109,7 +109,7 @@ export default function TestimonialPage() {
       </section>
 
       {/* ── TESTIMONIAL CARDS ── */}
-      <section className="bg-white rounded-[2rem] p-6 lg:p-10" suppressHydrationWarning>
+      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10" suppressHydrationWarning>
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 gap-x-5 gap-y-16 pt-6 md:grid-cols-2 lg:grid-cols-3 min-h-[350px]" suppressHydrationWarning>
             {loading ? (
@@ -139,13 +139,13 @@ export default function TestimonialPage() {
 
       {/* ── CTA BANNER ── */}
       <section
-        className="relative text-white p-5 m-4 rounded-[1rem] overflow-hidden max-w-7xl lg:mx-auto"
+        className="relative text-white py-12 lg:py-16 px-6 lg:px-10 my-10 lg:my-16 mx-4 lg:mx-auto overflow-hidden max-w-7xl"
         style={{
           background:
             `${imageBackground("/assets/images/testnomail/testnomial-bottom.png")} center/cover no-repeat`,
         }}
       >
-        <div className="max-w-7xl mx-auto w-full px-4 lg:px-8">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="flex flex-wrap items-center">
             {/* Left Text */}
             <div className="w-full md:w-2/3">

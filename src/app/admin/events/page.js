@@ -38,24 +38,30 @@ export default function EventsManagementPage() {
     display_order: 0,
   });
 
-  const fetchEvents = async () => {
+  const fetchEvents = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     setLoading(true);
     try {
-      const res = await fetch(`/api/admin/events?page=${page}&limit=8`);
+      const res = await fetch(`/api/admin/events?page=${page}&limit=8`, abortSignal ? { signal: abortSignal } : undefined);
       if (!res.ok) throw new Error("Failed to load events.");
       const data = await res.json();
       setEvents(data.data || []);
       setTotalPages(data.pagination?.totalPages || 1);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load events. Ensure you are logged in.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchEvents();
+    const controller = new AbortController();
+    fetchEvents(controller.signal);
+    return () => controller.abort();
   }, [page]);
 
   const handleOpenAddModal = () => {

@@ -88,7 +88,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className="h-full antialiased" style={{ "--arrow-image": imageBackground("/assets/images/arrow-down.png") }}>
+    <html lang="en" className="h-full antialiased scrollbar-hide" style={{ "--arrow-image": imageBackground("/assets/images/arrow-down.png") }}>
       <body className="min-h-full flex flex-col bg-black text-white font-sans">
         <script
           type="application/ld+json"

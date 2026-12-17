@@ -1,4 +1,4 @@
-import { executeQuery } from "@/lib/db";
+import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
 /**
  * Job Service for Hostinger MySQL Database
@@ -10,12 +10,11 @@ import { executeQuery } from "@/lib/db";
  * - Supports full CRUD operations (Create, Read, Update, Delete) for career openings.
  */
 
-let schemaChecked = false;
+const JOBS_SCHEMA_KEY = "_jobsSchemaChecked";
 
 // Ensure jobs table exists dynamically
 export async function ensureJobsSchema() {
-  if (schemaChecked) return;
-  try {
+  return ensureSchemaOnce(JOBS_SCHEMA_KEY, async () => {
     await executeQuery(`
       CREATE TABLE IF NOT EXISTS jobs (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -31,75 +30,69 @@ export async function ensureJobsSchema() {
         INDEX idx_jobs_location (location)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
-    schemaChecked = true;
-  } catch (err) {
-    console.error("Jobs schema auto-verification failed:", err);
-  }
+  });
+}
+
+function runWithJobsSchema(queryFn) {
+  return runWithSchema(JOBS_SCHEMA_KEY, ensureJobsSchema, queryFn);
 }
 
 export const jobService = {
   // Get all job listings
   async getAllJobs() {
-    try {
-      return await executeQuery("SELECT * FROM jobs ORDER BY created_at DESC");
-    } catch (err) {
-      await ensureJobsSchema();
-      return await executeQuery("SELECT * FROM jobs ORDER BY created_at DESC").catch(() => []);
-    }
+    return await runWithJobsSchema(() =>
+      executeQuery("SELECT * FROM jobs ORDER BY created_at DESC")
+    );
   },
 
   // Get single job by ID
   async getJobById(id) {
-    try {
-      const results = await executeQuery("SELECT * FROM jobs WHERE id = ?", [id]);
-      return results[0] || null;
-    } catch (err) {
-      await ensureJobsSchema();
-      const results = await executeQuery("SELECT * FROM jobs WHERE id = ?", [id]).catch(() => []);
-      return results[0] || null;
-    }
+    const results = await runWithJobsSchema(() =>
+      executeQuery("SELECT * FROM jobs WHERE id = ?", [id])
+    );
+    return results[0] || null;
   },
 
   // Create a new job opening
   async createJob({ title, department, location, type, experience, description }) {
-    await ensureJobsSchema();
-    const result = await executeQuery(
-      "INSERT INTO jobs (title, department, location, type, experience, description) VALUES (?, ?, ?, ?, ?, ?)",
-      [title, department, location, type, experience, description]
+    const result = await runWithJobsSchema(() =>
+      executeQuery(
+        "INSERT INTO jobs (title, department, location, type, experience, description) VALUES (?, ?, ?, ?, ?, ?)",
+        [title, department, location, type, experience, description]
+      )
     );
     return { id: result.insertId, title, department, location, type, experience, description };
   },
 
   // Update a job opening
   async updateJob(id, { title, department, location, type, experience, description }) {
-    await ensureJobsSchema();
-    await executeQuery(
-      "UPDATE jobs SET title = ?, department = ?, location = ?, type = ?, experience = ?, description = ? WHERE id = ?",
-      [title, department, location, type, experience, description, id]
+    await runWithJobsSchema(() =>
+      executeQuery(
+        "UPDATE jobs SET title = ?, department = ?, location = ?, type = ?, experience = ?, description = ? WHERE id = ?",
+        [title, department, location, type, experience, description, id]
+      )
     );
     return { id, title, department, location, type, experience, description };
   },
 
   // Get paginated jobs
   async getPaginatedJobs(page = 1, limit = 10) {
-    try {
-      const offset = (page - 1) * limit;
-      const [countResult, data] = await Promise.all([
+    const offset = (page - 1) * limit;
+    const [countResult, data] = await runWithJobsSchema(() =>
+      Promise.all([
         executeQuery("SELECT COUNT(*) as count FROM jobs"),
         executeQuery("SELECT * FROM jobs ORDER BY created_at DESC LIMIT ? OFFSET ?", [parseInt(limit, 10), parseInt(offset, 10)])
-      ]);
-      const total = countResult?.count || 0;
-      const totalPages = Math.ceil(total / limit);
-      return { data: data || [], pagination: { total, page, limit, totalPages } };
-    } catch (err) {
-      await ensureJobsSchema();
-      return { data: [], pagination: { total: 0, page, limit, totalPages: 0 } };
-    }
+      ])
+    );
+    const total = countResult[0]?.count || 0;
+    const totalPages = Math.ceil(total / limit);
+    return { data: data || [], pagination: { total, page, limit, totalPages } };
   },
 
   // Delete a job listing
   async deleteJob(id) {
-    await ensureJobsSchema();
-    return await executeQuery("DELETE FROM jobs WHERE id = ?", [id]);
+    return await runWithJobsSchema(() =>
+      executeQuery("DELETE FROM jobs WHERE id = ?", [id])
+    );
   }
 };

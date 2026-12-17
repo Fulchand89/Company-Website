@@ -1,7 +1,6 @@
 "use client";
 
 import { imageBackground } from "@/lib/image-url";
-import { useHeroBackground } from "@/hooks/useHeroBackground";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useState, useMemo, useEffect } from "react";
@@ -54,7 +53,6 @@ const techLogos = [1, 2, 3, 4, 5, 6, 7, 8];
 // ─── Page Component ───────────────────────────────────────────────────────────
 
 export default function FindDeveloperPage() {
-  const heroBackground = useHeroBackground();
   const [search, setSearch] = useState("");
   const [selectedTech, setSelectedTech] = useState("All");
   const [selectedLevel, setSelectedLevel] = useState("All Levels");
@@ -98,38 +96,12 @@ export default function FindDeveloperPage() {
 
   return (
     <>
-      {/* ══════════════ 1. HERO BANNER ══════════════ */}
-      <section
-        className="relative min-h-[500px] flex items-center justify-center text-white text-center bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: heroBackground,
-        }}
-      >
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 py-20 mt-16">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-            Build Your Dream Team With Our{" "}
-            <span className="text-white">Skilled IT Tech</span> Talent
-          </h1>
-          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-            Gupta Tech Web connects you with our in-house expert developers to
-            build, innovate, and scale your business quickly.
-          </p>
-          <Link
-            href="#developers"
-            className="inline-flex items-center gap-2 border-2 border-[#B30D29] text-white bg-[#B30D29] hover:bg-[#9a0b23] transition duration-300 px-7 py-3 rounded-[8px] no-underline font-semibold text-lg shadow-[0_0_20px_rgba(179,13,41,0.4)]"
-          >
-            Find Skilled Developer
-          </Link>
-        </div>
-      </section>
-
-      {/* ══════════════ 2. SEARCH & FILTER ══════════════ */}
-      <section id="developers" className="bg-black py-14 px-6 lg:px-10 border-t border-white/5">
+      {/* ══════════════ 1. SEARCH & FILTER ══════════════ */}
+      <section id="developers" className="bg-black pt-28 pb-16 lg:pt-36 lg:pb-20 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
             Find the Right <span className="text-[#B30D29]">Developer</span>
-          </h2>
+          </h1>
           <p className="text-gray-400 text-base mb-8 max-w-3xl">
             Browse our roster of skilled, pre-vetted developers. Use the filters
             below to find the perfect match for your project needs.
@@ -314,7 +286,7 @@ export default function FindDeveloperPage() {
       </section>
 
       {/* ══════════════ 4. HOW IT WORKS ══════════════ */}
-      <section className="py-16 px-6 lg:px-8 bg-[#0a0a0a] text-white border-t border-white/5">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-[#0a0a0a] text-white border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -353,7 +325,7 @@ export default function FindDeveloperPage() {
       </section>
 
       {/* ══════════════ 5. TECH STACK WE COVER ══════════════ */}
-      <section className="py-16 px-6 lg:px-8 bg-black text-white border-t border-white/5">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-black text-white border-t border-white/5">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Technologies We <span className="text-[#B30D29]">Cover</span>
@@ -384,12 +356,12 @@ export default function FindDeveloperPage() {
 
       {/* ══════════════ 6. CTA BANNER ══════════════ */}
       <section
-        className="relative w-full flex items-center bg-cover bg-center bg-no-repeat py-[90px] overflow-hidden"
+        className="relative w-full flex items-center bg-cover bg-center bg-no-repeat py-16 lg:py-20 px-6 lg:px-10 overflow-hidden"
         style={{
           backgroundImage: imageBackground("/assets/images/hero/bottom.png"),
         }}
       >
-        <div className="max-w-7xl mx-auto w-full px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="flex flex-wrap items-center">
             <div className="w-full text-white">
               <h2 className="font-bold text-2xl lg:text-4xl leading-tight mb-4">

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
 import { blogService } from "@/services/blogService";
+import { clearBlogCache } from "@/app/api/blog/route";
+
+export const dynamic = "force-dynamic";
 
 // Helper to check admin authorization
 async function checkAuth() {
@@ -72,6 +76,16 @@ export async function PUT(request, { params }) {
 
     const updatedBlog = await blogService.updateBlog(id, body);
 
+    try {
+      clearBlogCache();
+      revalidatePath("/");
+      revalidatePath("/blog");
+      if (existing?.slug) revalidatePath(`/blog/${existing.slug}`);
+      if (updatedBlog?.slug) revalidatePath(`/blog/${updatedBlog.slug}`);
+    } catch (rErr) {
+      console.warn("Blog revalidate warning:", rErr);
+    }
+
     return NextResponse.json({ message: "Blog post updated successfully", data: updatedBlog });
   } catch (error) {
     console.error("PUT Admin Blog Update Error:", error);
@@ -90,12 +104,19 @@ export async function DELETE(request, { params }) {
   try {
     const { id } = await params;
 
-    const existing = await blogService.getBlogById(id);
-    if (!existing) {
+    const result = await blogService.deleteBlog(id);
+    if (!result?.deleted) {
       return NextResponse.json({ error: "Blog post not found" }, { status: 404 });
     }
 
-    await blogService.deleteBlog(id);
+    try {
+      clearBlogCache();
+      revalidatePath("/");
+      revalidatePath("/blog");
+      if (result.slug) revalidatePath(`/blog/${result.slug}`);
+    } catch (rErr) {
+      console.warn("Blog revalidate warning:", rErr);
+    }
 
     return NextResponse.json({ message: "Blog post deleted successfully" });
   } catch (error) {

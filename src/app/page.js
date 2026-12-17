@@ -175,6 +175,46 @@ const blogPosts = [
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+function IndustryCircleCard({ item, active, onSelect, className = "" }) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={active}
+      className={`group w-[130px] h-[130px] rounded-full p-3 flex flex-col items-center justify-center shadow-[inset_2px_2px_5px_rgba(0,0,0,0.15)] transition-all duration-300 cursor-pointer border-0 ${
+        active
+          ? "bg-[#B30D29] scale-105"
+          : "bg-white hover:bg-[#B30D29] hover:scale-105 active:bg-[#B30D29] active:scale-105"
+      } ${className}`}
+    >
+      <span
+        className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+          active
+            ? "bg-white shadow-sm"
+            : "bg-transparent group-hover:bg-white group-hover:shadow-sm group-active:bg-white"
+        }`}
+      >
+        <Image
+          src={item.img}
+          alt={item.label}
+          width={40}
+          height={40}
+          className="transition-transform duration-300 group-hover:scale-105"
+          suppressHydrationWarning
+        />
+      </span>
+
+      <small
+        className={`text-center text-xs mt-1.5 font-medium transition-colors duration-300 ${
+          active ? "text-white" : "text-[#0f172a] group-hover:text-white group-active:text-white"
+        }`}
+      >
+        {item.label}
+      </small>
+    </button>
+  );
+}
+
 export default function HomePage() {
   const heroBackground = useHeroBackground();
   const [formData, setFormData] = useState({
@@ -193,6 +233,7 @@ export default function HomePage() {
   );
   const [teamRef, team] = useSectionData("/api/teams", "Failed to load team members.");
   const [clickedBlogSlug, setClickedBlogSlug] = useState(null);
+  const [activeIndustry, setActiveIndustry] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -262,7 +303,7 @@ export default function HomePage() {
       </section>
 
       {/* ── ABOUT US ── */}
-      <section className="bg-white p-6 lg:p-10">
+      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-2xl lg:text-3xl font-bold text-[#0f172a] mb-4">About Us</h2>
           <p className="text-base lg:text-base font-medium text-[#0f172a] leading-relaxed mb-6 max-w-4xl">
@@ -315,7 +356,7 @@ export default function HomePage() {
       </section>
 
       {/* ─────────────── OUR EXPERTISE ─────────────── */}
-      <section className="py-12 px-6 lg:px-10 text-white">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 text-white">
         <div className="max-w-7xl mx-auto w-full">
           {/* Heading */}
           <div className="mb-8">
@@ -414,7 +455,7 @@ export default function HomePage() {
         </div>
       </section>
       {/* ── INDUSTRIES WE SERVE ── */}
-      <section ref={testimonialsRef} className="p-6 lg:p-10 bg-white" suppressHydrationWarning>
+      <section ref={testimonialsRef} className="py-16 lg:py-20 px-6 lg:px-10 bg-white" suppressHydrationWarning>
         <div className="max-w-7xl mx-auto w-full text-[#0f172a]">
           <h2 className="text-black text-2xl lg:text-3xl font-bold mb-4">
             Industries We Serve
@@ -435,23 +476,14 @@ export default function HomePage() {
                   }`}
               >
                 {group.map((item, ii) => (
-                  <div
+                  <IndustryCircleCard
                     key={ii}
-                    className="group w-[130px] h-[130px] bg-white rounded-full p-4 flex flex-col items-center justify-center shadow-[inset_2px_2px_5px_rgba(0,0,0,0.15)] transition-all duration-300 hover:bg-[#B30D29] hover:scale-105 cursor-pointer"
-                  >
-                    <Image
-                      src={item.img}
-                      alt={item.label}
-                      width={40}
-                      height={40}
-                      className="group-hover:brightness-0 group-hover:invert"
-                      suppressHydrationWarning
-                    />
-
-                    <small className="text-center text-xs mt-2 text-[#0f172a] font-medium group-hover:text-white">
-                      {item.label}
-                    </small>
-                  </div>
+                    item={item}
+                    active={activeIndustry === item.label}
+                    onSelect={() =>
+                      setActiveIndustry((prev) => (prev === item.label ? null : item.label))
+                    }
+                  />
                 ))}
               </div>
             ))}
@@ -467,23 +499,15 @@ export default function HomePage() {
                   }`}
               >
                 {group.map((item, ii) => (
-                  <div
+                  <IndustryCircleCard
                     key={ii}
-                    className="group w-[130px] h-[130px] bg-white rounded-full p-4 flex flex-col items-center justify-center shadow-[inset_2px_2px_5px_rgba(0,0,0,0.15)] transition-all duration-300 hover:bg-[#B30D29] hover:scale-105 cursor-pointer mb-6"
-                  >
-                    <Image
-                      src={item.img}
-                      alt={item.label}
-                      width={40}
-                      height={40}
-                      className="group-hover:brightness-0 group-hover:invert"
-                      suppressHydrationWarning
-                    />
-
-                    <small className="text-center text-xs mt-2 text-[#0f172a] font-medium group-hover:text-white">
-                      {item.label}
-                    </small>
-                  </div>
+                    item={item}
+                    active={activeIndustry === item.label}
+                    onSelect={() =>
+                      setActiveIndustry((prev) => (prev === item.label ? null : item.label))
+                    }
+                    className="mb-6"
+                  />
                 ))}
               </div>
             ))}
@@ -492,8 +516,8 @@ export default function HomePage() {
         </div>
       </section>
       {/* ── PORTFOLIO ── */}
-      <section className="relative bg-[#0b0b0b] text-white py-8 px-4 lg:px-8">
-        <div className="max-w-7xl mx-auto w-full px-4">
+      <section className="relative bg-[#0b0b0b] text-white py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">Our Portfolio</h2>
           <p className="text-lg lg:text-xl text-gray-300 leading-relaxed mb-8 max-w-4xl">
             Showcasing innovation, creativity, and results through impactful digital solutions crafted for real-world success.
@@ -544,7 +568,7 @@ export default function HomePage() {
       </section>
 
       {/* ── TECH LOGOS AUTO-SCROLL ── */}
-      <div className="py-8 overflow-hidden">
+      <div className="py-10 lg:py-12 overflow-hidden">
         <div className="flex gap-12 animate-[slide_12s_linear_infinite]">
           {techLogos.map((n, i) => (
             <div key={i} className="shrink-0">
@@ -560,7 +584,7 @@ export default function HomePage() {
           ))}
         </div>
       </div>
-      <section className="p-6 lg:p-10 bg-white" suppressHydrationWarning>
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-white" suppressHydrationWarning>
         <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-2xl lg:text-3xl font-bold text-[#0f172a] mb-4">Testimonials</h2>
           <p className="text-base lg:text-lg text-[#0f172a] leading-relaxed mb-8 max-w-4xl">
@@ -578,7 +602,7 @@ export default function HomePage() {
       </section>
 
       {/* ── OUR TEAMS ── */}
-      <section ref={teamRef} className="p-6 lg:p-10 text-white">
+      <section ref={teamRef} className="py-16 lg:py-20 px-6 lg:px-10 text-white">
         <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-2xl lg:text-3xl font-bold mb-4">Our Teams</h2>
           <p className="text-base lg:text-lg text-gray-300 leading-relaxed mb-8 max-w-4xl">
@@ -595,7 +619,7 @@ export default function HomePage() {
       </section>
 
       {/* ── BLOG ── */}
-      <section ref={blogsRef} className="p-6 lg:p-10 bg-white">
+      <section ref={blogsRef} className="py-16 lg:py-20 px-6 lg:px-10 bg-white">
         <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-2xl lg:text-3xl font-bold text-[#0f172a] mb-4">Blog</h2>
           <p className="text-base lg:text-base text-[#0f172a] leading-relaxed mb-8 max-w-4xl">
@@ -609,27 +633,29 @@ export default function HomePage() {
             <div className="text-red-500 font-semibold p-4 text-center">{blogs.error}</div>
           ) : (
             <>
-              <div className="flex flex-wrap -mx-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {blogs.data.map((item, i) => (
-                  <div key={i} className="w-full lg:w-[calc(33.333%-11px)] md:w-[calc(50%-8px)] px-3">
-                    <div className="h-full flex flex-col gap-3">
-                      <Image
-                        src={item.img || "/assets/images/hero/blog-img1.png"}
-                        alt="blog"
-                        width={400}
-                        height={250}
-                        className="w-full h-[250px] object-cover rounded mb-1"
-                      />
-                      <span className="inline-flex items-center px-3 py-1 border border-slate-300 rounded-[24px] text-[#0f172a] w-fit text-sm font-medium">
-                        {item.category || "Blog"}
-                      </span>
-                      <h3 className="text-xl lg:text-2xl font-bold text-[#0f172a]">{item.title}</h3>
+                  <div key={item.id || i} className="h-full flex flex-col gap-3">
+                    <Image
+                      src={item.img || "/assets/images/hero/blog-img1.png"}
+                      alt={item.title || "blog"}
+                      width={400}
+                      height={250}
+                      className="w-full h-[250px] object-cover rounded mb-1"
+                    />
+                    <span className="inline-flex items-center px-3 py-1 border border-slate-300 rounded-[24px] text-[#0f172a] w-fit text-sm font-medium">
+                      {item.category || "Blog"}
+                    </span>
+                    <h3 className="text-xl lg:text-2xl font-bold text-[#0f172a] line-clamp-2">
+                      {item.title}
+                    </h3>
+                    <div className="mt-auto pt-1">
                       <Link
-                        href={`/blog/${item.slug}`}
+                        href={`/blog/${item.slug || item.id}`}
                         className="text-red-600 no-underline text-base font-semibold hover:underline inline-flex items-center gap-1.5"
-                        onClick={() => setClickedBlogSlug(item.slug)}
+                        onClick={() => setClickedBlogSlug(item.slug || item.id)}
                       >
-                        {clickedBlogSlug === item.slug ? (
+                        {(clickedBlogSlug === (item.slug || item.id)) ? (
                           <>
                             Loading
                             <svg className="animate-spin h-4 w-4 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -660,9 +686,9 @@ export default function HomePage() {
 
       {/* ── CTA BANNER ── */}
 
-      <section className="relative w-full flex items-center py-[90px] overflow-hidden">
+      <section className="relative w-full flex items-center py-16 lg:py-24 px-6 lg:px-10 overflow-hidden">
         <Image src="/assets/images/hero/bottom.png" alt="" fill sizes="100vw" className="object-cover" />
-        <div className="relative max-w-7xl mx-auto w-full px-6 lg:px-12">
+        <div className="relative max-w-7xl mx-auto w-full">
           <div className="flex flex-wrap">
             <div className="w-full text-white">
               <h2 className="font-bold text-2xl lg:text-3xl leading-tight">
@@ -682,7 +708,7 @@ export default function HomePage() {
         </div>
       </section>
       {/* ── CONTACT ── */}
-      <section className="contact-section p-6 lg:p-10">
+      <section className="contact-section py-16 lg:py-20 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>

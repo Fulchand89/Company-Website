@@ -3,7 +3,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { uploadedImageUrl } from "./image-url.js";
 
-const categories = new Set(["blogs", "events", "portfolio", "teams", "testimonials"]);
+const categories = new Set(["blogs", "events", "portfolio", "teams", "testimonials", "developers"]);
 const mimeTypes = new Map([
   [".jpg", "image/jpeg"],
   [".jpeg", "image/jpeg"],
@@ -17,7 +17,7 @@ const mimeTypes = new Map([
 
 function uploadRoots() {
   const bundled = path.resolve("public", "uploads");
-  const configured = process.env.IMAGE_UPLOAD_DIR?.trim();
+  const configured = process.env.IMAGE_UPLOAD_DIR?.trim().replace(/^['"]|['"]$/g, "");
   return configured ? [...new Set([path.resolve(configured), bundled])] : [bundled];
 }
 

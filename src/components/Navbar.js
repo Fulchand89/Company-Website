@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "@/components/IntentLink";
 import Image from "@/components/SiteImage";
+import BrandLogo from "@/components/BrandLogo";
 import { primaryRoutes, warmDevRoute } from "@/lib/primary-navigation";
 
 export default function Navbar() {
@@ -83,9 +84,7 @@ export default function Navbar() {
 
         {/* ── Logo ── */}
         <Link href="/" className="navbar-brand shrink-0">
-          <Image
-            src="/assets/images/logo-gtw.png"
-            alt="logo"
+          <BrandLogo
             width={160}
             height={64}
             priority

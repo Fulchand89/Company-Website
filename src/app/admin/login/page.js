@@ -17,8 +17,9 @@ export default function AdminLoginPage() {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
+    const controller = new AbortController();
     // Check if an admin account already exists
-    fetch("/api/users/count")
+    fetch("/api/users/count", { signal: controller.signal })
       .then((res) => res.json())
       .then((data) => {
         if (data && typeof data.hasUser === "boolean") {
@@ -28,8 +29,18 @@ export default function AdminLoginPage() {
           }
         }
       })
-      .catch((err) => console.error("Error checking admin user count:", err))
-      .finally(() => setCheckingUserCount(false));
+      .catch((err) => {
+        if (err?.name !== "AbortError") {
+          console.warn("Error checking admin user count:", err);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setCheckingUserCount(false);
+        }
+      });
+
+    return () => controller.abort();
   }, []);
 
   const handleChange = (e) => {
@@ -120,9 +131,10 @@ export default function AdminLoginPage() {
       }
       setLoading(true);
       try {
+        const timeoutMs = process.env.NODE_ENV === "development" ? 45000 : 20000;
         const res = await fetch("/api/auth/login", {
           method: "POST",
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(timeoutMs),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             email: formData.email,
@@ -130,17 +142,20 @@ export default function AdminLoginPage() {
           }),
         });
 
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (res.ok) {
           startDashboardTransition(() => router.replace("/admin/dashboard"));
         } else {
           setError(data.error || "Invalid email or password.");
         }
       } catch (err) {
-        console.error(err);
-        setError(err.name === "TimeoutError"
-          ? "Sign-in timed out. Please try again."
-          : "An error occurred during login.");
+        if (err?.name === "TimeoutError") {
+          console.warn("Sign-in request timed out.");
+          setError("Sign-in timed out. Please try again.");
+        } else {
+          console.warn("Login request failed:", err);
+          setError("An error occurred during login.");
+        }
       } finally {
         setLoading(false);
       }
@@ -154,8 +169,9 @@ export default function AdminLoginPage() {
           <Image
             src="/assets/images/logo-gtw.png"
             alt="GTW Logo"
-            width={120}
-            height={40}
+            width={96}
+            height={70}
+            priority
             className="mx-auto mb-4"
           />
           <h2 className="text-2xl font-bold text-white tracking-tight">

@@ -1,16 +1,13 @@
-import { executeQuery } from "@/lib/db";
+import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
-// Flag to prevent redundant database schema checks across requests
-let schemaChecked = false;
+const CONTACTS_SCHEMA_KEY = "_contactsSchemaChecked";
 
 /**
  * Automatically ensures that the 'contacts' table exists in Hostinger MySQL.
  * Uses CREATE TABLE IF NOT EXISTS to leave existing tables and data completely untouched.
  */
 export async function ensureContactsSchema() {
-  if (schemaChecked) return;
-  try {
-    // Execute DDL query using reusable database connection pool
+  return ensureSchemaOnce(CONTACTS_SCHEMA_KEY, async () => {
     await executeQuery(`
       CREATE TABLE IF NOT EXISTS contacts (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -24,64 +21,27 @@ export async function ensureContactsSchema() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
-    // Dynamically add 'service' column if it does not exist
-    try {
-      await executeQuery("ALTER TABLE contacts ADD COLUMN service VARCHAR(255) DEFAULT NULL");
-      console.log("Added 'service' column to contacts table.");
-    } catch (err) {
-      if (!err.message.includes("Duplicate column name")) {
-        console.warn("Could not add 'service' column:", err.message);
+    const cols = await executeQuery("SHOW COLUMNS FROM contacts");
+    const existingColNames = cols.map((c) => c.Field.toLowerCase());
+
+    const columnsToEnsure = [
+      { name: "service", definition: "VARCHAR(255) DEFAULT NULL" },
+      { name: "details", definition: "TEXT DEFAULT NULL" },
+      { name: "status", definition: "ENUM('New','In Review','Approved','Rejected','Completed') NOT NULL DEFAULT 'New'" },
+      { name: "is_read", definition: "TINYINT(1) NOT NULL DEFAULT 0" },
+      { name: "admin_notes", definition: "TEXT DEFAULT NULL" },
+    ];
+
+    for (const col of columnsToEnsure) {
+      if (!existingColNames.includes(col.name.toLowerCase())) {
+        await executeQuery(`ALTER TABLE contacts ADD COLUMN ${col.name} ${col.definition}`);
       }
     }
+  });
+}
 
-    // Dynamically add 'details' column if it does not exist
-    try {
-      await executeQuery("ALTER TABLE contacts ADD COLUMN details TEXT DEFAULT NULL");
-      console.log("Added 'details' column to contacts table.");
-    } catch (err) {
-      if (!err.message.includes("Duplicate column name")) {
-        console.warn("Could not add 'details' column:", err.message);
-      }
-    }
-
-    // Dynamically add 'status' column if it does not exist
-    try {
-      await executeQuery(
-        "ALTER TABLE contacts ADD COLUMN status ENUM('New','In Review','Approved','Rejected','Completed') NOT NULL DEFAULT 'New'"
-      );
-      console.log("Added 'status' column to contacts table.");
-    } catch (err) {
-      if (!err.message.includes("Duplicate column name")) {
-        console.warn("Could not add 'status' column:", err.message);
-      }
-    }
-
-    // Dynamically add 'is_read' column if it does not exist
-    try {
-      await executeQuery(
-        "ALTER TABLE contacts ADD COLUMN is_read TINYINT(1) NOT NULL DEFAULT 0"
-      );
-      console.log("Added 'is_read' column to contacts table.");
-    } catch (err) {
-      if (!err.message.includes("Duplicate column name")) {
-        console.warn("Could not add 'is_read' column:", err.message);
-      }
-    }
-
-    // Dynamically add 'admin_notes' column if it does not exist
-    try {
-      await executeQuery("ALTER TABLE contacts ADD COLUMN admin_notes TEXT DEFAULT NULL");
-      console.log("Added 'admin_notes' column to contacts table.");
-    } catch (err) {
-      if (!err.message.includes("Duplicate column name")) {
-        console.warn("Could not add 'admin_notes' column:", err.message);
-      }
-    }
-
-    schemaChecked = true;
-  } catch (err) {
-    console.error("Contacts schema auto-verification failed:", err);
-  }
+function runWithContactsSchema(queryFn) {
+  return runWithSchema(CONTACTS_SCHEMA_KEY, ensureContactsSchema, queryFn);
 }
 
 /**
@@ -90,25 +50,24 @@ export async function ensureContactsSchema() {
 export const contactService = {
   // CREATE: Insert new contact form submission into MySQL
   async createContact({ name, email, phone, message, service, details }) {
-    await ensureContactsSchema();
-    const result = await executeQuery(
-      "INSERT INTO contacts (name, email, phone, message, service, details, status, is_read) VALUES (?, ?, ?, ?, ?, ?, 'New', 0)",
-      [name, email, phone || null, message, service || null, details || null]
+    const result = await runWithContactsSchema(() =>
+      executeQuery(
+        "INSERT INTO contacts (name, email, phone, message, service, details, status, is_read) VALUES (?, ?, ?, ?, ?, ?, 'New', 0)",
+        [name, email, phone || null, message, service || null, details || null]
+      )
     );
     return { id: result.insertId, name, email, phone, message, service, details, status: "New", is_read: 0 };
   },
 
   // READ: Fetch all contact submissions sorted by creation date
   async getAllContacts() {
-    await ensureContactsSchema();
-    return await executeQuery(
-      "SELECT * FROM contacts ORDER BY created_at DESC"
+    return await runWithContactsSchema(() =>
+      executeQuery("SELECT * FROM contacts ORDER BY created_at DESC")
     );
   },
 
   // READ: Get paginated contact submissions for admin management, with optional status filter
   async getPaginatedContacts(page = 1, limit = 10, status = null) {
-    await ensureContactsSchema();
     const offset = (page - 1) * limit;
 
     let countSql = "SELECT COUNT(*) as count FROM contacts";
@@ -126,16 +85,19 @@ export const contactService = {
     dataSql += " ORDER BY created_at DESC LIMIT ? OFFSET ?";
     params.push(parseInt(limit, 10), parseInt(offset, 10));
 
-    const [countResult] = await executeQuery(countSql, countParams);
-    const total = countResult?.count || 0;
-    const data = await executeQuery(dataSql, params);
+    const [countRows, data] = await runWithContactsSchema(() =>
+      Promise.all([
+        executeQuery(countSql, countParams),
+        executeQuery(dataSql, params),
+      ])
+    );
+    const total = countRows[0]?.count || 0;
     const totalPages = Math.ceil(total / limit);
     return { data, pagination: { total, page, limit, totalPages } };
   },
 
   // UPDATE: Update status and/or admin_notes for a contact
   async updateContact(id, { status, is_read, admin_notes }) {
-    await ensureContactsSchema();
     const fields = [];
     const values = [];
 
@@ -155,15 +117,18 @@ export const contactService = {
     if (fields.length === 0) return null;
 
     values.push(id);
-    return await executeQuery(
-      `UPDATE contacts SET ${fields.join(", ")} WHERE id = ?`,
-      values
+    return await runWithContactsSchema(() =>
+      executeQuery(
+        `UPDATE contacts SET ${fields.join(", ")} WHERE id = ?`,
+        values
+      )
     );
   },
 
   // DELETE: Remove contact submission by ID
   async deleteContact(id) {
-    await ensureContactsSchema();
-    return await executeQuery("DELETE FROM contacts WHERE id = ?", [id]);
+    return await runWithContactsSchema(() =>
+      executeQuery("DELETE FROM contacts WHERE id = ?", [id])
+    );
   },
 };

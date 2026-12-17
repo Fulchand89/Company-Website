@@ -151,8 +151,8 @@ export default function IndustryPage() {
         />
 
         {/* ================= STATS + INDUSTRY CARDS ================= */}
-        <section className="my-16 px-6 lg:px-8 text-white">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <section className="py-16 lg:py-20 px-6 lg:px-10 text-white">
+          <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
 
             {/* Left Stats */}
             <div className="space-y-5">
@@ -199,8 +199,8 @@ export default function IndustryPage() {
         </section>
 
         {/* ================= WHAT WE DO ================= */}
-        <section className="bg-white rounded-[32px] mx-4 lg:mx-8 my-10 py-16 px-6 lg:px-12">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <section className="bg-white py-16 lg:py-20 px-6 lg:px-10">
+          <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
             {/* Left Image */}
             <div>
@@ -261,8 +261,8 @@ export default function IndustryPage() {
         </section>
 
         {/* ================= ALL INDUSTRIES CARDS ================= */}
-        <section className="py-20 px-6 lg:px-8 text-white">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-16 lg:py-20 px-6 lg:px-10 text-white">
+          <div className="max-w-7xl mx-auto w-full">
 
             {/* Heading */}
             <div className="text-center mb-14">
@@ -321,8 +321,8 @@ export default function IndustryPage() {
         </section>
 
         {/* ================= WHY CHOOSE US ================= */}
-        <section className="bg-white rounded-[32px] mx-4 lg:mx-8 my-12 py-16 px-6 lg:px-12">
-          <div className="max-w-7xl mx-auto">
+        <section className="bg-white py-16 lg:py-20 px-6 lg:px-10">
+          <div className="max-w-7xl mx-auto w-full">
 
             <div className="text-center mb-14">
               <p className="uppercase tracking-[3px] text-[#b30d29] font-semibold text-sm mb-3">
@@ -368,8 +368,8 @@ export default function IndustryPage() {
         </section>
 
         {/* ================= TECHNOLOGY LOGOS ================= */}
-        <section className="py-12 overflow-hidden">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-16 lg:py-20 px-6 lg:px-10 overflow-hidden">
+          <div className="max-w-7xl mx-auto w-full">
             <div className="flex gap-10 animate-[slide_20s_linear_infinite]">
               {techLogos.map((logo, index) => (
                 <div key={index} className="flex-shrink-0">

@@ -1,4 +1,4 @@
-import { executeQuery } from "@/lib/db";
+import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
 /**
  * Team Service for Hostinger MySQL Database
@@ -10,7 +10,7 @@ import { executeQuery } from "@/lib/db";
  * - Supports full CRUD operations (Create, Read, Update, Delete) for company team profiles.
  */
 
-let schemaInitialized = false;
+const TEAM_SCHEMA_KEY = "_teamSchemaChecked";
 
 // Default initial seed team members if table is empty
 const SEED_TEAM_MEMBERS = [
@@ -98,8 +98,7 @@ const SEED_TEAM_MEMBERS = [
 
 // Ensure database schema for team_members table
 export async function ensureTeamSchema() {
-  if (schemaInitialized) return;
-  try {
+  return ensureSchemaOnce(TEAM_SCHEMA_KEY, async () => {
     await executeQuery(`
       CREATE TABLE IF NOT EXISTS team_members (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -121,7 +120,7 @@ export async function ensureTeamSchema() {
 
     // Ensure columns exist (for upgrades)
     const cols = await executeQuery("SHOW COLUMNS FROM team_members");
-    const existingColNames = cols.map(c => c.Field.toLowerCase());
+    const existingColNames = cols.map((c) => c.Field.toLowerCase());
 
     const columnsToEnsure = [
       { name: "bio", definition: "TEXT DEFAULT NULL" },
@@ -133,7 +132,6 @@ export async function ensureTeamSchema() {
 
     for (const col of columnsToEnsure) {
       if (!existingColNames.includes(col.name.toLowerCase())) {
-        console.log(`Adding missing column ${col.name} to team_members table...`);
         await executeQuery(`ALTER TABLE team_members ADD COLUMN ${col.name} ${col.definition}`);
       }
     }
@@ -141,7 +139,6 @@ export async function ensureTeamSchema() {
     // Auto-seed initial data if table is empty
     const [countResult] = await executeQuery("SELECT COUNT(*) as count FROM team_members");
     if (countResult?.count === 0) {
-      console.log("Seeding initial team members into database...");
       for (const item of SEED_TEAM_MEMBERS) {
         await executeQuery(
           `INSERT INTO team_members (name, designation, img, bio, social_links, display_order, featured, status)
@@ -159,35 +156,31 @@ export async function ensureTeamSchema() {
         );
       }
     }
+  });
+}
 
-    schemaInitialized = true;
-    console.log("Database schema verification for team_members table completed successfully.");
-  } catch (err) {
-    console.error("Failed to dynamically verify or update database schema for team_members:", err);
-  }
+function runWithTeamSchema(queryFn) {
+  return runWithSchema(TEAM_SCHEMA_KEY, ensureTeamSchema, queryFn);
 }
 
 export const teamService = {
   // Get all active team members (for public frontend)
   async getAllActiveTeamMembers() {
-    try {
-      const results = await executeQuery(
-        "SELECT * FROM team_members WHERE status = 'active' ORDER BY display_order ASC, created_at DESC"
-      );
-      return results || [];
-    } catch (err) {
-      await ensureTeamSchema();
-      return (await executeQuery("SELECT * FROM team_members WHERE status = 'active' ORDER BY display_order ASC, created_at DESC").catch(() => [])) || [];
-    }
+    return (
+      (await runWithTeamSchema(() =>
+        executeQuery(
+          "SELECT * FROM team_members WHERE status = 'active' ORDER BY display_order ASC, created_at DESC"
+        )
+      )) || []
+    );
   },
 
   // Get paginated team members for admin panel (includes inactive)
   async getPaginatedTeamMembersForAdmin({ search = "", status = "", page = 1, limit = 10 }) {
-    await ensureTeamSchema();
     const offset = (page - 1) * limit;
 
-    let whereClauses = [];
-    let params = [];
+    const whereClauses = [];
+    const params = [];
 
     if (search) {
       whereClauses.push("(name LIKE ? OR designation LIKE ? OR bio LIKE ?)");
@@ -201,13 +194,7 @@ export const teamService = {
     }
 
     const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(" AND ")}` : "";
-
-    // Get count
     const countQuery = `SELECT COUNT(*) as count FROM team_members ${whereSql}`;
-    const [countResult] = await executeQuery(countQuery, params);
-    const total = countResult?.count || 0;
-
-    // Get data
     const dataQuery = `
       SELECT * FROM team_members 
       ${whereSql} 
@@ -215,8 +202,15 @@ export const teamService = {
       LIMIT ? OFFSET ?
     `;
     const dataParams = [...params, parseInt(limit, 10), parseInt(offset, 10)];
-    const data = await executeQuery(dataQuery, dataParams);
 
+    const [countRows, data] = await runWithTeamSchema(() =>
+      Promise.all([
+        executeQuery(countQuery, params),
+        executeQuery(dataQuery, dataParams),
+      ])
+    );
+
+    const total = countRows[0]?.count || 0;
     const totalPages = Math.ceil(total / limit);
 
     return {
@@ -232,15 +226,15 @@ export const teamService = {
 
   // Get single team member by ID
   async getTeamMemberById(id) {
-    await ensureTeamSchema();
-    const results = await executeQuery("SELECT * FROM team_members WHERE id = ?", [id]);
+    const results = await runWithTeamSchema(() =>
+      executeQuery("SELECT * FROM team_members WHERE id = ?", [id])
+    );
     if (!results || results.length === 0) return null;
     return results[0];
   },
 
   // Create a new team member
   async createTeamMember(data) {
-    await ensureTeamSchema();
     const {
       name,
       designation,
@@ -254,19 +248,21 @@ export const teamService = {
 
     const socialLinksJson = typeof social_links === "object" ? JSON.stringify(social_links) : social_links;
 
-    const insertResult = await executeQuery(
-      `INSERT INTO team_members (name, designation, img, bio, social_links, display_order, featured, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        name,
-        designation,
-        img,
-        bio,
-        socialLinksJson,
-        parseInt(display_order, 10) || 0,
-        featured ? 1 : 0,
-        status,
-      ]
+    const insertResult = await runWithTeamSchema(() =>
+      executeQuery(
+        `INSERT INTO team_members (name, designation, img, bio, social_links, display_order, featured, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          name,
+          designation,
+          img,
+          bio,
+          socialLinksJson,
+          parseInt(display_order, 10) || 0,
+          featured ? 1 : 0,
+          status,
+        ]
+      )
     );
 
     return { id: insertResult.insertId, ...data };
@@ -274,7 +270,6 @@ export const teamService = {
 
   // Update an existing team member
   async updateTeamMember(id, data) {
-    await ensureTeamSchema();
     const existing = await this.getTeamMemberById(id);
     if (!existing) throw new Error("Team member not found");
 
@@ -291,21 +286,23 @@ export const teamService = {
 
     const socialLinksJson = typeof social_links === "object" ? JSON.stringify(social_links) : social_links;
 
-    await executeQuery(
-      `UPDATE team_members SET
-        name = ?, designation = ?, img = ?, bio = ?, social_links = ?, display_order = ?, featured = ?, status = ?
-      WHERE id = ?`,
-      [
-        name,
-        designation,
-        img,
-        bio,
-        socialLinksJson,
-        parseInt(display_order, 10) || 0,
-        featured ? 1 : 0,
-        status,
-        id,
-      ]
+    await runWithTeamSchema(() =>
+      executeQuery(
+        `UPDATE team_members SET
+          name = ?, designation = ?, img = ?, bio = ?, social_links = ?, display_order = ?, featured = ?, status = ?
+        WHERE id = ?`,
+        [
+          name,
+          designation,
+          img,
+          bio,
+          socialLinksJson,
+          parseInt(display_order, 10) || 0,
+          featured ? 1 : 0,
+          status,
+          id,
+        ]
+      )
     );
 
     return { id, ...data };
@@ -313,7 +310,8 @@ export const teamService = {
 
   // Delete a team member
   async deleteTeamMember(id) {
-    await ensureTeamSchema();
-    return await executeQuery("DELETE FROM team_members WHERE id = ?", [id]);
+    return await runWithTeamSchema(() =>
+      executeQuery("DELETE FROM team_members WHERE id = ?", [id])
+    );
   },
 };

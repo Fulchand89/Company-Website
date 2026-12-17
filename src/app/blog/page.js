@@ -63,7 +63,10 @@ export default function BlogPage() {
           queryParams += `&tag=${encodeURIComponent(selectedTag)}`;
         }
 
-        const res = await fetch(`/api/blog?${queryParams}`, { signal: controller.signal });
+        const res = await fetch(`/api/blog?${queryParams}`, {
+          signal: controller.signal,
+          cache: "no-store",
+        });
         if (res.ok) {
           const data = await res.json();
           if (data.data) {
@@ -71,17 +74,19 @@ export default function BlogPage() {
             setTotalPages(data.pagination?.totalPages || 1);
           }
 
-          if (data.categories && data.categories.length > 0) {
-            const dynamicCats = [
-              { name: "All Posts", slug: "" },
-              ...data.categories.map((c) => {
-                const catName = typeof c === "string" ? c : c.name || c;
-                return {
-                  name: catName,
-                  slug: catName.toLowerCase().replace(/[^a-z0-9]/g, "")
-                };
-              })
-            ];
+          if (Array.isArray(data.categories)) {
+            const seen = new Set();
+            const dynamicCats = [{ name: "All Posts", slug: "" }];
+            for (const c of data.categories) {
+              const catName = (typeof c === "string" ? c : c?.name || "").trim();
+              const normalized = catName.toLowerCase();
+              if (!catName || seen.has(normalized)) continue;
+              seen.add(normalized);
+              dynamicCats.push({
+                name: catName,
+                slug: normalized.replace(/[^a-z0-9]/g, ""),
+              });
+            }
             setCategories(dynamicCats);
           }
         }
@@ -108,18 +113,6 @@ export default function BlogPage() {
     }
   };
 
-  const handleTagClick = (tagSlug) => {
-    setSelectedTag(tagSlug);
-    setSelectedCategory("");
-    setPage(1);
-    if (typeof window !== "undefined") {
-      const newUrl = tagSlug
-        ? `${window.location.pathname}?tag=${encodeURIComponent(tagSlug)}`
-        : window.location.pathname;
-      window.history.pushState({ path: newUrl }, "", newUrl);
-    }
-  };
-
   const displayList = blogs || [];
   // Next's router only prefetches in production. Local Chrome and Edge can prepare
   // the article document as the reader browses the three cards on this page.
@@ -135,18 +128,19 @@ export default function BlogPage() {
         })}</Script>
       )}
       <section className="hero-section">
-        <div style={{ backgroundImage: imageBackground("/assets/images/blog/blog-bg.webp") }} className="hero-content w-full h-[440px] text-white bg-center bg-cover bg-no-repeat  py-35">
-          <div className="text-center text-white my-5" style={{ paddingTop: "70px", paddingBottom: "0px" }}>
+        <div style={{ backgroundImage: imageBackground("/assets/images/blog/blog-bg.webp") }} className="hero-content w-full min-h-[400px] lg:min-h-[440px] flex items-center justify-center text-white bg-center bg-cover bg-no-repeat px-6 lg:px-10 pt-28 pb-16">
+          <div className="text-center text-white max-w-7xl mx-auto w-full">
             <h1 className="font-bold text-4xl md:text-5xl">Our Blog</h1>
             <p className="text-xl mt-2">Insights, ideas, and stories from our team.</p>
           </div>
         </div>
       </section>
 
-      <section className="relative w-full bg-white p-5">
+      <section className="relative w-full bg-white py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
         {/* Active Filter Banner */}
         {(selectedCategory || selectedTag) && (
-          <div className="mb-6 p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between mx-3">
+          <div className="mb-6 p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
             <span className="text-slate-800 text-sm font-medium">
               Showing posts {selectedCategory ? `in category: ` : `tagged with: `}
               <span className="text-[#dc3545] font-semibold">
@@ -180,7 +174,7 @@ export default function BlogPage() {
         </div>
 
         {/* Dynamic Category Filter Pills */}
-        <div className="flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-3 md:gap-35 mb-10 px-3">
+        <div className="flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-3 md:gap-4 mb-10">
           {categories.map((category) => {
             const isActive =
               (!selectedCategory && category.slug === "") ||
@@ -202,65 +196,53 @@ export default function BlogPage() {
         </div>
 
         <div className="space-y-8">
-          <div className="flex flex-wrap justify-start gap-y-8 min-h-[300px]">
-            {loading ? (
+          {loading ? (
+            <div className="min-h-[300px]">
               <BlogSkeleton count={3} />
-            ) : displayList.length === 0 ? (
+            </div>
+          ) : displayList.length === 0 ? (
+            <div className="min-h-[300px] flex items-center justify-center">
               <p className="w-full text-center text-gray-400 py-10">No blog posts found.</p>
-            ) : (
-              displayList.map((post, index) => (
-                <div key={post.id || index} className="w-full lg:w-1/3 px-3 md:w-1/2">
-                  <div className="h-full flex flex-col gap-4 bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                    {post.img && (
-                      <Image
-                        src={post.img}
-                        alt={post.title}
-                        width={400}
-                        height={250}
-                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                        loading="lazy"
-                        className="w-full h-auto object-cover"
-                      />
-                    )}
-                    <div className="px-4 pb-4 flex flex-col flex-grow">
-                      {/* Responsive Tag Pills & Category */}
-                      <div className="flex flex-wrap gap-1.5 mb-2.5 items-center">
-                        <span className="inline-flex items-center px-2.5 py-0.5 border border-slate-300 rounded-[24px] text-[#0f172a] text-xs font-semibold">
-                          {post.category}
-                        </span>
-                        {post.tags && post.tags.map((tag) => (
-                          <button
-                            key={tag.id}
-                            onClick={() => handleTagClick(tag.slug)}
-                            className={`inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-[24px] transition-colors cursor-pointer border-none ${selectedTag === tag.slug
-                              ? "bg-[#dc3545] text-white"
-                              : "bg-slate-100 hover:bg-slate-200 text-slate-700"
-                              }`}
-                            aria-label={`Filter blogs by tag ${tag.name}`}
-                          >
-                            #{tag.name}
-                          </button>
-                        ))}
-                      </div>
-                      <h6 className="font-semibold text-[#0f172a] text-base leading-snug">{post.title}</h6>
-                      <p className="text-[#6c757d] text-sm mt-2 line-clamp-3">{post.excerpt}</p>
-                      <div className="mt-auto pt-3">
-                        <ArticleLink
-                          href={`/blog/${post.slug || post.id}`}
-                          data-blog-article=""
-                          prefetch={prefetchDocuments ? undefined : true}
-                          className="text-[#dc3545] no-underline text-sm font-medium hover:underline inline-flex items-center gap-1.5"
-                        >
-                          {prefetchDocuments ? "Read More →" : <ReadMoreLabel />}
-                        </ArticleLink>
-                      </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[300px]">
+              {displayList.map((post, index) => (
+                <div key={post.id || index} className="h-full flex flex-col gap-4 bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                  {post.img && (
+                    <Image
+                      src={post.img}
+                      alt={post.title}
+                      width={400}
+                      height={250}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      loading="lazy"
+                      className="w-full h-[220px] object-cover"
+                    />
+                  )}
+                  <div className="px-4 pb-4 flex flex-col flex-grow">
+                    {/* Category Badge */}
+                    <div className="flex flex-wrap gap-1.5 mb-2.5 items-center">
+                      <span className="inline-flex items-center px-2.5 py-0.5 border border-slate-300 rounded-[24px] text-[#0f172a] text-xs font-semibold">
+                        {post.category}
+                      </span>
+                    </div>
+                    <h6 className="font-semibold text-[#0f172a] text-base leading-snug line-clamp-2">{post.title}</h6>
+                    <p className="text-[#6c757d] text-sm mt-2 line-clamp-3">{post.excerpt}</p>
+                    <div className="mt-auto pt-3">
+                      <ArticleLink
+                        href={`/blog/${post.slug || post.id}`}
+                        data-blog-article=""
+                        prefetch={prefetchDocuments ? undefined : true}
+                        className="text-[#dc3545] no-underline text-sm font-medium hover:underline inline-flex items-center gap-1.5"
+                      >
+                        {prefetchDocuments ? "Read More →" : <ReadMoreLabel />}
+                      </ArticleLink>
                     </div>
                   </div>
                 </div>
-              ))
-            )}
-
-          </div>
+              ))}
+            </div>
+          )}
 
           <div className="pt-6  border-t border-gray-100">
             <Pagination
@@ -270,6 +252,7 @@ export default function BlogPage() {
               variant="light"
             />
           </div>
+        </div>
         </div>
       </section>
     </>

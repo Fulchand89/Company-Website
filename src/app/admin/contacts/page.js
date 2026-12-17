@@ -218,26 +218,32 @@ export default function ContactsInboxPage() {
   const [statusFilter, setStatusFilter]       = useState("All");
 
   // ── Fetch ──────────────────────────────────────────────────────────────────
-  const fetchContacts = async () => {
+  const fetchContacts = async (signal) => {
+    const abortSignal = signal instanceof AbortSignal ? signal : undefined;
     setLoading(true);
     try {
       const params = new URLSearchParams({ page, limit: 10 });
       if (statusFilter !== "All") params.set("status", statusFilter);
-      const res = await fetch(`/api/contact?${params.toString()}`);
+      const res = await fetch(`/api/contact?${params.toString()}`, abortSignal ? { signal: abortSignal } : undefined);
       if (!res.ok) throw new Error("Failed to load contact messages.");
       const data = await res.json();
       setContacts(data.data || []);
       setTotalPages(data.pagination?.totalPages || 1);
     } catch (err) {
+      if (err?.name === "AbortError") return;
       console.error(err);
       setError("Could not load contact submissions.");
     } finally {
-      setLoading(false);
+      if (!abortSignal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchContacts();
+    const controller = new AbortController();
+    fetchContacts(controller.signal);
+    return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, statusFilter]);
 

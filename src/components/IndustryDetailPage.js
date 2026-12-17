@@ -98,12 +98,12 @@ export default function IndustryDetailPage({
     <>
       {/* ══════════════ HERO ══════════════ */}
       <section
-        className="relative min-h-[520px]  flex items-center bg-cover bg-center bg-no-repeat text-white pt-32"
+        className="relative min-h-[520px] flex items-center bg-cover bg-center bg-no-repeat text-white pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 lg:px-10"
         style={{ backgroundImage: imageBackground("/assets/images/about/aboutbg.png") }}
       >
         <div className="absolute inset-0 bg-black/65" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="relative z-10 w-full max-w-7xl mx-auto">
 
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-gray-400 mb-6">
@@ -157,8 +157,8 @@ export default function IndustryDetailPage({
       </section>
 
       {/* ══════════════ OUR SOLUTIONS ══════════════ */}
-      <section className="bg-white rounded-[32px] mx-4 lg:mx-8 my-10 py-16 px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto w-full">
 
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-[#111827]">
@@ -204,8 +204,8 @@ export default function IndustryDetailPage({
       </section>
 
       {/* ══════════════ FAQ ══════════════ */}
-      <section className="w-full py-16 px-6 lg:px-8 bg-white text-gray-900 border-t border-b border-gray-100">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
 
             {/* Left */}

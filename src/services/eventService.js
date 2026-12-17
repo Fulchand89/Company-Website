@@ -1,10 +1,9 @@
-import { executeQuery } from "@/lib/db";
+import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
-let isSchemaEnsured = false;
+const EVENTS_SCHEMA_KEY = "_eventsSchemaChecked";
 
 export async function ensureEventSchema() {
-  if (isSchemaEnsured) return;
-  try {
+  return ensureSchemaOnce(EVENTS_SCHEMA_KEY, async () => {
     const createTableQuery = `
       CREATE TABLE IF NOT EXISTS events (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -33,93 +32,72 @@ export async function ensureEventSchema() {
         );
       }
     }
-    isSchemaEnsured = true;
-  } catch (error) {
-    console.error("Error ensuring Event DB Schema:", error);
-  }
+  });
+}
+
+function runWithEventSchema(queryFn) {
+  return runWithSchema(EVENTS_SCHEMA_KEY, ensureEventSchema, queryFn);
 }
 
 export const eventService = {
   async getAllEvents() {
-    try {
-      const rows = await executeQuery(
+    return await runWithEventSchema(() =>
+      executeQuery(
         "SELECT * FROM events WHERE status = 'active' ORDER BY display_order ASC, created_at DESC"
-      );
-      return rows;
-    } catch (error) {
-      await ensureEventSchema();
-      return await executeQuery(
-        "SELECT * FROM events WHERE status = 'active' ORDER BY display_order ASC, created_at DESC"
-      );
-    }
+      )
+    );
   },
 
   async getPaginatedEvents(page = 1, limit = 10) {
-    try {
-      const offset = (page - 1) * limit;
-      const countRes = await executeQuery("SELECT COUNT(*) AS total FROM events");
-      const totalItems = countRes[0]?.total || 0;
-      const totalPages = Math.ceil(totalItems / limit) || 1;
+    const offset = (page - 1) * limit;
+    const [countRes, rows] = await runWithEventSchema(() =>
+      Promise.all([
+        executeQuery("SELECT COUNT(*) AS total FROM events"),
+        executeQuery(
+          "SELECT * FROM events ORDER BY display_order ASC, created_at DESC LIMIT ? OFFSET ?",
+          [limit, offset]
+        ),
+      ])
+    );
 
-      const rows = await executeQuery(
-        "SELECT * FROM events ORDER BY display_order ASC, created_at DESC LIMIT ? OFFSET ?",
-        [limit, offset]
-      );
+    const totalItems = countRes[0]?.total || 0;
+    const totalPages = Math.ceil(totalItems / limit) || 1;
 
-      return {
-        data: rows,
-        pagination: {
-          currentPage: page,
-          totalPages,
-          totalItems,
-          limit,
-        },
-      };
-    } catch (error) {
-      await ensureEventSchema();
-      const offset = (page - 1) * limit;
-      const countRes = await executeQuery("SELECT COUNT(*) AS total FROM events");
-      const totalItems = countRes[0]?.total || 0;
-      const totalPages = Math.ceil(totalItems / limit) || 1;
-
-      const rows = await executeQuery(
-        "SELECT * FROM events ORDER BY display_order ASC, created_at DESC LIMIT ? OFFSET ?",
-        [limit, offset]
-      );
-
-      return {
-        data: rows,
-        pagination: {
-          currentPage: page,
-          totalPages,
-          totalItems,
-          limit,
-        },
-      };
-    }
+    return {
+      data: rows,
+      pagination: {
+        currentPage: page,
+        totalPages,
+        totalItems,
+        limit,
+      },
+    };
   },
 
   async createEvent({ title, img, status = "active", display_order = 0 }) {
-    await ensureEventSchema();
-    const result = await executeQuery(
-      "INSERT INTO events (title, img, status, display_order) VALUES (?, ?, ?, ?)",
-      [title, img, status, display_order]
+    const result = await runWithEventSchema(() =>
+      executeQuery(
+        "INSERT INTO events (title, img, status, display_order) VALUES (?, ?, ?, ?)",
+        [title, img, status, display_order]
+      )
     );
     return { id: result.insertId, title, img, status, display_order };
   },
 
   async updateEvent(id, { title, img, status, display_order }) {
-    await ensureEventSchema();
-    await executeQuery(
-      "UPDATE events SET title = ?, img = ?, status = ?, display_order = ? WHERE id = ?",
-      [title, img, status, display_order, id]
+    await runWithEventSchema(() =>
+      executeQuery(
+        "UPDATE events SET title = ?, img = ?, status = ?, display_order = ? WHERE id = ?",
+        [title, img, status, display_order, id]
+      )
     );
     return { id, title, img, status, display_order };
   },
 
   async deleteEvent(id) {
-    await ensureEventSchema();
-    await executeQuery("DELETE FROM events WHERE id = ?", [id]);
+    await runWithEventSchema(() =>
+      executeQuery("DELETE FROM events WHERE id = ?", [id])
+    );
     return true;
   },
 };

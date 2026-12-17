@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { contactService } from "@/services/contactService";
-import { emailService } from "@/services/emailService";
 
 export async function POST(request) {
   try {
@@ -25,6 +24,7 @@ export async function POST(request) {
 
     // Send email notifications. Wrapped in try/catch so SMTP errors don't fail the DB submission.
     try {
+      const { emailService } = await import("@/services/emailService");
       await emailService.sendContactEmails({ name, email, phone, message });
     } catch (emailError) {
       console.error("Failed to send contact email notifications:", emailError);

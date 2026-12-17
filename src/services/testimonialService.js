@@ -1,4 +1,4 @@
-import { executeQuery } from "@/lib/db";
+import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
 /**
  * Testimonial Service for Hostinger MySQL Database
@@ -10,7 +10,7 @@ import { executeQuery } from "@/lib/db";
  * - Supports full CRUD operations (Create, Read, Update, Delete) for client reviews.
  */
 
-let schemaInitialized = false;
+const TESTIMONIALS_SCHEMA_KEY = "_testimonialsSchemaChecked";
 
 // Default initial seed testimonials if table is empty
 const SEED_TESTIMONIALS = [
@@ -66,8 +66,7 @@ const SEED_TESTIMONIALS = [
 
 // Ensure database schema for testimonials table
 export async function ensureTestimonialSchema() {
-  if (schemaInitialized) return;
-  try {
+  return ensureSchemaOnce(TESTIMONIALS_SCHEMA_KEY, async () => {
     await executeQuery(`
       CREATE TABLE IF NOT EXISTS testimonials (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -86,7 +85,7 @@ export async function ensureTestimonialSchema() {
 
     // Ensure columns exist (for upgrades)
     const cols = await executeQuery("SHOW COLUMNS FROM testimonials");
-    const existingColNames = cols.map(c => c.Field.toLowerCase());
+    const existingColNames = cols.map((c) => c.Field.toLowerCase());
 
     const columnsToEnsure = [
       { name: "rating", definition: "INT DEFAULT 5" },
@@ -95,7 +94,6 @@ export async function ensureTestimonialSchema() {
 
     for (const col of columnsToEnsure) {
       if (!existingColNames.includes(col.name.toLowerCase())) {
-        console.log(`Adding missing column ${col.name} to testimonials table...`);
         await executeQuery(`ALTER TABLE testimonials ADD COLUMN ${col.name} ${col.definition}`);
       }
     }
@@ -106,7 +104,6 @@ export async function ensureTestimonialSchema() {
     // Auto-seed initial data if table is empty
     const [countResult] = await executeQuery("SELECT COUNT(*) as count FROM testimonials");
     if (countResult?.count === 0) {
-      console.log("Seeding initial testimonials into database...");
       for (const item of SEED_TESTIMONIALS) {
         await executeQuery(
           `INSERT INTO testimonials (name, project, text, img, rating, status) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -114,12 +111,11 @@ export async function ensureTestimonialSchema() {
         );
       }
     }
+  });
+}
 
-    schemaInitialized = true;
-    console.log("Database schema verification for testimonials table completed successfully.");
-  } catch (err) {
-    console.error("Failed to dynamically verify or update database schema for testimonials:", err);
-  }
+function runWithTestimonialSchema(queryFn) {
+  return runWithSchema(TESTIMONIALS_SCHEMA_KEY, ensureTestimonialSchema, queryFn);
 }
 
 export const testimonialService = {
@@ -127,43 +123,36 @@ export const testimonialService = {
   async getAllPublishedTestimonials({ page = 1, limit = 10 } = {}) {
     const offset = (page - 1) * limit;
 
-    try {
-      const [countResult, data] = await Promise.all([
+    const [countResult, data] = await runWithTestimonialSchema(() =>
+      Promise.all([
         executeQuery("SELECT COUNT(*) as count FROM testimonials WHERE status = 'published'"),
         executeQuery(
           "SELECT * FROM testimonials WHERE status = 'published' ORDER BY created_at DESC LIMIT ? OFFSET ?",
           [parseInt(limit, 10), parseInt(offset, 10)]
         )
-      ]);
+      ])
+    );
 
-      const total = countResult[0]?.count || 0;
-      const totalPages = Math.ceil(total / limit);
+    const total = countResult[0]?.count || 0;
+    const totalPages = Math.ceil(total / limit);
 
-      return {
-        data: data || [],
-        pagination: {
-          total,
-          page: parseInt(page, 10),
-          limit: parseInt(limit, 10),
-          totalPages
-        }
-      };
-    } catch (err) {
-      await ensureTestimonialSchema();
-      return {
-        data: [],
-        pagination: { total: 0, page: parseInt(page, 10), limit: parseInt(limit, 10), totalPages: 0 }
-      };
-    }
+    return {
+      data: data || [],
+      pagination: {
+        total,
+        page: parseInt(page, 10),
+        limit: parseInt(limit, 10),
+        totalPages
+      }
+    };
   },
 
   // Get paginated testimonials for admin panel (includes drafts)
   async getPaginatedTestimonialsForAdmin({ search = "", status = "", page = 1, limit = 10 }) {
-    await ensureTestimonialSchema();
     const offset = (page - 1) * limit;
 
-    let whereClauses = [];
-    let params = [];
+    const whereClauses = [];
+    const params = [];
 
     if (search) {
       whereClauses.push("(name LIKE ? OR project LIKE ? OR text LIKE ?)");
@@ -177,13 +166,7 @@ export const testimonialService = {
     }
 
     const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(" AND ")}` : "";
-
-    // Get count
     const countQuery = `SELECT COUNT(*) as count FROM testimonials ${whereSql}`;
-    const [countResult] = await executeQuery(countQuery, params);
-    const total = countResult?.count || 0;
-
-    // Get data
     const dataQuery = `
       SELECT * FROM testimonials 
       ${whereSql} 
@@ -191,8 +174,15 @@ export const testimonialService = {
       LIMIT ? OFFSET ?
     `;
     const dataParams = [...params, parseInt(limit, 10), parseInt(offset, 10)];
-    const data = await executeQuery(dataQuery, dataParams);
 
+    const [countRows, data] = await runWithTestimonialSchema(() =>
+      Promise.all([
+        executeQuery(countQuery, params),
+        executeQuery(dataQuery, dataParams),
+      ])
+    );
+
+    const total = countRows[0]?.count || 0;
     const totalPages = Math.ceil(total / limit);
 
     return {
@@ -208,15 +198,15 @@ export const testimonialService = {
 
   // Get single testimonial by ID
   async getTestimonialById(id) {
-    await ensureTestimonialSchema();
-    const results = await executeQuery("SELECT * FROM testimonials WHERE id = ?", [id]);
+    const results = await runWithTestimonialSchema(() =>
+      executeQuery("SELECT * FROM testimonials WHERE id = ?", [id])
+    );
     if (!results || results.length === 0) return null;
     return results[0];
   },
 
   // Create a new testimonial
   async createTestimonial(data) {
-    await ensureTestimonialSchema();
     const {
       name,
       project,
@@ -226,10 +216,12 @@ export const testimonialService = {
       status = "draft",
     } = data;
 
-    const insertResult = await executeQuery(
-      `INSERT INTO testimonials (name, project, text, img, rating, status)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [name, project, text, img, parseInt(rating, 10) || 5, status]
+    const insertResult = await runWithTestimonialSchema(() =>
+      executeQuery(
+        `INSERT INTO testimonials (name, project, text, img, rating, status)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [name, project, text, img, parseInt(rating, 10) || 5, status]
+      )
     );
 
     return { id: insertResult.insertId, ...data };
@@ -237,7 +229,6 @@ export const testimonialService = {
 
   // Update an existing testimonial
   async updateTestimonial(id, data) {
-    await ensureTestimonialSchema();
     const existing = await this.getTestimonialById(id);
     if (!existing) throw new Error("Testimonial not found");
 
@@ -250,11 +241,13 @@ export const testimonialService = {
       status = "draft",
     } = data;
 
-    await executeQuery(
-      `UPDATE testimonials SET
-        name = ?, project = ?, text = ?, img = ?, rating = ?, status = ?
-      WHERE id = ?`,
-      [name, project, text, img, parseInt(rating, 10) || 5, status, id]
+    await runWithTestimonialSchema(() =>
+      executeQuery(
+        `UPDATE testimonials SET
+          name = ?, project = ?, text = ?, img = ?, rating = ?, status = ?
+        WHERE id = ?`,
+        [name, project, text, img, parseInt(rating, 10) || 5, status, id]
+      )
     );
 
     return { id, ...data };
@@ -262,7 +255,8 @@ export const testimonialService = {
 
   // Delete a testimonial
   async deleteTestimonial(id) {
-    await ensureTestimonialSchema();
-    return await executeQuery("DELETE FROM testimonials WHERE id = ?", [id]);
+    return await runWithTestimonialSchema(() =>
+      executeQuery("DELETE FROM testimonials WHERE id = ?", [id])
+    );
   },
 };
