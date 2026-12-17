@@ -76,6 +76,35 @@ export function getDbPool() {
   return pool;
 }
 
+function formatDbError(error) {
+  const inner = Array.isArray(error?.errors) && error.errors.length > 0 ? error.errors[0] : null;
+  const code = error?.code || inner?.code || "";
+  const message =
+    error?.message?.trim() ||
+    inner?.message?.trim() ||
+    (code ? `Database connection/query failed (${code})` : "Unknown database error");
+  return {
+    message,
+    code,
+    sqlState: error?.sqlState || "",
+  };
+}
+
+function isConnectionError(error) {
+  const connCodes = new Set([
+    "ECONNREFUSED",
+    "ETIMEDOUT",
+    "ENOTFOUND",
+    "EHOSTUNREACH",
+    "ECONNRESET",
+    "PROTOCOL_CONNECTION_LOST",
+  ]);
+  const code = error?.code || error?.errors?.[0]?.code;
+  if (code && connCodes.has(code)) return true;
+  if (Array.isArray(error?.errors) && error.errors.some((e) => connCodes.has(e?.code))) return true;
+  return /timed out|ECONNREFUSED|ETIMEDOUT/i.test(error?.message || "");
+}
+
 /**
  * Reusable helper to execute SQL queries with parameter binding.
  * Includes a 5-second execution timeout guard so remote DB latency doesn't hang the website.
@@ -97,15 +126,20 @@ export async function executeQuery(query, params = [], timeoutMs = 5000) {
 
     return await Promise.race([queryPromise, timeoutPromise]);
   } catch (error) {
-    // Log query execution error with contextual information
-    console.error("Database Query Execution Error:", {
-      message: error.message,
-      code: error.code,
-      sqlState: error.sqlState,
-      query,
-    });
-    
-    // Gracefully handle or re-throw error for upstream service handling
+    const details = formatDbError(error);
+    const label = details.code ? `[${details.code}] ${details.message}` : details.message;
+
+    // Connection drops and lazy schema auto-migrations recover via upstream fallbacks/retries;
+    // keep them at warn level so dev server fallbacks don't trigger blocking error overlays.
+    if (isMissingSchemaError(error) || isConnectionError(error)) {
+      console.warn(`Database Query Notice (${label})`);
+    } else {
+      console.error(`Database Query Execution Error (${label}):`, {
+        ...details,
+        query,
+      });
+    }
+
     throw error;
   }
 }
@@ -123,8 +157,9 @@ export async function testDbConnection() {
     connection.release();
     return { success: true, message: "MySQL database connection established successfully." };
   } catch (error) {
-    console.error("Database Connection Test Failed:", error.message);
-    return { success: false, message: error.message };
+    const details = formatDbError(error);
+    console.warn("Database Connection Test Failed:", details.message);
+    return { success: false, message: details.message };
   }
 }
 
@@ -154,7 +189,8 @@ export async function ensureSchemaOnce(schemaKey, ensureBodyFn) {
       globalThis[schemaKey] = true;
       return true;
     } catch (err) {
-      console.error(`Schema verification failed for ${schemaKey}:`, err);
+      const details = formatDbError(err);
+      console.warn(`Schema verification skipped for ${schemaKey}:`, details.code || details.message);
       return false;
     } finally {
       globalThis[promiseKey] = null;

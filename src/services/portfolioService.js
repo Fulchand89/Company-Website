@@ -1,4 +1,5 @@
 import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
+import { DEFAULT_PORTFOLIO_PROJECTS } from "@/lib/portfolioDefaults";
 
 function parseJsonSafe(val, defaultVal = []) {
   if (!val) return defaultVal;
@@ -106,181 +107,43 @@ export async function ensureSchema() {
       console.warn("[portfolioService] Schema migration column check notice:", colErr);
     }
 
-    // Check if table is empty or update initial project with full Case Study data
+    // Seed the 3 official portfolio projects if table is empty
     const countCheck = await executeQuery("SELECT COUNT(*) as count FROM portfolio");
     if (countCheck[0]?.count === 0) {
       console.log("[portfolioService] Seeding initial portfolio items into MySQL...");
-      
-      const defaultDeliverables = JSON.stringify([
-        {
-          id: 1,
-          number: "01",
-          title: "UI UX Design",
-          description: "We take pride in building lasting partnerships through quality work, timely delivery, and transparent communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.",
-          image: "/assets/images/protfolio/protfolio1.png"
-        },
-        {
-          id: 2,
-          number: "02",
-          title: "Web Development",
-          description: "We take pride in building lasting partnerships through quality work, timely delivery, and transparent communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.",
-          image: "/assets/images/hero/mind-reset.png"
-        },
-        {
-          id: 3,
-          number: "03",
-          title: "Search Engine Optimization",
-          description: "We take pride in building lasting partnerships through quality work, timely delivery, and transparent communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.",
-          image: "/assets/images/protfolio/protfolio3.png"
-        }
-      ]);
-
-      const defaultTech = JSON.stringify(["HTML5", "CSS3", "Figma", "Laravel", "Swift", "Flutter", "Python", "Next.js", "WordPress"]);
-
-      const defaultGallery = JSON.stringify([
-        "/assets/images/hero/mind-reset.png",
-        "/assets/images/protfolio/protfolio1.png",
-        "/assets/images/protfolio/protfolio2.png",
-        "/assets/images/protfolio/protfolio3.png"
-      ]);
-
-      const seedQuery = `
-        INSERT INTO portfolio 
-          (id, slug, title, category, short_description, full_description, image, image_alt, hero_image, client_name, client_location, industry, development_time, target_audience, deliverables, technologies, gallery, project_url, status, featured, display_order, seo_title, seo_description)
-        VALUES
-          (
-            1,
-            'mind-reset-website',
-            'Mind Reset Website',
-            'Website',
-            'Mind Reset is an awareness-based approach created to support clarity and inner balance without force, pressure, or complex techniques. Rather than focusing on fixing or changing yourself, it invites a deeper understanding of your thoughts and emotions as they naturally arise.',
-            'Mind Reset is an awareness-based approach created to support clarity and inner balance without force, pressure, or complex techniques. Rather than focusing on fixing or changing yourself, it invites a deeper understanding of your thoughts and emotions as they naturally arise. Through guided audios, reflective content, and supportive experiences, you are gently encouraged to observe your inner world with openness and ease.',
-            '/assets/images/hero/mind-reset.png',
-            'Mind Reset Website',
-            '/assets/images/hero/mind-reset.png',
-            'Smart Brain Academy',
-            'Arabic',
-            'Health & Wellness',
-            '2 Month',
-            'individuals seeking greater clarity, emotional balance, and a deeper understanding of their inner experience.',
-            ?,
-            ?,
-            ?,
-            'https://mindreset.example.com',
-            'published',
-            TRUE,
-            1,
-            'Mind Reset Website - Dynamic Case Study | Gupta Tech Web',
-            'Mind Reset is an awareness-based approach created to support clarity and inner balance.'
-          ),
-          (
-            2,
-            'booking-luxor-website',
-            'Booking Luxor Website',
-            'Website',
-            'Luxor travel and hotel booking platform designed for seamless excursion reservations, intuitive user UI, and high-conversion landing flows.',
-            'Luxor travel and hotel booking platform designed for seamless excursion reservations, intuitive user UI, and high-conversion landing flows.',
-            '/assets/images/protfolio/protfolio2.png',
-            'Booking Luxor Website',
-            '/assets/images/protfolio/protfolio2.png',
-            'Luxor Tours',
-            'Egypt',
-            'Travel & Hospitality',
-            '3 Month',
-            'Travelers looking for premium Nile cruises and excursion bookings.',
-            ?,
-            ?,
-            ?,
-            'https://bookingluxor.example.com',
-            'published',
-            TRUE,
-            2,
-            'Booking Luxor Website - Case Study | Gupta Tech Web',
-            'Luxor travel and hotel booking platform designed for seamless excursion reservations.'
-          ),
-          (
-            3,
-            'smart-brain-academy',
-            'Smart Brain Academy',
-            'Website',
-            'Educational web platform offering interactive learning modules, student performance tracking, and live virtual classroom integrations.',
-            'Educational web platform offering interactive learning modules, student performance tracking, and live virtual classroom integrations.',
-            '/assets/images/protfolio/protfolio3.png',
-            'Smart Brain Academy',
-            '/assets/images/protfolio/protfolio3.png',
-            'Smart Brain Inc',
-            'United States',
-            'Education & EdTech',
-            '4 Month',
-            'Students, teachers, and academic tutors worldwide.',
-            ?,
-            ?,
-            ?,
-            'https://smartbrain.example.com',
-            'published',
-            FALSE,
-            3,
-            'Smart Brain Academy - Case Study | Gupta Tech Web',
-            'Educational web platform offering interactive learning modules.'
-          ),
-          (
-            4,
-            'pauwii-mobile-application',
-            'Pauwii Mobile Application',
-            'Applications',
-            'Cross-platform mobile application providing real-time pet care services, veterinary appointment scheduling, and community pet forums.',
-            'Cross-platform mobile application providing real-time pet care services, veterinary appointment scheduling, and community pet forums.',
-            '/assets/images/protfolio/protfolio4.png',
-            'Pauwii Mobile Application',
-            '/assets/images/protfolio/protfolio4.png',
-            'Pauwii Pet Tech',
-            'Australia',
-            'Pet Care & Services',
-            '2 Month',
-            'Pet owners and professional veterinarians.',
-            ?,
-            ?,
-            ?,
-            'https://pauwii.example.com',
-            'published',
-            TRUE,
-            4,
-            'Pauwii Mobile Application - Case Study | Gupta Tech Web',
-            'Cross-platform mobile application providing real-time pet care services.'
-          ),
-          (
-            5,
-            'go-wheeler-mobile-application',
-            'Go Wheeler Mobile Application',
-            'Applications',
-            'On-demand vehicle rental and ride hailing mobile app with live driver tracking, automated fare calculations, and digital wallet payment.',
-            'On-demand vehicle rental and ride hailing mobile app with live driver tracking, automated fare calculations, and digital wallet payment.',
-            '/assets/images/protfolio/protfolio5.png',
-            'Go Wheeler Mobile Application',
-            '/assets/images/protfolio/protfolio5.png',
-            'Go Wheeler Mobility',
-            'India',
-            'Transportation & Mobility',
-            '5 Month',
-            'Commuters and vehicle rental operators.',
-            ?,
-            ?,
-            ?,
-            'https://gowheeler.example.com',
-            'published',
-            FALSE,
-            5,
-            'Go Wheeler Mobile Application - Case Study | Gupta Tech Web',
-            'On-demand vehicle rental and ride hailing mobile app.'
-          );
+      const seedSql = `
+        INSERT INTO portfolio
+          (id, slug, title, category, short_description, full_description, image, image_alt, hero_image, client_name, client_location, industry, development_time, target_audience, deliverables, technologies, gallery, project_url, status, featured, display_order, seo_title, seo_description, seo_keywords)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `;
-      await executeQuery(seedQuery, [
-        defaultDeliverables, defaultTech, defaultGallery,
-        defaultDeliverables, defaultTech, defaultGallery,
-        defaultDeliverables, defaultTech, defaultGallery,
-        defaultDeliverables, defaultTech, defaultGallery,
-        defaultDeliverables, defaultTech, defaultGallery
-      ]);
+      for (const proj of DEFAULT_PORTFOLIO_PROJECTS) {
+        await executeQuery(seedSql, [
+          proj.id,
+          proj.slug,
+          proj.title,
+          proj.category,
+          proj.short_description,
+          proj.full_description,
+          proj.image,
+          proj.image_alt,
+          proj.hero_image,
+          proj.client_name,
+          proj.client_location,
+          proj.industry,
+          proj.development_time,
+          proj.target_audience,
+          JSON.stringify(proj.deliverables),
+          JSON.stringify(proj.technologies),
+          JSON.stringify(proj.gallery),
+          proj.project_url,
+          proj.status,
+          proj.featured ? 1 : 0,
+          proj.display_order,
+          proj.seo_title,
+          proj.seo_description,
+          proj.seo_keywords,
+        ]);
+      }
     }
   });
 }
@@ -327,7 +190,7 @@ export async function getCategories() {
       slug: cat.toLowerCase().replace(/[^a-z0-9]/g, "")
     }));
   } catch (error) {
-    console.error("[portfolioService] getCategories Error:", error);
+    console.warn("[portfolioService] getCategories fallback:", error?.code || error?.message || error);
     return [
       { name: "Website", slug: "website" },
       { name: "Applications", slug: "applications" },
@@ -440,40 +303,36 @@ export async function getProjectBySlugOrId(slugOrId) {
     console.error("[portfolioService] Fetch related items failed:", err);
   }
 
+  const fallbackImg = item.image || "/uploads/portfolio/gtw-company-website-showcase.jpg";
   const deliverables = parseJsonSafe(item.deliverables, [
     {
       id: 1,
       number: "01",
-      title: "UI UX Design",
-      description: "We take pride in building lasting partnerships through quality work, timely delivery, and transparent communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.",
-      image: "/assets/images/protfolio/protfolio1.png"
+      title: "UI/UX Design",
+      description: "Responsive interface architecture crafted for intuitive workflows across devices.",
+      image: fallbackImg
     },
     {
       id: 2,
       number: "02",
-      title: "Web Development",
-      description: "We take pride in building lasting partnerships through quality work, timely delivery, and transparent communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.",
-      image: item.image || "/assets/images/hero/mind-reset.png"
+      title: "Full-Stack Development",
+      description: "Scalable frontend and backend engineering tailored to project requirements.",
+      image: fallbackImg
     },
     {
       id: 3,
       number: "03",
-      title: "Search Engine Optimization",
-      description: "We take pride in building lasting partnerships through quality work, timely delivery, and transparent communication. Our client testimonials reflect the trust and satisfaction we strive to achieve in every project.",
-      image: "/assets/images/protfolio/protfolio3.png"
+      title: "Testing & Deployment",
+      description: "Performance tuning, SEO optimization, and production cloud rollout.",
+      image: fallbackImg
     }
   ]);
 
   const technologies = parseJsonSafe(item.technologies, [
-    "HTML5", "CSS3", "Figma", "Laravel", "Swift", "Flutter", "Python", "Next.js", "WordPress"
+    "Next.js", "React", "Tailwind CSS", "Node.js", "MySQL"
   ]);
 
-  const gallery = parseJsonSafe(item.gallery, [
-    item.image || "/assets/images/hero/mind-reset.png",
-    "/assets/images/protfolio/protfolio1.png",
-    "/assets/images/protfolio/protfolio2.png",
-    "/assets/images/protfolio/protfolio3.png"
-  ]);
+  const gallery = parseJsonSafe(item.gallery, [fallbackImg]);
 
   const projectData = {
     id: item.id,
@@ -485,11 +344,11 @@ export async function getProjectBySlugOrId(slugOrId) {
     image: item.image,
     imageAlt: item.image_alt || item.title,
     heroImage: item.hero_image || item.image,
-    clientName: item.client_name || "Smart Brain Academy",
-    clientLocation: item.client_location || "Arabic",
-    industry: item.industry || item.category || "Health & Wellness",
-    developmentTime: item.development_time || "2 Month",
-    targetAudience: item.target_audience || "individuals seeking greater clarity, emotional balance, and a deeper understanding of their inner experience.",
+    clientName: item.client_name || "Gupta Tech Web",
+    clientLocation: item.client_location || "India",
+    industry: item.industry || item.category || "Technology",
+    developmentTime: item.development_time || "2 Months",
+    targetAudience: item.target_audience || "Businesses and teams looking for reliable digital solutions.",
     deliverables,
     technologies,
     gallery,

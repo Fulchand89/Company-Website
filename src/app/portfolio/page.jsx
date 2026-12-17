@@ -22,7 +22,7 @@ function PortfolioPendingStatus() {
 // ─── Portfolio Card ───────────────────────────────────────────────────────────
 
 function PortfolioCard({ num, title, img, text, href, prefetchDocuments }) {
-  const imageSrc = img || "/assets/images/protfolio/protfolio1.png";
+  const imageSrc = img || "/uploads/portfolio/gtw-company-website-showcase.jpg";
   const ProjectLink = prefetchDocuments ? "a" : Link;
 
   const inner = (
@@ -77,6 +77,7 @@ export default function PortfolioPage() {
     { id: "digitalmarketing", label: "Digital Marketing" },
   ]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [prefetchDocuments, setPrefetchDocuments] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 5;
@@ -92,12 +93,16 @@ export default function PortfolioPage() {
   useEffect(() => {
     async function loadPortfolioData() {
       setLoading(true);
+      setLoadError("");
       try {
         // No explicit cache override — let the browser use the s-maxage=60
         // Cache-Control header the API now returns. This avoids a full round-trip
         // on every tab visit / back-navigation within the same 60-second window.
         const res = await fetch("/api/portfolio?limit=100");
-        if (!res.ok) throw new Error("Failed to fetch portfolio projects");
+        if (!res.ok) {
+          setLoadError("Unable to load portfolio projects right now.");
+          return;
+        }
         const data = await res.json();
 
         if (data.data) {
@@ -116,7 +121,8 @@ export default function PortfolioPage() {
           setCategories(dynamicTabs);
         }
       } catch (error) {
-        console.error("Error loading dynamic portfolio:", error);
+        console.warn("Portfolio fetch error:", error?.message || error);
+        setLoadError("Unable to load portfolio projects right now.");
       } finally {
         setLoading(false);
       }
@@ -265,6 +271,10 @@ export default function PortfolioPage() {
                 </div>
               ))}
             </div>
+          ) : loadError ? (
+            <p className="text-center text-gray-400 py-16 text-lg">
+              {loadError}
+            </p>
           ) : filtered.length === 0 ? (
             <p className="text-center text-gray-400 py-16 text-lg">
               No projects in this category yet.

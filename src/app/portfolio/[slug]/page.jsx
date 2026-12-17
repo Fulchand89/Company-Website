@@ -5,6 +5,7 @@ import { ensureFormattedBlogHtml, hasMeaningfulBlogContent } from "@/lib/blogCon
 import Link from "next/link";
 import { ChevronRight, ExternalLink, Hexagon, Layers, Globe, Clock, User, ArrowUpRight } from "lucide-react";
 import { portfolioService } from "@/services/portfolioService";
+import { getDefaultProjectBySlugOrId } from "@/lib/portfolioDefaults";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -17,7 +18,11 @@ const getPortfolioItem = cache(async function getPortfolioItem(slugOrId) {
       return item;
     }
   } catch (err) {
-    console.warn("Database error in getPortfolioItem:", err);
+    console.warn("Database fallback in getPortfolioItem:", err?.message || err);
+    const defaultItem = getDefaultProjectBySlugOrId(slugOrId);
+    if (defaultItem) {
+      return defaultItem;
+    }
   }
 
   // Not found fallback
@@ -33,8 +38,8 @@ const getPortfolioItem = cache(async function getPortfolioItem(slugOrId) {
     industry: "N/A",
     developmentTime: "N/A",
     targetAudience: "N/A",
-    image: "/assets/images/protfolio/protfolio1.png",
-    heroImage: "/assets/images/hero/mind-reset.png",
+    image: "/uploads/portfolio/gtw-company-website-showcase.jpg",
+    heroImage: "/uploads/portfolio/gtw-company-website-showcase.jpg",
     deliverables: [],
     technologies: [],
     gallery: [],

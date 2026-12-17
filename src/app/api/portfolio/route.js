@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { portfolioService } from "@/services/portfolioService";
+import { getDefaultPublicProjectsResponse } from "@/lib/portfolioDefaults";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -10,6 +11,7 @@ const portfolioCache = new Map();
 const PORTFOLIO_CACHE_TTL = 60_000;
 export function clearPortfolioCache() {
   portfolioCache.clear();
+  portfolioService.clearPortfolioDetailCache?.();
 }
 
 function getPortfolioCacheKey(category, page, limit) {
@@ -31,12 +33,14 @@ function setPortfolioCache(key, data) {
 }
 
 export async function GET(request) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get("page") || "1", 10);
-    const limit = parseInt(searchParams.get("limit") || "20", 10);
-    const category = searchParams.get("category") || "all";
+  const { searchParams } = new URL(request.url);
+  const parsedPage = parseInt(searchParams.get("page") || "1", 10);
+  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const parsedLimit = parseInt(searchParams.get("limit") || "20", 10);
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 20;
+  const category = searchParams.get("category") || "all";
 
+  try {
     // ── Serve from cache if fresh ─────────────────────────────────────────
     const cacheKey = getPortfolioCacheKey(category, page, limit);
     const cached = getPortfolioCache(cacheKey);
@@ -70,10 +74,16 @@ export async function GET(request) {
       },
     });
   } catch (error) {
-    console.error("GET Public Portfolio API Error:", error);
+    console.warn("Portfolio DB fallback activated:", error?.code || error?.message || error);
     return NextResponse.json(
-      { error: "Failed to retrieve portfolio items", details: error.message },
-      { status: 500 }
+      getDefaultPublicProjectsResponse({ category, page, limit }),
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Portfolio-Fallback": "true",
+        },
+      }
     );
   }
 }
