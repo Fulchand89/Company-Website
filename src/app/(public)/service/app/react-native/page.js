@@ -140,7 +140,20 @@ export default function ReactNativeDevelopmentPage() {
       techStackTitlePrefix="React Native"
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
-      techLogos={[3, 4, 7, 8, 11, 12, 15, 16, 17]}
+      techLogos={[
+        "react-native",
+        "react",
+        "typescript",
+        "javascript",
+        "android",
+        "ios",
+        "firebase",
+        "nodejs",
+        "graphql",
+        "mongodb",
+        "figma",
+        "cloudflare",
+      ]}
       faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven React Native applications designed to accelerate your business growth and maximize customer engagement."
       faqs={faqs}
       bannerTitle="Strategic React Native Services Designed to Transform Your Business"

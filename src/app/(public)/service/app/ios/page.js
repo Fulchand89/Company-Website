@@ -140,7 +140,20 @@ export default function IosDevelopmentPage() {
       techStackTitlePrefix="iOS Tech"
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
-      techLogos={[1, 2, 5, 8, 10, 11, 14, 15, 18]}
+      techLogos={[
+        "ios",
+        "swift",
+        "firebase",
+        "flutter",
+        "react-native",
+        "typescript",
+        "nodejs",
+        "graphql",
+        "postgresql",
+        "mongodb",
+        "figma",
+        "cloudflare",
+      ]}
       faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven iOS applications designed to accelerate your business growth and maximize customer engagement."
       faqs={faqs}
       bannerTitle="Strategic iOS App Services Designed to Transform Your Business"

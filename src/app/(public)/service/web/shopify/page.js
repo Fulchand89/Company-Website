@@ -140,7 +140,20 @@ export default function ShopifyDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our Shopify"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "shopify",
+        "react",
+        "nextjs",
+        "typescript",
+        "javascript",
+        "html5",
+        "css3",
+        "tailwind",
+        "nodejs",
+        "graphql",
+        "ga4",
+        "cloudflare",
+      ]}
       faqDesc="Get answers to technical and strategic questions about custom Shopify and Shopify Plus development."
       faqs={faqs}
       bannerTitle="Scale Your E-Commerce Revenue With a Custom Shopify Store"

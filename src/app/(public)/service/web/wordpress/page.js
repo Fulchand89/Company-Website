@@ -140,7 +140,20 @@ export default function WordPressDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our WordPress"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "wordpress",
+        "woocommerce",
+        "php",
+        "mysql",
+        "html5",
+        "css3",
+        "javascript",
+        "react",
+        "tailwind",
+        "figma",
+        "search-console",
+        "cloudflare",
+      ]}
       faqDesc="Clear answers to common questions about custom WordPress theme and plugin development."
       faqs={faqs}
       bannerTitle="Upgrade Your Business With a Custom WordPress Solution"

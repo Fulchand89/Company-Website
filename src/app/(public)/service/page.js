@@ -3,6 +3,7 @@
 import Image from "@/components/SiteImage";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
+import ServiceTechStack from "@/components/ServiceTechStack";
 import { useState } from "react";
 import { Smartphone, Globe, Palette, TrendingUp, CheckCircle2, Layers, ShieldCheck, Rocket } from "lucide-react";
 
@@ -217,10 +218,24 @@ const stats = [
 ──────────────────────────────────────────────────────────── */
 
 const techLogos = [
-  1, 2, 3, 4,
-  5, 6, 7, 8,
-  1, 2, 3, 4,
-  5, 6, 7, 8,
+  "flutter",
+  "react-native",
+  "kotlin",
+  "swift",
+  "react",
+  "nextjs",
+  "nodejs",
+  "typescript",
+  "laravel",
+  "php",
+  "python",
+  "wordpress",
+  "shopify",
+  "postgresql",
+  "mongodb",
+  "tailwind",
+  "figma",
+  "cloudflare",
 ];
 
 export default function ServicesPage() {
@@ -650,37 +665,13 @@ export default function ServicesPage() {
       </section>
 
       {/* ================= TECHNOLOGY LOGOS ================= */}
-
-      <section className="py-16 lg:py-20 px-6 lg:px-10 overflow-hidden">
-
-        <div className="max-w-7xl mx-auto w-full">
-
-          <div className="flex gap-10 animate-[slide_20s_linear_infinite]">
-
-            {techLogos.map((logo, index) => (
-
-              <div
-                key={index}
-                className="flex-shrink-0"
-              >
-
-                <Image
-                  src={`/assets/images/icon/tech${logo}.png`}
-                  alt={`Technology ${logo}`}
-                  width={90}
-                  height={60}
-                  className="object-contain"
-                />
-
-              </div>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
+      <ServiceTechStack
+        titlePrefix="Technologies"
+        titleColored="& Tools"
+        titleSuffix="We Use"
+        subtitle="Full-stack mobile, web, UI/UX design, cloud infrastructure, and digital growth platforms our teams deliver on every engagement."
+        items={techLogos}
+      />
 
       {/* ================= SERVICE FAQS ================= */}
       <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-gray-100">

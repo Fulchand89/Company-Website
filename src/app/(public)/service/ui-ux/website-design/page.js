@@ -2,6 +2,7 @@
 
 import Image from "@/components/SiteImage";
 import Link from "next/link";
+import ServiceTechStack from "@/components/ServiceTechStack";
 import { useState } from "react";
 
 /* ─────────────────────────────────────────────
@@ -275,6 +276,28 @@ export default function WebsiteDesignPage() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════ WEBSITE DESIGN TOOLS STACK ══════════════ */}
+      <ServiceTechStack
+        titlePrefix="Website Design"
+        titleColored="Tools & Stack"
+        titleSuffix="We Use"
+        subtitle="Collaborative wireframing platforms, design systems, and responsive UI frameworks used to craft high-converting web experiences."
+        items={[
+          "figma",
+          "adobexd",
+          "photoshop",
+          "illustrator",
+          "webflow",
+          "framer",
+          "html5",
+          "css3",
+          "tailwind",
+          "react",
+          "nextjs",
+          "wordpress",
+        ]}
+      />
 
       {/* ══════════════ 5. FAQ ══════════════ */}
       <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">

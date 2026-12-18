@@ -140,7 +140,20 @@ export default function AndroidDevelopmentPage() {
       techStackTitlePrefix="Android Tech"
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
-      techLogos={[2, 4, 6, 8, 10, 12, 14, 16, 18]}
+      techLogos={[
+        "android",
+        "kotlin",
+        "java",
+        "flutter",
+        "firebase",
+        "graphql",
+        "postgresql",
+        "mongodb",
+        "nodejs",
+        "typescript",
+        "figma",
+        "cloudflare",
+      ]}
       faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven Android applications designed to accelerate your business growth and maximize customer engagement."
       faqs={faqs}
       bannerTitle="Strategic Android App Services Designed to Transform Your Business"

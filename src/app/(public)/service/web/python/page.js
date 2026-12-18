@@ -140,7 +140,20 @@ export default function PythonDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our Python"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "python",
+        "django",
+        "fastapi",
+        "postgresql",
+        "mongodb",
+        "redis",
+        "react",
+        "nextjs",
+        "typescript",
+        "docker",
+        "aws",
+        "cloudflare",
+      ]}
       faqDesc="Clear answers to common questions about custom Python web application and API engineering."
       faqs={faqs}
       bannerTitle="Accelerate Your Platform With Python & AI Backends"

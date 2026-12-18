@@ -3,6 +3,7 @@
 import { imageBackground } from "@/lib/image-url";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
+import ServiceTechStack from "@/components/ServiceTechStack";
 import { useState, useEffect } from "react";
 
 /* ─────────────────────────────────────────────
@@ -387,8 +388,30 @@ export default function DigitalMarketingPage() {
         </div>
       </section>
 
+      {/* ══════════════ MARKETING PLATFORMS & TOOLS WE USE ══════════════ */}
+      <ServiceTechStack
+        titlePrefix="Marketing"
+        titleColored="Tools & Platforms"
+        titleSuffix="We Use"
+        subtitle="Analytics suites, technical SEO crawlers, paid acquisition networks, and CMS integrations we use to drive measurable ROI."
+        items={[
+          "ga4",
+          "google-ads",
+          "search-console",
+          "gtm",
+          "semrush",
+          "ahrefs",
+          "meta-ads",
+          "linkedin-ads",
+          "hubspot",
+          "wordpress",
+          "shopify",
+          "cloudflare",
+        ]}
+      />
+
       {/* ══════════════ 5. BLOG SECTION ══════════════ */}
-      <section className="py-16 lg:py-20 px-6 lg:px-10">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-[#0c0e14] border-t border-white/10">
         <div className="max-w-7xl mx-auto w-full">
         <div className="mb-10">
           <h2 className="text-3xl font-extrabold mb-3">Blog</h2>

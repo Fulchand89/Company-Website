@@ -140,7 +140,20 @@ export default function PHPDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our PHP"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "php",
+        "laravel",
+        "wordpress",
+        "mysql",
+        "postgresql",
+        "redis",
+        "html5",
+        "css3",
+        "javascript",
+        "tailwind",
+        "docker",
+        "cloudflare",
+      ]}
       faqDesc="Clear answers to common technical questions regarding custom PHP backend development and upgrades."
       faqs={faqs}
       bannerTitle="Upgrade Your Platform With Modern PHP 8 Backend Systems"

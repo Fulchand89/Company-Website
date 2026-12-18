@@ -140,7 +140,20 @@ export default function LaravelDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="Powering Laravel"
       techStackTitleSuffix=" Ecosystem"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "laravel",
+        "php",
+        "mysql",
+        "postgresql",
+        "redis",
+        "vue",
+        "react",
+        "tailwind",
+        "html5",
+        "docker",
+        "aws",
+        "cloudflare",
+      ]}
       faqDesc="Get answers to common technical and operational questions regarding custom Laravel web development."
       faqs={faqs}
       bannerTitle="Transform Your Business With Custom Laravel Systems"

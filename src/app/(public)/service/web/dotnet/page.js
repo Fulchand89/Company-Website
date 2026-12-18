@@ -140,7 +140,20 @@ export default function DotNetDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our .NET"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "dotnet",
+        "csharp",
+        "postgresql",
+        "mysql",
+        "react",
+        "typescript",
+        "html5",
+        "css3",
+        "tailwind",
+        "docker",
+        "aws",
+        "cloudflare",
+      ]}
       faqDesc="Get answers to technical and architecture questions regarding ASP.NET Core and C# enterprise web development."
       faqs={faqs}
       bannerTitle="Engineer Enterprise Web Software With ASP.NET Core"

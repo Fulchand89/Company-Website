@@ -140,7 +140,20 @@ export default function VueDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our Vue"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "vue",
+        "nuxt",
+        "typescript",
+        "javascript",
+        "tailwind",
+        "html5",
+        "css3",
+        "nodejs",
+        "laravel",
+        "postgresql",
+        "mongodb",
+        "cloudflare",
+      ]}
       faqDesc="Clear answers to common questions about custom Vue 3 and Nuxt.js web application development."
       faqs={faqs}
       bannerTitle="Build Lightning-Fast Web Frontends With Vue 3 & Nuxt"

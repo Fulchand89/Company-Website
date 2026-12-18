@@ -4,6 +4,7 @@ import { imageBackground } from "@/lib/image-url";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
 import { useState } from "react";
+import ServiceTechStack from "@/components/ServiceTechStack";
 
 /* ─────────────────────────────────────────────
    FAQ Accordion Item
@@ -365,33 +366,12 @@ export default function ServiceAppDetailPage({
       </section>
 
       {/* ══════════════ 7. TECH STACK WE USE ══════════════ */}
-      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-black text-white">
-        <div className="max-w-7xl mx-auto w-full">
-          <h2 className="text-3xl font-bold text-center mb-12">
-            {techStackTitlePrefix}{" "}
-            <span className="text-[#b30d29]">{techStackTitleColored}</span>{" "}
-            {techStackTitleSuffix}
-          </h2>
-
-          {/* Tile Grid */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-4 max-w-5xl mx-auto">
-            {techLogos.map((num, i) => (
-              <div
-                key={i}
-                className="bg-[#18181c] border border-white/5 rounded-2xl p-5 aspect-square flex items-center justify-center hover:border-white/20 transition"
-              >
-                <Image
-                  src={`/assets/images/service/tech${num}.png`}
-                  alt={`Technology icon ${num}`}
-                  width={44}
-                  height={44}
-                  className="object-contain max-h-12 w-auto"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceTechStack
+        titlePrefix={techStackTitlePrefix}
+        titleColored={techStackTitleColored}
+        titleSuffix={techStackTitleSuffix}
+        items={techLogos}
+      />
 
       {/* ══════════════ 8. FAQ ══════════════ */}
       <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">

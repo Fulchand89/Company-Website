@@ -140,7 +140,20 @@ export default function ReactDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our React"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "react",
+        "nextjs",
+        "typescript",
+        "javascript",
+        "tailwind",
+        "html5",
+        "css3",
+        "nodejs",
+        "graphql",
+        "postgresql",
+        "mongodb",
+        "cloudflare",
+      ]}
       faqDesc="Get clear answers to common technical questions regarding custom React.js web application development."
       faqs={faqs}
       bannerTitle="Power Your Application With Modern React.js Frontends"

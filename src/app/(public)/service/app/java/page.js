@@ -140,7 +140,20 @@ export default function JavaDevelopmentPage() {
       techStackTitlePrefix="Java Tech"
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
-      techLogos={[1, 2, 6, 7, 10, 12, 13, 16, 18]}
+      techLogos={[
+        "java",
+        "spring",
+        "kotlin",
+        "android",
+        "postgresql",
+        "mysql",
+        "mongodb",
+        "redis",
+        "graphql",
+        "docker",
+        "aws",
+        "cloudflare",
+      ]}
       faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven Java mobile backends designed to accelerate your business growth and maximize online success."
       faqs={faqs}
       bannerTitle="Strategic Java Development Services Designed to Transform Your Business"

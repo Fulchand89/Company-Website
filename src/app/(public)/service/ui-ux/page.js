@@ -2,6 +2,7 @@
 
 import Image from "@/components/SiteImage";
 import Link from "next/link";
+import ServiceTechStack from "@/components/ServiceTechStack";
 import { useState } from "react";
 
 /* ─────────────────────────────────────────────
@@ -328,6 +329,28 @@ export default function UiUxDesignPage() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════ DESIGN TOOLS & TECH STACK ══════════════ */}
+      <ServiceTechStack
+        titlePrefix="UI/UX Design"
+        titleColored="Tools & Stack"
+        titleSuffix="We Use"
+        subtitle="Industry-standard prototyping suites, interactive builders, and production frontend frameworks for seamless design-to-code handoff."
+        items={[
+          "figma",
+          "adobexd",
+          "photoshop",
+          "illustrator",
+          "framer",
+          "webflow",
+          "html5",
+          "css3",
+          "tailwind",
+          "react",
+          "nextjs",
+          "flutter",
+        ]}
+      />
 
       {/* ══════════════ 5. FAQ ══════════════ */}
       <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">

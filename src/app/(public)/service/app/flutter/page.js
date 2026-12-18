@@ -140,7 +140,20 @@ export default function FlutterDevelopmentPage() {
       techStackTitlePrefix="Flutter Tech"
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
-      techLogos={[1, 3, 5, 7, 9, 11, 13, 15, 17]}
+      techLogos={[
+        "flutter",
+        "dart",
+        "firebase",
+        "android",
+        "ios",
+        "typescript",
+        "nodejs",
+        "graphql",
+        "postgresql",
+        "mongodb",
+        "figma",
+        "cloudflare",
+      ]}
       faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven Flutter apps designed to accelerate your business growth and maximize online success."
       faqs={faqs}
       bannerTitle="Strategic Flutter App Services Designed to Transform Your Business"

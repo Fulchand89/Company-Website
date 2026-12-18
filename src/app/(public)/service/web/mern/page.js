@@ -140,7 +140,20 @@ export default function MernDevelopmentPage() {
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our MERN"
       techStackTitleSuffix=" Stack"
-      techLogos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}
+      techLogos={[
+        "mongodb",
+        "express",
+        "react",
+        "nodejs",
+        "nextjs",
+        "typescript",
+        "javascript",
+        "tailwind",
+        "html5",
+        "graphql",
+        "docker",
+        "cloudflare",
+      ]}
       faqDesc="Clear answers to technical and deployment questions regarding custom MERN stack web development."
       faqs={faqs}
       bannerTitle="Build Your Full-Stack SaaS Product With MERN"

@@ -2,6 +2,7 @@
 
 import Image from "@/components/SiteImage";
 import Link from "next/link";
+import ServiceTechStack from "@/components/ServiceTechStack";
 import { useState } from "react";
 
 /* ─────────────────────────────────────────────
@@ -275,6 +276,28 @@ export default function ResponsiveDesignPage() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════ RESPONSIVE DESIGN TOOLS STACK ══════════════ */}
+      <ServiceTechStack
+        titlePrefix="Responsive"
+        titleColored="Tools & Stack"
+        titleSuffix="We Use"
+        subtitle="Fluid grid design tools and modern frontend stylesheets engineered to render sharply across every mobile, tablet, and desktop viewport."
+        items={[
+          "figma",
+          "adobexd",
+          "framer",
+          "webflow",
+          "html5",
+          "css3",
+          "tailwind",
+          "react",
+          "nextjs",
+          "vue",
+          "typescript",
+          "cloudflare",
+        ]}
+      />
 
       {/* ══════════════ 5. FAQ ══════════════ */}
       <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">

@@ -140,7 +140,20 @@ export default function MachineLearningPage() {
       techStackTitlePrefix="Mobile ML Tech"
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
-      techLogos={[5, 6, 9, 10, 13, 14, 15, 17, 18]}
+      techLogos={[
+        "python",
+        "tensorflow",
+        "pytorch",
+        "openai",
+        "fastapi",
+        "flutter",
+        "react-native",
+        "postgresql",
+        "mongodb",
+        "docker",
+        "aws",
+        "cloudflare",
+      ]}
       faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven mobile ML apps designed to accelerate your business growth and automate workflows."
       faqs={faqs}
       bannerTitle="Strategic Mobile Machine Learning Services Designed to Transform Your Business"

@@ -2,6 +2,7 @@
 
 import Image from "@/components/SiteImage";
 import Link from "next/link";
+import ServiceTechStack from "@/components/ServiceTechStack";
 import { useState } from "react";
 
 /* ─────────────────────────────────────────────
@@ -275,6 +276,28 @@ export default function ApplicationDesignPage() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════ APP DESIGN TOOLS STACK ══════════════ */}
+      <ServiceTechStack
+        titlePrefix="App UI/UX"
+        titleColored="Tools & Stack"
+        titleSuffix="We Use"
+        subtitle="Mobile & SaaS prototyping platforms paired cleanly with native iOS, Android, Flutter, and React Native engineering ecosystems."
+        items={[
+          "figma",
+          "adobexd",
+          "photoshop",
+          "illustrator",
+          "framer",
+          "flutter",
+          "react-native",
+          "ios",
+          "android",
+          "react",
+          "tailwind",
+          "typescript",
+        ]}
+      />
 
       {/* ══════════════ 5. FAQ ══════════════ */}
       <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">
