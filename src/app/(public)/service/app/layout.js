@@ -1,5 +1,8 @@
 export const metadata = {
-  title: "Mobile App Development Services",
+  title: {
+    default: "Mobile App Development Services",
+    template: "%s | Gupta Tech Web",
+  },
   description: "Gupta Tech Web designs and engineers high-performance iOS, Android, and cross-platform mobile apps customized for your business workflows.",
   alternates: {
     canonical: "https://guptatechweb.com/service/app",

@@ -141,19 +141,25 @@ export default function ResponsiveDesignPage() {
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
               Users access your products from a diverse array of hardware dimensions. We design layouts that scale dynamically across desktop, tablet, and mobile screens, guaranteeing that your brand message remains legible, balanced, and consistent on every device.
             </p>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
               We design flexible navigation headers, liquid grid systems, and smart typography scales. Our design sheets account for orientation shifts, touch vs. cursor interactions, and responsive assets, ensuring flawless visual quality.
             </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center bg-[#b30d29] hover:bg-red-700 transition text-white px-6 py-3 rounded-xl text-sm font-semibold"
+            >
+              Optimize Your Responsive UI →
+            </Link>
           </div>
 
           {/* Right Hero Image */}
           <div className="flex justify-center">
             <Image
-              src="/assets/images/service/ui-ux3.png"
-              alt="Responsive Design Mockups"
-              width={580}
-              height={380}
-              className="w-full max-w-xl h-auto object-contain"
+              src="/assets/images/service/uiux-responsive-devices.png"
+              alt="Responsive Multi-Device Design Showcase"
+              width={600}
+              height={375}
+              className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
               priority
             />
           </div>
@@ -207,10 +213,10 @@ export default function ResponsiveDesignPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux6.png"
-                alt="Responsive Grid Optimization Diagram"
-                width={520}
-                height={420}
+                src="/assets/images/protfolio/protfolio1.png"
+                alt="Multi-Screen Responsive Interface Showcase"
+                width={600}
+                height={375}
                 className="w-full h-auto object-contain"
               />
             </div>
@@ -251,11 +257,11 @@ export default function ResponsiveDesignPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux5.png"
-                alt="Responsive web grid mockups"
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover shadow-sm"
+                src="/assets/images/service/uiux-design-system.png"
+                alt="Responsive Component System Tokens"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>
@@ -321,11 +327,11 @@ export default function ResponsiveDesignPage() {
           </div>
           <div className="w-full md:w-auto flex justify-center">
             <Image
-              src="/assets/images/service/ui-ux7.png"
-              alt="Responsive Design Project Banner"
-              width={420}
-              height={280}
-              className="w-full max-w-md h-auto object-contain"
+              src="/assets/images/service/uiux-responsive-devices.png"
+              alt="Responsive Design Across Breakpoints"
+              width={480}
+              height={300}
+              className="w-full max-w-md h-auto object-contain rounded-2xl shadow-lg"
             />
           </div>
         </div>

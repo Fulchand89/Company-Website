@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS blogs (
   status VARCHAR(50) DEFAULT 'draft',
   seo_title VARCHAR(255) DEFAULT NULL,
   seo_description TEXT DEFAULT NULL,
-  seo_keywords VARCHAR(255) DEFAULT NULL,
+  seo_keywords TEXT DEFAULT NULL,
   robots VARCHAR(100) DEFAULT 'index, follow',
   canonical_url VARCHAR(255) DEFAULT NULL,
   focus_keyword VARCHAR(255) DEFAULT NULL,

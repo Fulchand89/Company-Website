@@ -127,7 +127,11 @@ export default function Navbar() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 2xl:gap-8 max-w-7xl mx-auto px-4 lg:px-6 xl:px-12 2xl:px-16">
                     {/* Mobile Development */}
                     <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[291px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">Mobile Development</h6>
+                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
+                        <Link href="/service/app" className="hover:underline" onClick={closeAll}>
+                          Mobile Development
+                        </Link>
+                      </h6>
                       <ul className="space-y-4">
                         {[
                           ["Flutter App Development", "/service/app/flutter"],
@@ -148,7 +152,11 @@ export default function Navbar() {
 
                     {/* Website Development */}
                     <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[411px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">Website Development</h6>
+                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
+                        <Link href="/service/web" className="hover:underline" onClick={closeAll}>
+                          Website Development
+                        </Link>
+                      </h6>
                       <ul className="space-y-4">
                         {[
                           ["Laravel Development", "/service/web/laravel"],
@@ -172,7 +180,11 @@ export default function Navbar() {
 
                     {/* UI/UX Design */}
                     <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[171px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">UI/UX Design</h6>
+                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
+                        <Link href="/service/ui-ux" className="hover:underline" onClick={closeAll}>
+                          UI/UX Design
+                        </Link>
+                      </h6>
                       <ul className="space-y-4">
                         {[
                           ["Website Design", "/service/ui-ux/website-design"],
@@ -190,7 +202,11 @@ export default function Navbar() {
 
                     {/* Digital Marketing */}
                     <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[147px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">Digital Marketing</h6>
+                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
+                        <Link href="/service/digital-marketing" className="hover:underline" onClick={closeAll}>
+                          Digital Marketing
+                        </Link>
+                      </h6>
                       <ul className="space-y-4">
                         {[
                           ["SEO", "/service/digital-marketing"],

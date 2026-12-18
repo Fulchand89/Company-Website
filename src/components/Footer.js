@@ -119,7 +119,7 @@ export default function Footer() {
                 <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> hr@guptatechweb.com
               </li>
               <li className="mb-2 flex items-center">
-                <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> info@guptatechweb.com
+                <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> sales@guptatechweb.com
               </li>
               <li className="mb-2 flex items-center">
                 <Image src="/assets/images/icon/call.png" alt="" width={20} height={20} className="mr-2" /> +91 7400554294

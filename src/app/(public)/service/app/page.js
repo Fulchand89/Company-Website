@@ -45,14 +45,46 @@ const features = [
    Services Grid (8 Pill Cards)
 ───────────────────────────────────────────── */
 const servicesList = [
-  "iOS Application Development",
-  "Android Application Development",
-  "Flutter Cross-Platform Apps",
-  "React Native Mobile Apps",
-  "Progressive Web Apps (PWA)",
-  "Mobile App UI/UX Design",
-  "API & Backend Integration",
-  "App Maintenance & Upgrades",
+  {
+    title: "Flutter App Development",
+    desc: "Single-codebase iOS, Android & web apps built with Dart widgets.",
+    href: "/service/app/flutter",
+  },
+  {
+    title: "Android App Development",
+    desc: "Native Kotlin & Jetpack Compose apps for Play Store scale.",
+    href: "/service/app/android",
+  },
+  {
+    title: "iOS App Development",
+    desc: "High-speed Swift & SwiftUI apps crafted for iPhone and iPad.",
+    href: "/service/app/ios",
+  },
+  {
+    title: "React Native Mobile Apps",
+    desc: "Cross-platform mobile apps powered by shared TypeScript.",
+    href: "/service/app/react-native",
+  },
+  {
+    title: "Mobile Machine Learning",
+    desc: "On-device CoreML & TensorFlow Lite intelligence and vision.",
+    href: "/service/app/machine-learning",
+  },
+  {
+    title: "Java Mobile & Backends",
+    desc: "Enterprise Spring Boot APIs and resilient Android systems.",
+    href: "/service/app/java",
+  },
+  {
+    title: "Mobile UI/UX Design",
+    desc: "Apple HIG & Material Design wireframes and interactive Figma flows.",
+    href: "/service/ui-ux/application-design",
+  },
+  {
+    title: "App Maintenance & Scaling",
+    desc: "OS upgrades, crash monitoring, CI/CD & post-launch SLA care.",
+    href: "/contact",
+  },
 ];
 
 /* ─────────────────────────────────────────────
@@ -165,7 +197,7 @@ export default function MobileAppDevelopmentPage() {
                 Mobile App <span className="text-[#b30d29]">Development</span> Services in India
               </h1>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-5">
-                Mobile is the world has most widely used mobile platform, and your business cannot afford to miss its massive user base. Gupta Tech Web provides top-tier Mobile app development services, helping businesses build applications that are both interactive and user-friendly.
+                Android and iOS are the world&apos;s most widely used mobile platforms, and your business cannot afford to miss their massive user base. Gupta Tech Web provides top-tier mobile app development services, helping businesses build applications that are both interactive and user-friendly.
               </p>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
                 Our team of experts makes the development of Mobile app seamless, delivering solutions that are secure, scalable, and designed to perform across devices. Whether you are looking for e-commerce apps, productivity tools, or enterprise solutions, our developers are ready to deliver.
@@ -176,11 +208,11 @@ export default function MobileAppDevelopmentPage() {
             {/* Right Hero Image */}
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/app4.png"
+                src="/assets/images/service/app/mobile-showcase-hero.png"
                 alt="Mobile App Development in India"
-                width={520}
-                height={520}
-                className="w-full max-w-lg h-auto object-contain"
+                width={600}
+                height={375}
+                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
                 priority
               />
             </div>
@@ -195,11 +227,11 @@ export default function MobileAppDevelopmentPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/mobile-app/mobile1.png"
-                alt="What is a Mobile App"
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover shadow-sm"
+                src="/assets/images/service/uiux-app-showcase.png"
+                alt="Custom Mobile Application Interfaces"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-md"
               />
             </div>
             <div>
@@ -299,14 +331,23 @@ export default function MobileAppDevelopmentPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {servicesList.map((item, i) => (
-              <div
+              <Link
                 key={i}
-                className="p-5 rounded-2xl bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] text-center flex items-center justify-center min-h-[80px]"
+                href={item.href}
+                className="group p-6 rounded-2xl bg-white border border-gray-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:border-[#b30d29] hover:shadow-md transition flex flex-col justify-between min-h-[130px] no-underline"
               >
-                <span className="font-semibold text-xs sm:text-sm text-[#111827] leading-snug">
-                  {item}
+                <div>
+                  <span className="font-bold text-sm text-[#111827] group-hover:text-[#b30d29] transition block mb-2">
+                    {item.title}
+                  </span>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-[#b30d29] mt-4 inline-block">
+                  Explore →
                 </span>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -317,21 +358,30 @@ export default function MobileAppDevelopmentPage() {
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
                 Powerful &amp; Scalable
                 <br />
                 Mobile App
                 <br />
                 Development Solutions
               </h2>
+              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6 max-w-xl">
+                Our mobile apps are engineered for low-latency API sync, encrypted offline storage, biometric login, and seamless Play Store and App Store deployments.
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center bg-[#b30d29] hover:bg-red-700 transition text-white px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold"
+              >
+                Start Your Mobile Project →
+              </Link>
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
-                src="/assets/images/mobile-app/mobile4.png"
-                alt="Powerful & Scalable Mobile App Solutions"
-                width={550}
-                height={350}
-                className="w-full max-w-lg h-auto object-contain"
+                src="/assets/images/service/app/mobile-cloud-architecture.png"
+                alt="Powerful & Scalable Mobile App Cloud Architecture"
+                width={600}
+                height={375}
+                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
               />
             </div>
           </div>
@@ -434,7 +484,7 @@ export default function MobileAppDevelopmentPage() {
                 We got answers.
               </p>
               <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
-                Gupta Tech Web specializes in building secure, scalable, and performance-driven eCommerce websites designed to accelerate your business growth and maximize online success.
+                Gupta Tech Web specializes in building secure, scalable, and performance-driven mobile applications designed to accelerate your business growth and maximize online success.
               </p>
               <Link
                 href="/contact"
@@ -447,7 +497,7 @@ export default function MobileAppDevelopmentPage() {
             {/* Right Column Accordion */}
             <div className="lg:col-span-2">
               <h5 className="text-[#b30d29] font-semibold mb-4 text-sm">
-                Outsourcing and Resource Supply
+                Mobile App Consultation &amp; Delivery
               </h5>
               {faqs.map((faq, i) => (
                 <FaqItem key={i} faq={faq} />

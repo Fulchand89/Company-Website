@@ -50,14 +50,14 @@ export default function ServiceAppDetailPage({
   heroTitleSuffix,
   heroDesc1,
   heroDesc2,
-  heroImage = "/assets/images/service/app4.png",
+  heroImage = "/assets/images/service/app/mobile-showcase-hero.png",
   aboutTitlePrefix,
   aboutTitleColored,
   aboutTitleSuffix,
   aboutDesc1,
   aboutDesc2,
-  aboutImage1 = "/assets/images/service/ui-ux1.png",
-  aboutImage2 = "/assets/images/service/web/web-about1.png",
+  aboutImage1 = "/assets/images/service/web/web-about1.png",
+  aboutImage2 = "/assets/images/service/web/web-about2.png",
   features = [],
   steps = [],
   servicesTitlePrefix,
@@ -68,6 +68,12 @@ export default function ServiceAppDetailPage({
   scalableTitleLine1,
   scalableTitleLine2,
   scalableTitleLine3,
+  scalableDesc = "We architect production systems for predictable performance under peak traffic, pairing modular codebases with automated testing, security hardening, and zero-downtime cloud deployments.",
+  scalableHighlights = [
+    "Automated CI/CD delivery pipelines & regression QA",
+    "Enterprise security hardening, SSL & encrypted data layers",
+    "Cloud auto-scaling, CDN caching & real-time telemetry",
+  ],
   scalableImage = "/assets/images/service/web/web-scalable.png",
   whyChooseTitlePrefix,
   whyChooseTitleColored,
@@ -81,6 +87,7 @@ export default function ServiceAppDetailPage({
   techStackTitleColored,
   techStackTitleSuffix,
   techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+  faqSubtitle = "Technical Architecture & Project Delivery",
   faqDesc,
   faqs = [],
   bannerTitle,
@@ -120,9 +127,9 @@ export default function ServiceAppDetailPage({
               <Image
                 src={heroImage}
                 alt={heroTitlePrefix + heroTitleColored + heroTitleSuffix}
-                width={520}
-                height={520}
-                className="w-full max-w-lg h-auto object-contain"
+                width={600}
+                height={375}
+                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
                 priority
               />
             </div>
@@ -139,9 +146,9 @@ export default function ServiceAppDetailPage({
               <Image
                 src={aboutImage1}
                 alt={aboutTitleColored}
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover shadow-sm"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>
@@ -179,10 +186,10 @@ export default function ServiceAppDetailPage({
             <div className="flex justify-center">
               <Image
                 src={aboutImage2}
-                alt="Key features diagram"
-                width={500}
-                height={400}
-                className="w-full h-auto object-contain"
+                alt="Key features and engineering standards"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
               />
             </div>
           </div>
@@ -264,19 +271,36 @@ export default function ServiceAppDetailPage({
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
                 {scalableTitleLine1}
                 {scalableTitleLine2 && <><br />{scalableTitleLine2}</>}
                 {scalableTitleLine3 && <><br />{scalableTitleLine3}</>}
               </h2>
+              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6 max-w-xl">
+                {scalableDesc}
+              </p>
+              <ul className="space-y-3 text-gray-300 text-xs sm:text-sm mb-8">
+                {scalableHighlights.map((point, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="text-[#b30d29] font-bold">✓</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/contact"
+                className="inline-flex items-center border border-[#b30d29] text-white bg-[#b30d29] hover:bg-red-700 transition px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold"
+              >
+                Discuss Your Architecture →
+              </Link>
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
                 src={scalableImage}
-                alt="Scalable solutions banner"
-                width={550}
-                height={350}
-                className="w-full max-w-lg h-auto object-contain"
+                alt="Scalable solutions architecture"
+                width={600}
+                height={375}
+                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
               />
             </div>
           </div>
@@ -396,7 +420,7 @@ export default function ServiceAppDetailPage({
             {/* Right Column Accordion */}
             <div className="lg:col-span-2">
               <h5 className="text-[#b30d29] font-semibold mb-4 text-sm">
-                Outsourcing and Resource Supply
+                {faqSubtitle}
               </h5>
               {faqs.map((faq, i) => (
                 <FaqItem key={i} faq={faq} />

@@ -62,6 +62,25 @@ const features = [
   "Detailed Search Audit & Web Authority Planning",
 ];
 
+const marketingChannels = [
+  {
+    title: "Technical & Local SEO",
+    desc: "Core Web Vitals optimization, schema markup, keyword architecture, high-authority link building, and Google Business optimization.",
+  },
+  {
+    title: "Performance Paid Ads (PPC)",
+    desc: "High-intent Google Search, Shopping, and Meta retargeting campaigns calibrated for lower CPA and measurable ROAS.",
+  },
+  {
+    title: "Social Media & Brand Content",
+    desc: "Consistent creative calendars, short-form product storytelling, and community campaigns across LinkedIn, Instagram, and X.",
+  },
+  {
+    title: "Conversion Rate Optimization",
+    desc: "Landing page A/B testing, heatmap diagnostics, and funnel refinements that turn existing traffic into qualified leads.",
+  },
+];
+
 /* ─────────────────────────────────────────────
    Blogs Section Cards
    ───────────────────────────────────────────── */
@@ -181,9 +200,15 @@ export default function DigitalMarketingPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight tracking-tight">
             Digital Marketing &amp; Brand Growth
           </h1>
-          <p className="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-3xl mx-auto font-normal">
+          <p className="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-3xl mx-auto font-normal mb-8">
             In the modern digital landscape, your audience is active across multiple networks, search platforms, and content hubs. At Gupta Tech Web, we deploy comprehensive, data-driven digital marketing campaigns that capture interest, generate high-quality leads, and expand your brand presence.
           </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center bg-[#b30d29] hover:bg-red-700 transition text-white px-7 py-3 rounded-xl text-sm font-semibold"
+          >
+            Request Free Marketing Audit →
+          </Link>
         </div>
       </section>
 
@@ -194,11 +219,11 @@ export default function DigitalMarketingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/seo2.png"
-                alt="Our Strategy for Accelerating Brand Impact Online"
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover"
+                src="/assets/images/service/digital-marketing-strategy.png"
+                alt="Data-Driven Digital Marketing & SEO Growth Strategy"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>
@@ -232,11 +257,29 @@ export default function DigitalMarketingPage() {
             <div className="flex justify-center">
               <Image
                 src="/assets/images/service/sseo1.png"
-                alt="Benefits of Marketing Diagram"
-                width={520}
-                height={420}
-                className="w-full h-auto object-contain"
+                alt="SEO Analytics & Audit Dashboard"
+                width={560}
+                height={400}
+                className="w-full h-auto rounded-2xl object-contain shadow-sm"
               />
+            </div>
+          </div>
+
+          {/* Core Digital Marketing Channels */}
+          <div className="mt-16 pt-12 border-t border-gray-200">
+            <h3 className="text-2xl font-extrabold text-[#111827] mb-3">
+              Core Digital Marketing Channels We Manage
+            </h3>
+            <p className="text-gray-600 text-xs sm:text-sm max-w-3xl mb-8">
+              Integrated growth campaigns connecting organic search authority, paid media, and landing page conversion optimization.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {marketingChannels.map((ch) => (
+                <div key={ch.title} className="p-6 rounded-2xl bg-gray-50 border border-gray-200/80 shadow-sm">
+                  <h4 className="font-bold text-base text-[#111827] mb-2">{ch.title}</h4>
+                  <p className="text-xs text-gray-600 leading-relaxed">{ch.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -379,7 +422,7 @@ export default function DigitalMarketingPage() {
                   </h3>
                 </div>
                 <Link
-                  href={`/blog/${b.slug || b.id}`}
+                  href={b.slug || b.id ? `/blog/${b.slug || b.id}` : "/blog"}
                   className="text-xs text-[#b30d29] hover:underline font-semibold"
                 >
                   Read
@@ -432,6 +475,25 @@ export default function DigitalMarketingPage() {
               <FaqItem key={i} faq={faq} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ══════════════ 7. STRATEGIC CTA BANNER ══════════════ */}
+      <section
+        className="relative min-h-[280px] flex items-center bg-cover bg-center text-white overflow-hidden py-16 lg:py-20 px-6 lg:px-10"
+        style={{ backgroundImage: imageBackground("/assets/images/service/bottom-bg.webp") }}
+      >
+        <div className="absolute inset-0 bg-black/65" />
+        <div className="relative z-10 max-w-7xl mx-auto w-full">
+          <h2 className="text-3xl sm:text-4xl font-bold max-w-xl mb-6 leading-tight">
+            Ready to Scale Organic Traffic &amp; Qualified Leads?
+          </h2>
+          <Link
+            href="/contact"
+            className="inline-flex items-center text-sm font-semibold border border-white/80 text-white hover:bg-white hover:text-black transition px-6 py-2.5 rounded-lg"
+          >
+            Get Our Growth Plan →
+          </Link>
         </div>
       </section>
     </div>

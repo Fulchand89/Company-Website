@@ -45,14 +45,14 @@ const features = [
    Services Grid (8 Pill Cards)
 ───────────────────────────────────────────── */
 const servicesList = [
-  "Custom Enterprise Web Portals",
-  "Full-Stack Web Development",
-  "Headless CMS & Content Systems",
-  "E-Commerce Platform Engineering",
-  "Progressive Web Apps (PWA)",
-  "High-Performance API Integrations",
-  "Web Application Modernization",
-  "Maintenance, Security & Support",
+  { title: "Laravel Development", desc: "Enterprise PHP MVC apps, Sanctum APIs & Horizon queues.", href: "/service/web/laravel" },
+  { title: "React.js Development", desc: "Interactive SPAs, SaaS dashboards & component systems.", href: "/service/web/react" },
+  { title: "Vue.js & Nuxt Apps", desc: "Lightweight reactive frontends and SSR web portals.", href: "/service/web/vue" },
+  { title: "MERN Stack Platforms", desc: "End-to-end JavaScript apps with Node.js and MongoDB.", href: "/service/web/mern" },
+  { title: "Python & AI Backends", desc: "Django, FastAPI, Celery pipelines and LLM wrappers.", href: "/service/web/python" },
+  { title: "ASP.NET Core & C#", desc: "Secure enterprise backends, Blazor and Azure cloud apps.", href: "/service/web/dotnet" },
+  { title: "Shopify & Shopify Plus", desc: "High-converting themes, custom apps & headless stores.", href: "/service/web/shopify" },
+  { title: "WordPress Engineering", desc: "Fast custom themes, WooCommerce & headless CMS.", href: "/service/web/wordpress" },
 ];
 
 /* ─────────────────────────────────────────────
@@ -179,9 +179,9 @@ export default function WebsiteDevelopmentPage() {
               <Image
                 src="/assets/images/service/web/web-hero.png"
                 alt="Custom Website Development Services in India"
-                width={520}
-                height={520}
-                className="w-full max-w-lg h-auto object-contain"
+                width={600}
+                height={375}
+                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
                 priority
               />
             </div>
@@ -235,9 +235,9 @@ export default function WebsiteDevelopmentPage() {
               <Image
                 src="/assets/images/service/web/web-about2.png"
                 alt="Website Development Features"
-                width={500}
-                height={400}
-                className="w-full h-auto object-contain"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
               />
             </div>
           </div>
@@ -300,15 +300,32 @@ export default function WebsiteDevelopmentPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {servicesList.map((item, i) => (
-              <div
+              <Link
                 key={i}
-                className="p-5 rounded-2xl bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] text-center flex items-center justify-center min-h-[80px]"
+                href={item.href}
+                className="group p-6 rounded-2xl bg-white border border-gray-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:border-[#b30d29] hover:shadow-md transition flex flex-col justify-between min-h-[130px] no-underline"
               >
-                <span className="font-semibold text-xs sm:text-sm text-[#111827] leading-snug">
-                  {item}
+                <div>
+                  <span className="font-bold text-sm text-[#111827] group-hover:text-[#b30d29] transition block mb-2">
+                    {item.title}
+                  </span>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-[#b30d29] mt-4 inline-block">
+                  Explore →
                 </span>
-              </div>
+              </Link>
             ))}
+          </div>
+          <div className="mt-6 text-center">
+            <Link
+              href="/service/web/php"
+              className="text-xs sm:text-sm font-semibold text-[#b30d29] hover:underline"
+            >
+              Also offering Custom Modern PHP 8+ Web Development →
+            </Link>
           </div>
         </div>
       </section>
@@ -318,21 +335,30 @@ export default function WebsiteDevelopmentPage() {
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
                 Powerful &amp; Scalable
                 <br />
                 Web Architecture
                 <br />
                 Solutions
               </h2>
+              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6 max-w-xl">
+                Built around Core Web Vitals, OWASP security standards, Redis caching, and auto-scaling cloud clusters so your platform handles traffic surges effortlessly.
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center bg-[#b30d29] hover:bg-red-700 transition text-white px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold"
+              >
+                Start Your Web Project →
+              </Link>
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
                 src="/assets/images/service/web/web-scalable.png"
                 alt="Powerful & Scalable Web Solutions"
-                width={550}
-                height={350}
-                className="w-full max-w-lg h-auto object-contain"
+                width={600}
+                height={375}
+                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
               />
             </div>
           </div>

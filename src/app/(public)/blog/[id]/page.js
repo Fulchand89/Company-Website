@@ -503,8 +503,12 @@ export async function generateMetadata({ params }) {
   const ogImg = absoluteImageUrl(post.ogImage || cover, baseUrl);
   const twImg = absoluteImageUrl(post.twitterImage || cover, baseUrl);
 
+  const resolvedTitle = /\|\s*Gupta Tech Web\s*$/i.test(post.seoTitle || "")
+    ? { absolute: post.seoTitle }
+    : post.seoTitle;
+
   return {
-    title: post.seoTitle,
+    title: resolvedTitle,
     description: post.seoDescription,
     keywords: post.seoKeywords,
     alternates: {

@@ -125,6 +125,24 @@ function FaqItem({ faq }) {
   );
 }
 
+const uiUxSpecializations = [
+  {
+    title: "Website Design",
+    desc: "Custom web interfaces, landing page visual hierarchies, and high-converting layouts engineered in Figma.",
+    href: "/service/ui-ux/website-design",
+  },
+  {
+    title: "Application Design",
+    desc: "Ergonomic web & mobile product UI aligned with Apple HIG, Material 3, and SaaS workflow clarity.",
+    href: "/service/ui-ux/application-design",
+  },
+  {
+    title: "Responsive Design",
+    desc: "Fluid multi-breakpoint design systems calibrated for seamless desktop, tablet, and mobile ergonomics.",
+    href: "/service/ui-ux/responsive-design",
+  },
+];
+
 /* ─────────────────────────────────────────────
    Page Component
    ───────────────────────────────────────────── */
@@ -142,19 +160,33 @@ export default function UiUxDesignPage() {
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
               User experience is the vital heartbeat of any digital product. Gupta Tech Web specializes in crafting intuitive user journeys and modern layouts that maximize retention, enhance engagement, and elevate brand credibility.
             </p>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
               We blend detailed audience research with premium visual systems, transforming conceptual wireframes into interactive prototypes. Our design system approach ensures visual alignment across mobile and web platforms.
             </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center bg-[#b30d29] hover:bg-red-700 transition text-white px-6 py-3 rounded-xl text-sm font-semibold"
+              >
+                Start Your Design Project →
+              </Link>
+              <Link
+                href="/service/ui-ux/website-design"
+                className="inline-flex items-center border border-white/25 text-white hover:border-[#b30d29] hover:text-[#b30d29] transition px-5 py-3 rounded-xl text-sm font-medium"
+              >
+                Explore Web Design
+              </Link>
+            </div>
           </div>
 
           {/* Right Hero Image */}
           <div className="flex justify-center">
             <Image
-              src="/assets/images/service/ui-ux1.png"
-              alt="UI/UX Design Mockup"
-              width={580}
-              height={380}
-              className="w-full max-w-xl h-auto object-contain"
+              src="/assets/images/service/uiux-app-showcase.png"
+              alt="UI/UX Design System & Product Mockup"
+              width={600}
+              height={375}
+              className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
               priority
             />
           </div>
@@ -208,12 +240,38 @@ export default function UiUxDesignPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux4.png"
-                alt="UI/UX Core Benefits Diagram"
-                width={520}
-                height={420}
-                className="w-full h-auto object-contain"
+                src="/assets/images/service/uiux-design-system.png"
+                alt="Figma Design Systems & Wireframing"
+                width={600}
+                height={375}
+                className="w-full h-auto object-contain rounded-2xl border border-gray-200/80 shadow-sm"
               />
+            </div>
+          </div>
+
+          {/* Specialized UI/UX Tracks */}
+          <div className="mt-16 pt-12 border-t border-gray-200">
+            <h3 className="text-2xl font-extrabold text-[#111827] mb-6 text-center">
+              Specialized UI/UX Design Capabilities
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {uiUxSpecializations.map((spec) => (
+                <Link
+                  key={spec.href}
+                  href={spec.href}
+                  className="group p-6 rounded-2xl bg-gray-50 border border-gray-200/80 hover:border-[#b30d29] hover:bg-white transition shadow-sm no-underline flex flex-col justify-between"
+                >
+                  <div>
+                    <h4 className="font-bold text-lg text-[#111827] group-hover:text-[#b30d29] transition mb-2">
+                      {spec.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                      {spec.desc}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold text-[#b30d29]">Explore Service →</span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -233,12 +291,12 @@ export default function UiUxDesignPage() {
             </p>
           </div>
           <div className="flex justify-center lg:justify-end">
-            <div className="bg-[#18181c] p-6 rounded-2xl border border-white/10 w-full max-w-lg shadow-2xl">
+            <div className="bg-[#18181c] p-4 rounded-2xl border border-white/10 w-full max-w-lg shadow-2xl">
               <Image
-                src="/assets/images/service/ui-ux2.png"
-                alt="Product Design Flow Preview"
-                width={550}
-                height={350}
+                src="/assets/images/service/uiux-responsive-devices.png"
+                alt="Multi-Device Product Design Showcase"
+                width={600}
+                height={375}
                 className="w-full h-auto object-contain rounded-xl"
               />
             </div>
@@ -252,11 +310,11 @@ export default function UiUxDesignPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux3.png"
-                alt="Scalable System Design mockups"
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover shadow-sm"
+                src="/assets/images/service/ui-ux1.png"
+                alt="Scalable System Design Mockups"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>
@@ -322,11 +380,11 @@ export default function UiUxDesignPage() {
           </div>
           <div className="w-full md:w-auto flex justify-center">
             <Image
-              src="/assets/images/service/ui-ux7.png"
-              alt="UI UX Innovation Concept"
-              width={420}
-              height={280}
-              className="w-full max-w-md h-auto object-contain"
+              src="/assets/images/protfolio/protfolio1.png"
+              alt="Multi-Platform UI/UX Showcase"
+              width={480}
+              height={300}
+              className="w-full max-w-md h-auto object-contain rounded-2xl"
             />
           </div>
         </div>

@@ -1,5 +1,8 @@
 export const metadata = {
-  title: "Website Development Services",
+  title: {
+    default: "Website Development Services",
+    template: "%s | Gupta Tech Web",
+  },
   description: "Gupta Tech Web builds fast, responsive, and SEO-optimized websites using modern technologies like React, Next.js, Laravel, WordPress, and more.",
   alternates: {
     canonical: "https://guptatechweb.com/service/web",

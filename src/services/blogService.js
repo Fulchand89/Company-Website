@@ -144,7 +144,7 @@ async function initializeSchema() {
       status VARCHAR(50) DEFAULT 'draft',
       seo_title VARCHAR(255) DEFAULT NULL,
       seo_description TEXT DEFAULT NULL,
-      seo_keywords VARCHAR(255) DEFAULT NULL,
+      seo_keywords TEXT DEFAULT NULL,
       robots VARCHAR(100) DEFAULT 'index, follow',
       canonical_url VARCHAR(255) DEFAULT NULL,
       focus_keyword VARCHAR(255) DEFAULT NULL,
@@ -210,6 +210,11 @@ async function initializeSchema() {
     if (!existingColNames.includes(col.name.toLowerCase())) {
       await executeQuery(`ALTER TABLE blogs ADD COLUMN ${col.name} ${col.definition}`);
     }
+  }
+
+  const seoKeywordsCol = cols.find((c) => c.Field.toLowerCase() === "seo_keywords");
+  if (seoKeywordsCol && /^varchar\(/i.test(seoKeywordsCol.Type || "")) {
+    await executeQuery("ALTER TABLE blogs MODIFY COLUMN seo_keywords TEXT DEFAULT NULL");
   }
 
   // Set existing seed blogs to 'published' so they show on the frontend listing immediately

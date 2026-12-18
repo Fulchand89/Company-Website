@@ -141,9 +141,15 @@ export default function WebsiteDesignPage() {
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
               Your website is the single most powerful touchpoint for your brand. At Gupta Tech Web, we create high-impact, custom website designs that align with your business objectives, establish instant credibility, and turn visitors into customers.
             </p>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
               From clean corporate landing pages to complex multi-tiered enterprise portals, our web layouts are crafted with precision. We combine visual hierarchies, strategic CTA placements, and modern typography to deliver website designs that stand out.
             </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center bg-[#b30d29] hover:bg-red-700 transition text-white px-6 py-3 rounded-xl text-sm font-semibold"
+            >
+              Get Custom Web Mockups →
+            </Link>
           </div>
 
           {/* Right Hero Image */}
@@ -151,9 +157,9 @@ export default function WebsiteDesignPage() {
             <Image
               src="/assets/images/service/ui-ux1.png"
               alt="Website Design Mockups"
-              width={580}
-              height={380}
-              className="w-full max-w-xl h-auto object-contain"
+              width={600}
+              height={375}
+              className="w-full max-w-xl h-auto object-contain rounded-2xl"
               priority
             />
           </div>
@@ -207,11 +213,11 @@ export default function WebsiteDesignPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux4.png"
-                alt="Website Design Benefits Diagram"
-                width={520}
-                height={420}
-                className="w-full h-auto object-contain"
+                src="/assets/images/service/uiux-design-system.png"
+                alt="Figma Website Grid & Wireframe Architecture"
+                width={600}
+                height={375}
+                className="w-full h-auto object-contain rounded-2xl border border-gray-200/80 shadow-sm"
               />
             </div>
           </div>
@@ -232,12 +238,12 @@ export default function WebsiteDesignPage() {
             </p>
           </div>
           <div className="flex justify-center lg:justify-end">
-            <div className="bg-[#18181c] p-6 rounded-2xl border border-white/10 w-full max-w-lg shadow-2xl">
+            <div className="bg-white p-4 rounded-2xl border border-white/10 w-full max-w-lg shadow-2xl">
               <Image
-                src="/assets/images/service/ui-ux2.png"
-                alt="Web Visual Layout preview"
-                width={550}
-                height={350}
+                src="/assets/images/protfolio/protfolio2.png"
+                alt="Custom Website UI Design Showcase"
+                width={560}
+                height={360}
                 className="w-full h-auto object-contain rounded-xl"
               />
             </div>
@@ -251,11 +257,11 @@ export default function WebsiteDesignPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux5.png"
-                alt="Web layout grid system"
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover shadow-sm"
+                src="/assets/images/protfolio/protfolio3.png"
+                alt="Responsive Web Portal Design Showcase"
+                width={600}
+                height={375}
+                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>
@@ -321,11 +327,11 @@ export default function WebsiteDesignPage() {
           </div>
           <div className="w-full md:w-auto flex justify-center">
             <Image
-              src="/assets/images/service/ui-ux7.png"
-              alt="Website Design Project Banner"
-              width={420}
-              height={280}
-              className="w-full max-w-md h-auto object-contain"
+              src="/assets/images/service/uiux-app-showcase.png"
+              alt="Website & SaaS Design Concept"
+              width={480}
+              height={300}
+              className="w-full max-w-md h-auto object-contain rounded-2xl shadow-lg"
             />
           </div>
         </div>

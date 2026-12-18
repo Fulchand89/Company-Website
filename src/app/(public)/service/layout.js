@@ -1,5 +1,8 @@
 export const metadata = {
-  title: "Services & Capabilities",
+  title: {
+    default: "Services & Capabilities",
+    template: "%s | Gupta Tech Web",
+  },
   description: "Discover the range of services offered by Gupta Tech Web, including custom software engineering, full-stack web development, and digital marketing.",
   alternates: {
     canonical: "https://guptatechweb.com/service",

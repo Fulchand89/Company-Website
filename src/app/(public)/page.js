@@ -121,7 +121,7 @@ const expertiseCards = [
   },
   {
     title: "AI / ML",
-    href: "/service",
+    href: "/service/app/machine-learning",
     desc: "Leveraging AI and machine learning for smart solutions.",
   },
 ];
@@ -443,13 +443,14 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <button
+                  <span
+                    aria-hidden="true"
                     className="w-10 h-10 rounded-full border border-white
                          flex items-center justify-center
                          hover:bg-white/20 transition"
                   >
                     →
-                  </button>
+                  </span>
                 </Link>
               ))}
 
