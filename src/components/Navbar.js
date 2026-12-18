@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from "react";
 import Link from "@/components/IntentLink";
 import Image from "@/components/SiteImage";
 import BrandLogo from "@/components/BrandLogo";
-import { primaryRoutes, warmDevRoute } from "@/lib/primary-navigation";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,33 +11,9 @@ export default function Navbar() {
   const navRef = useRef(null);
 
   useEffect(() => {
-    if (process.env.NODE_ENV !== "development" || navigator.connection?.saveData) return;
-
-    let timer;
-    let stopped = false;
-    const routes = primaryRoutes.filter((route) => route !== window.location.pathname);
-    const warmNext = async () => {
-      if (stopped || !routes.length) return;
-      await warmDevRoute(routes.shift());
-      if (!stopped && routes.length) timer = window.setTimeout(warmNext, 500);
-    };
-    const start = () => {
-      timer = window.setTimeout(warmNext, 1000);
-    };
-
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-
-    return () => {
-      stopped = true;
-      window.clearTimeout(timer);
-      window.removeEventListener("load", start);
-    };
-  }, []);
-
-  useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 80);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 

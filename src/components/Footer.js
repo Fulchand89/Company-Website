@@ -1,16 +1,9 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "@/components/IntentLink";
 import Image from "@/components/SiteImage";
 import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
-  const [currentYear, setCurrentYear] = useState(2026);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const currentYear = new Date().getFullYear();
   return (
     <footer className="text-white py-12 lg:py-16 px-6 lg:px-10 bg-black">
       <div className="max-w-7xl mx-auto w-full">

@@ -92,7 +92,7 @@ export default function ServiceAppDetailPage({
       {/* ══════════════ 1. HERO SECTION ══════════════ */}
       <section
         className="relative min-h-[550px] bg-cover bg-center bg-no-repeat text-white pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 lg:px-10"
-        style={{ backgroundImage: imageBackground("/assets/images/about/aboutbg.png") }}
+        style={{ backgroundImage: imageBackground("/assets/images/about/aboutbg.webp") }}
       >
         <div className="absolute inset-0 bg-black/80" />
 
@@ -409,7 +409,7 @@ export default function ServiceAppDetailPage({
       {/* ══════════════ 9. STRATEGIC SERVICES BANNER ══════════════ */}
       <section
         className="relative min-h-[300px] flex items-center bg-cover bg-center text-white overflow-hidden py-16 lg:py-20 px-6 lg:px-10"
-        style={{ backgroundImage: imageBackground("/assets/images/service/bottom-bg.png") }}
+        style={{ backgroundImage: imageBackground("/assets/images/service/bottom-bg.webp") }}
       >
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 max-w-7xl mx-auto w-full">

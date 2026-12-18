@@ -1,13 +1,15 @@
 import { NextResponse } from "next/server";
 import { portfolioService } from "@/services/portfolioService";
+import { getDefaultProjectBySlugOrId } from "@/lib/portfolioDefaults";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function GET(request, { params }) {
+  let slug = "";
   try {
     const resolvedParams = await params;
-    const slug = resolvedParams.slug;
+    slug = resolvedParams?.slug || "";
 
     if (!slug) {
       return NextResponse.json({ error: "Slug is required" }, { status: 400 });
@@ -29,7 +31,11 @@ export async function GET(request, { params }) {
       }
     );
   } catch (error) {
-    console.error("GET Portfolio Detail API Error:", error);
+    console.warn("Portfolio detail API fallback:", error?.code || error?.message || error);
+    const fallbackItem = getDefaultProjectBySlugOrId(slug);
+    if (fallbackItem) {
+      return NextResponse.json({ data: fallbackItem });
+    }
     return NextResponse.json(
       { error: "Failed to fetch portfolio item" },
       { status: 500 }

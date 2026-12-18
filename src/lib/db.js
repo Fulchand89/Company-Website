@@ -115,14 +115,15 @@ function isConnectionError(error) {
  * @returns {Promise<any>} The results returned by the database query.
  */
 export async function executeQuery(query, params = [], timeoutMs = 5000) {
+  let timeout;
   try {
     const dbPool = getDbPool();
     
     // Execute query with timeout protection for remote latency
     const queryPromise = dbPool.query(query, params).then(([results]) => results);
-    const timeoutPromise = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error(`Database query timed out after ${timeoutMs}ms`)), timeoutMs)
-    );
+    const timeoutPromise = new Promise((_, reject) => {
+      timeout = setTimeout(() => reject(new Error(`Database query timed out after ${timeoutMs}ms`)), timeoutMs);
+    });
 
     return await Promise.race([queryPromise, timeoutPromise]);
   } catch (error) {
@@ -141,6 +142,8 @@ export async function executeQuery(query, params = [], timeoutMs = 5000) {
     }
 
     throw error;
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

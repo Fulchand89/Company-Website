@@ -124,7 +124,7 @@ export function ensureSchema() {
   return ensureSchemaOnce(BLOGS_SCHEMA_KEY, initializeSchema);
 }
 
-function runWithBlogSchema(queryFn) {
+export function runWithBlogSchema(queryFn) {
   return runWithSchema(BLOGS_SCHEMA_KEY, ensureSchema, queryFn);
 }
 

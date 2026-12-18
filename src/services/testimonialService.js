@@ -260,3 +260,31 @@ export const testimonialService = {
     );
   },
 };
+
+const PUBLIC_TESTIMONIALS_TTL = 60_000;
+let publicTestimonialsCache = {};
+
+export function clearTestimonialsCache() {
+  publicTestimonialsCache = {};
+}
+
+export async function getPublicTestimonials(page, limit) {
+  const key = `${page}:${limit}`;
+  const entry = publicTestimonialsCache;
+  if (entry.key === key && entry.expiresAt > Date.now()) {
+    return { payload: entry.payload, cacheHit: true };
+  }
+
+  const { data, pagination } = await testimonialService.getAllPublishedTestimonials({ page, limit });
+  const payload = {
+    data: data.map(({ id, name, project, text, img, rating }) => ({
+      id, name, project, text, img, rating: rating || 5,
+    })),
+    pagination,
+  };
+  // Keep an invalidation during the query from repopulating an old result.
+  if (publicTestimonialsCache === entry) {
+    publicTestimonialsCache = { key, payload, expiresAt: Date.now() + PUBLIC_TESTIMONIALS_TTL };
+  }
+  return { payload, cacheHit: false };
+}

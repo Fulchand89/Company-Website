@@ -11,15 +11,19 @@ export default function SiteImage({ src, unoptimized, ...props }) {
     (resolved.startsWith("/uploads/") ||
       (uploadBase.startsWith("/") && resolved.startsWith(`${uploadBase}/`)));
 
+  // The media rewrite serves these raster uploads through the local image optimizer.
+  const canOptimizeUpload = isDynamicUpload &&
+    /\/(blogs|events|portfolio|teams|testimonials|developers)\/[^/?#]+\.(jpe?g|png|webp|avif)(?:[?#]|$)/i.test(resolved);
+
   const isCustomAssetSubpath =
     typeof resolved === "string" &&
     imageBase.startsWith("/") &&
     resolved.startsWith(`${imageBase}/`);
 
-  // Only optimize app-relative images that Next.js can serve locally from public/.
+  // Keep external images and other upload types on their original URLs.
   const direct =
     typeof resolved === "string" &&
-    (!resolved.startsWith("/") || resolved.startsWith("//") || isDynamicUpload || isCustomAssetSubpath);
+    (!resolved.startsWith("/") || resolved.startsWith("//") || (isDynamicUpload && !canOptimizeUpload) || isCustomAssetSubpath);
 
   return <Image {...props} src={resolved} unoptimized={unoptimized || direct} />;
 }

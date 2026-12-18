@@ -15,6 +15,7 @@ export function useHeroBackground() {
     let image;
     const loadAnimation = () => {
       image = new window.Image();
+      image.fetchPriority = "low";
       image.onload = () => setAnimated(true);
       image.src = imageUrl(animationPath);
     };

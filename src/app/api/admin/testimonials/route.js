@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { testimonialService } from "@/services/testimonialService";
-import { clearTestimonialsCache } from "@/app/api/testimonials/route";
+import { clearTestimonialsCache, testimonialService } from "@/services/testimonialService";
 
 export const dynamic = "force-dynamic";
 

@@ -54,23 +54,30 @@ export default function TeamSwiper({ teamMembers = [] }) {
   return (
     <div className="swiper teamSwiper overflow-hidden" ref={ref}>
       <div className="swiper-wrapper">
-        {teamMembers.map((member, i) => (
-          <div className="swiper-slide" key={member.id || i}>
-            <div className="text-center">
-              <img
-                loading="lazy"
-                decoding="async"
-                src={imageUrl(member.img || "/assets/images/hero/team-demo.png")}
-                className="w-full h-[280px] object-cover rounded mb-3"
-                alt={member.name || "Team Member"}
-              />
-              <div className="bg-gradient-to-t from-[#232324] to-[#1b1b1b] rounded-[1.5rem] p-2">
-                <h6 className="mb-0 text-white font-semibold">{member.name}</h6>
-                <small className="text-white">{member.designation || member.role}</small>
+        {teamMembers.map((member, i) => {
+          const fallbackImg = imageUrl("/assets/images/hero/team-demo.png");
+          return (
+            <div className="swiper-slide" key={member.id || i}>
+              <div className="text-center">
+                <img
+                  decoding="async"
+                  src={imageUrl(member.img || "/assets/images/hero/team-demo.png")}
+                  onError={(e) => {
+                    if (e.currentTarget.dataset.fallbackApplied) return;
+                    e.currentTarget.dataset.fallbackApplied = "1";
+                    e.currentTarget.src = fallbackImg;
+                  }}
+                  className="w-full h-[280px] object-cover object-top rounded mb-3 bg-[#1b1b1b]"
+                  alt={member.name || "Team Member"}
+                />
+                <div className="bg-gradient-to-t from-[#232324] to-[#1b1b1b] rounded-[1.5rem] p-2">
+                  <h6 className="mb-0 text-white font-semibold">{member.name}</h6>
+                  <small className="text-white">{member.designation || member.role}</small>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

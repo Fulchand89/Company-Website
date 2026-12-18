@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "@/components/SiteImage";
 import {
@@ -21,7 +21,7 @@ import {
 const warmedAdminRoutes = new Set();
 
 function warmAdminRoute(href) {
-  if (process.env.NODE_ENV !== "development" || warmedAdminRoutes.has(href)) return;
+  if (process.env.NODE_ENV !== "development" || navigator.connection?.saveData || warmedAdminRoutes.has(href)) return;
   warmedAdminRoutes.add(href);
   fetch(href, { method: "HEAD", cache: "no-store", priority: "low" }).catch(() => {
     warmedAdminRoutes.delete(href);
@@ -82,6 +82,7 @@ export default function Sidebar() {
               href={item.href}
               onMouseEnter={() => warmAdminRoute(item.href)}
               onFocus={() => warmAdminRoute(item.href)}
+              onTouchStart={() => warmAdminRoute(item.href)}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition ${isActive
                 ? "bg-red-600 text-white shadow-lg shadow-red-900/10 font-semibold"
                 : "text-gray-400 hover:text-white hover:bg-zinc-800/40"

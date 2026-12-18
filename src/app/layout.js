@@ -1,5 +1,4 @@
 import "./globals.css";
-import RootLayoutClient from "@/components/RootLayoutClient";
 import { imageBackground, imageUrl } from "@/lib/image-url";
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
@@ -98,7 +97,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-        <RootLayoutClient>{children}</RootLayoutClient>
+        {children}
       </body>
     </html>
   );

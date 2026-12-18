@@ -99,7 +99,7 @@ export default function IndustryDetailPage({
       {/* ══════════════ HERO ══════════════ */}
       <section
         className="relative min-h-[520px] flex items-center bg-cover bg-center bg-no-repeat text-white pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 lg:px-10"
-        style={{ backgroundImage: imageBackground("/assets/images/about/aboutbg.png") }}
+        style={{ backgroundImage: imageBackground("/assets/images/about/aboutbg.webp") }}
       >
         <div className="absolute inset-0 bg-black/65" />
 
