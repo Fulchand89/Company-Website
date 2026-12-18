@@ -1,5 +1,5 @@
 -- Migration: 012_create_team_members_and_teams
--- Description: Create team_members table and a compatible teams view/table to prevent Vercel errors
+-- Description: Create team_members table (application queries team_members directly; teams view omitted to avoid DEFINER import errors)
 
 -- UP
 -- 1. Create team_members table
@@ -20,8 +20,9 @@ CREATE TABLE IF NOT EXISTS team_members (
   INDEX idx_team_created_at (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 2. Create teams view to redirect queries looking for 'teams' table to 'team_members'
-CREATE OR REPLACE VIEW teams AS SELECT * FROM team_members;
+-- Note: The legacy `teams` VIEW was removed because MySQL attaches a DEFINER to views,
+-- causing `#1227 - Access denied; you need SET USER privilege(s)` when importing dumps
+-- on shared hosting servers. All app queries use `team_members` directly.
 
 -- Seed default team members if empty
 INSERT INTO team_members (name, designation, img, bio, social_links, display_order, featured, status) VALUES 
@@ -36,5 +37,4 @@ INSERT INTO team_members (name, designation, img, bio, social_links, display_ord
 ON DUPLICATE KEY UPDATE id=id;
 
 -- DOWN
--- DROP VIEW IF EXISTS teams;
 -- DROP TABLE IF EXISTS team_members;

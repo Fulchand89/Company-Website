@@ -111,13 +111,18 @@ export default function Footer() {
             <ul className="list-none m-0 p-0 space-y-2 text-sm">
               <li className="mb-2 flex items-start">
                 <Image src="/assets/images/icon/location.png" alt="" width={20} height={20} className="mr-2 mt-1" />
-                <span>Plot No. 367 PU4 Scheme No. 54, Behind C21 Mall Indore - 452010 (M.P.)</span>
+                <span>Vijay Nagar Main Road, 410, Shagun Tower, Indore, Madhya Pradesh 452010
+
+                </span>
               </li>
               <li className="mb-2 flex items-center">
-                <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> info@crazydigitalworlds.com
+                <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> hr@guptatechweb.com
               </li>
               <li className="mb-2 flex items-center">
-                <Image src="/assets/images/icon/call.png" alt="" width={20} height={20} className="mr-2" /> +91 9039 502 924
+                <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> info@guptatechweb.com
+              </li>
+              <li className="mb-2 flex items-center">
+                <Image src="/assets/images/icon/call.png" alt="" width={20} height={20} className="mr-2" /> +91 7400554294
               </li>
             </ul>
           </div>

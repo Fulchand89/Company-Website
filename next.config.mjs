@@ -87,6 +87,8 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react", "swiper"],
     // Disable persistent dev disk cache to avoid multi-second compaction stalls on slow drives.
     turbopackFileSystemCacheForDev: false,
+    // Keep Turbopack loaders in worker threads if Turbopack is invoked in restricted containers.
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
 
   // ── Cache headers for production CDN layer ─────────────────────────────
