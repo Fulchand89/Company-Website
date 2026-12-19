@@ -3,43 +3,8 @@
 import { imageBackground } from "@/lib/image-url";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
-import { useState } from "react";
-
-/* ─────────────────────────────────────────────
-   FAQ Accordion Item
-───────────────────────────────────────────── */
-function FaqItem({ faq }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="mb-3 rounded-2xl overflow-hidden bg-gray-50 border border-gray-200/80 hover:border-gray-300 transition-all shadow-sm">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-100/70 transition"
-      >
-        <span>{faq.q}</span>
-        <span className="ml-4 flex-shrink-0 w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center transition-transform duration-300">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={`w-4 h-4 text-gray-700 transition-transform duration-300 ${open ? "-rotate-180" : "rotate-0"}`}
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </span>
-      </button>
-      {open && (
-        <div className="px-6 pb-5 pt-2 text-gray-600 leading-7 text-sm border-t border-gray-100 bg-white">
-          {faq.a}
-        </div>
-      )}
-    </div>
-  );
-}
+import FaqSection from "@/components/FaqSection";
+import { IndustrySolutionBadge } from "@/components/IndustryIcons";
 
 /* ─────────────────────────────────────────────
    Default FAQs (shared across all industry pages)
@@ -85,7 +50,7 @@ export default function IndustryDetailPage({
   breadcrumb,
   breadcrumbHref = "/industry",
   description,
-  heroImage = "/assets/images/industry/restaurant.png",
+  heroImage = "/assets/images/industry/restaurant-hero.webp",
   solutionTitle,
   solutionDesc = "We combine strategy, technology, and innovation to deliver scalable solutions. By leveraging industry-leading platforms and modern development practices.",
   solutions = [],
@@ -140,13 +105,13 @@ export default function IndustryDetailPage({
 
             {/* Image */}
             <div className="flex justify-center lg:justify-end">
-              <div className="rounded-2xl overflow-hidden shadow-2xl">
+              <div className="w-full max-w-[560px] rounded-2xl overflow-hidden border border-white/10 bg-[#0d111a] shadow-2xl">
                 <Image
                   src={heroImage}
                   alt={title}
-                  width={560}
-                  height={400}
-                  className="w-full h-auto object-cover rounded-2xl"
+                  width={1280}
+                  height={800}
+                  className="w-full aspect-[16/10] h-auto object-cover"
                   priority
                 />
               </div>
@@ -181,16 +146,10 @@ export default function IndustryDetailPage({
             {solutions.map((item, i) => (
               <div
                 key={i}
-                className="p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition flex flex-col gap-3"
+                className="p-5 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-md hover:border-gray-200 transition flex flex-col gap-3"
               >
-                <div className="flex items-center gap-3">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={36}
-                    height={36}
-                    className="object-contain flex-shrink-0"
-                  />
+                <div className="flex items-center gap-3.5">
+                  <IndustrySolutionBadge title={item.title} index={i} />
                   <h5 className="font-semibold text-[#b30d29] text-base leading-snug">
                     {item.title}
                   </h5>
@@ -204,43 +163,14 @@ export default function IndustryDetailPage({
       </section>
 
       {/* ══════════════ FAQ ══════════════ */}
-      <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">
-        <div className="max-w-7xl mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-
-            {/* Left */}
-            <div className="lg:col-span-1">
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">FAQ's</h2>
-              <h3 className="text-2xl font-bold text-[#b30d29] mb-3">
-                Have questions ?
-              </h3>
-              <p className="font-semibold text-gray-700 mb-3">
-                We got answers.
-              </p>
-              <p className="text-gray-600 leading-7 mb-6 text-sm">
-                {faqDesc ?? `Gupta Tech Web specializes in building secure, scalable, and performance-driven ${title} solutions designed to accelerate your business growth.`}
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center border border-gray-300 text-gray-800 hover:border-[#b30d29] hover:text-[#b30d29] hover:bg-gray-50 transition px-6 py-3 rounded-xl font-semibold text-sm"
-              >
-                Contact Us →
-              </Link>
-            </div>
-
-            {/* Right — Accordion */}
-            <div className="lg:col-span-2">
-              <h5 className="text-[#b30d29] font-semibold mb-4 text-base">
-                Outsourcing and Resource Supply
-              </h5>
-              {faqList.map((faq, i) => (
-                <FaqItem key={i} faq={faq} />
-              ))}
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        faqs={faqList}
+        subtitle="Outsourcing and Resource Supply"
+        description={
+          faqDesc ??
+          `Gupta Tech Web specializes in building secure, scalable, and performance-driven ${title} solutions designed to accelerate your business growth.`
+        }
+      />
     </>
   );
 }

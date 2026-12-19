@@ -99,7 +99,7 @@ export default function RealEstatePage() {
       title="Real Estate"
       breadcrumb="Real Estate"
       description="We design and develop powerful, scalable real estate platforms that simplify property buying, selling, and management. From property listing portals to AI-powered price estimations — we deliver end-to-end real estate technology solutions tailored to your business needs."
-      heroImage="/assets/images/industry/I04.png"
+      heroImage="/assets/images/industry/realestate-hero.webp"
       solutionTitle="Real Estate"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable real estate solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

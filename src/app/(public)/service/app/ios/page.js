@@ -153,7 +153,7 @@ export default function IosDevelopmentPage() {
       heroTitleSuffix="in India"
       heroDesc1="Turn Your Idea into a Powerful iPhone App. Gupta Tech Web builds high-performance iPhone and iPad applications designed for the evolving Apple ecosystem, integrating AI-driven features that enhance automation, personalization, and user engagement."
       heroDesc2="With 35+ billion iOS app downloads every year, the Apple platform offers massive opportunities. Our team transforms your idea into a reliable iOS application—from concept and design to development and App Store launch."
-      heroImage="/assets/images/service/uiux-responsive-devices.png"
+      heroImage="/assets/images/service/app/ios-hero.webp"
       aboutTitlePrefix="What is an "
       aboutTitleColored="iOS App"
       aboutTitleSuffix="?"

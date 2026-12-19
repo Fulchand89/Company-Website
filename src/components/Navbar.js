@@ -1,8 +1,8 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "@/components/IntentLink";
-import Image from "@/components/SiteImage";
 import BrandLogo from "@/components/BrandLogo";
+import { IndustryIconBadge } from "@/components/IndustryIcons";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,16 +37,16 @@ export default function Navbar() {
 
   /* ── Industries data ── */
   const industries = [
-    { name: "Healthcare", img: "img1.png", href: "/industry/healthcare", desc: "Digital health platforms and patient portal solutions." },
-    { name: "Food & Restaurant", img: "img2.png", href: "/industry/restaurant", desc: "Online food ordering and restaurant POS applications." },
-    { name: "Travel", img: "img3.png", href: "/industry/travel", desc: "Travel booking engines and itinerary management systems." },
-    { name: "Real Estate", img: "img4.png", href: "/industry/realestate", desc: "Property listing portals and real estate CRM tools." },
-    { name: "Supply Chain", img: "img5.png", href: "/industry/supply-chain", desc: "Logistics tracking and inventory management systems." },
-    { name: "Social Media Platform", img: "img6.png", href: "/industry/social-media-platform", desc: "Interactive community and social network applications." },
-    { name: "Fintech Applications", img: "img7.png", href: "/industry/fintech-application", desc: "Secure digital banking and payment processing apps." },
-    { name: "E-Commerce Solutions", img: "img8.png", href: "/industry/e-commerce", desc: "Scalable online storefronts and shopping portals." },
-    { name: "Retails", img: "img9.png", href: "/industry/retail", desc: "Retail POS and omnichannel management software." },
-    { name: "Tutors", img: "img10.png", href: "/industry/tutor", desc: "E-learning platforms and online tutoring portals." },
+    { name: "Healthcare", slug: "healthcare", href: "/industry/healthcare", desc: "Digital health platforms and patient portal solutions." },
+    { name: "Food & Restaurant", slug: "restaurant", href: "/industry/restaurant", desc: "Online food ordering and restaurant POS applications." },
+    { name: "Travel", slug: "travel", href: "/industry/travel", desc: "Travel booking engines and itinerary management systems." },
+    { name: "Real Estate", slug: "realestate", href: "/industry/realestate", desc: "Property listing portals and real estate CRM tools." },
+    { name: "Supply Chain", slug: "supply-chain", href: "/industry/supply-chain", desc: "Logistics tracking and inventory management systems." },
+    { name: "Social Media Platform", slug: "social-media-platform", href: "/industry/social-media-platform", desc: "Interactive community and social network applications." },
+    { name: "Fintech Applications", slug: "fintech-application", href: "/industry/fintech-application", desc: "Secure digital banking and payment processing apps." },
+    { name: "E-Commerce Solutions", slug: "e-commerce", href: "/industry/e-commerce", desc: "Scalable online storefronts and shopping portals." },
+    { name: "Retails", slug: "retail", href: "/industry/retail", desc: "Retail POS and omnichannel management software." },
+    { name: "Tutors", slug: "tutor", href: "/industry/tutor", desc: "E-learning platforms and online tutoring portals." },
   ];
 
   return (
@@ -274,20 +274,14 @@ export default function Navbar() {
                   {/* Responsive grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 2xl:gap-8 max-w-7xl mx-auto px-4 lg:px-6 xl:px-12 2xl:px-16">
                     {industries.map((item) => (
-                      <Link key={item.name} href={item.href} className="no-underline" onClick={closeAll}>
+                      <Link key={item.name} href={item.href} className="group no-underline" onClick={closeAll}>
                         <div className="min-h-[99px] h-auto rounded-md border border-white/5 bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 hover:-translate-y-1 flex flex-col justify-between">
                           <div>
-                            <div className="mb-1 flex items-center gap-2">
-                              <Image
-                                src={`/assets/images/topbar/${item.img}`}
-                                alt={item.name}
-                                width={28}
-                                height={28}
-                                className="object-contain shrink-0"
-                              />
+                            <div className="mb-2 flex items-center gap-3">
+                              <IndustryIconBadge slug={item.slug} size="md" />
                               <span className="text-sm xl:text-base font-bold leading-5 text-white">{item.name}</span>
                             </div>
-                            <p className="text-xs leading-5 text-white">
+                            <p className="text-xs leading-5 text-gray-300">
                               {item.desc}
                             </p>
                           </div>

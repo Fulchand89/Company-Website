@@ -99,7 +99,7 @@ export default function HealthcarePage() {
       title="Healthcare"
       breadcrumb="Healthcare"
       description="We design and develop secure, scalable, and HIPAA-compliant healthcare solutions that transform patient care, streamline hospital operations, and digitize medical services. From telemedicine platforms to AI diagnostics — we deliver end-to-end healthcare technology tailored to your needs."
-      heroImage="/assets/images/industry/I01.png"
+      heroImage="/assets/images/industry/healthcare-hero.webp"
       solutionTitle="Healthcare"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable healthcare solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

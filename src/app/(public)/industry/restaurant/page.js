@@ -99,7 +99,7 @@ export default function RestaurantPage() {
       title="Food & Restaurant"
       breadcrumb="Food & Restaurant"
       description="We design and develop powerful digital solutions for restaurants, food delivery platforms, and cloud kitchens. From online ordering systems to smart POS and AI-powered menu recommendations — we deliver end-to-end restaurant technology tailored to your business."
-      heroImage="/assets/images/industry/I08.png"
+      heroImage="/assets/images/industry/restaurant-hero.webp"
       solutionTitle="Restaurant"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable restaurant solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

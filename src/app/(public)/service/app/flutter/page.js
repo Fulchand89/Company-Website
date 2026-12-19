@@ -150,7 +150,7 @@ export default function FlutterDevelopmentPage() {
       heroTitleSuffix="India"
       heroDesc1="Build powerful mobile applications with a trusted Flutter app development company in India. Gupta Tech Web delivers high-performance apps for Android and iOS using a single codebase, ensuring faster deployment, consistent UI, and reliable functionality."
       heroDesc2="From concept to launch, we help businesses create mobile experiences that users value and return to."
-      heroImage="/assets/images/service/app/mobile-showcase-hero.png"
+      heroImage="/assets/images/service/app/flutter-hero.webp"
       aboutTitlePrefix="Flutter App Development for "
       aboutTitleColored="High-Performance"
       aboutTitleSuffix="Mobile Applications"

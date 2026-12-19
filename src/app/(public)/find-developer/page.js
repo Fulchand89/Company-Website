@@ -3,6 +3,8 @@
 import { imageBackground } from "@/lib/image-url";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
+import ServiceTechStack from "@/components/ServiceTechStack";
+import { ClipboardList, Rocket, Search, UserCheck, X } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
 // ─── Static Data ──────────────────────────────────────────────────────────────
 
@@ -32,23 +34,42 @@ const howItWorks = [
     num: "01",
     title: "Share Your Requirements",
     desc: "Tell us about your project, the tech stack you need, and the type of developer you're looking for. We'll match your needs with precision.",
-    icon: "📋",
+    icon: ClipboardList,
   },
   {
     num: "02",
     title: "Get Matched with Experts",
     desc: "Our team curates a shortlist of top-tier, pre-vetted developers tailored to your specific technical and business requirements.",
-    icon: "🎯",
+    icon: UserCheck,
   },
   {
     num: "03",
     title: "Start Building Together",
     desc: "Onboard your developer seamlessly and start building immediately. We ensure smooth integration with your existing team and workflow.",
-    icon: "🚀",
+    icon: Rocket,
   },
 ];
 
-const techLogos = [1, 2, 3, 4, 5, 6, 7, 8];
+const developerTechItems = [
+  "react",
+  "nextjs",
+  "nodejs",
+  "python",
+  "flutter",
+  "react-native",
+  "vue",
+  "angular",
+  "laravel",
+  "php",
+  "dotnet",
+  "java",
+  "ios",
+  "android",
+  "wordpress",
+  "shopify",
+  "mongodb",
+  "typescript",
+];
 
 // ─── Page Component ───────────────────────────────────────────────────────────
 
@@ -107,44 +128,38 @@ export default function FindDeveloperPage() {
             below to find the perfect match for your project needs.
           </p>
 
-          {/* Search Bar */}
-          <div className="relative mb-6">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name, role, or skill..."
-              className="w-full border border-white/10 bg-[#111] text-white rounded-xl px-5 py-3.5 pl-12 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#B30D29]/40 focus:border-[#B30D29] text-base transition"
-            />
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-xl">
-              🔍
-            </span>
-          </div>
-
-          {/* Filter Row */}
-          <div className="flex flex-col md:flex-row gap-4 items-start md:items-center mb-4">
-            {/* Tech Pills */}
-            <div className="flex flex-wrap gap-2 flex-1">
-              {technologies.map((tech) => (
+          {/* Search Bar + Experience Level Row */}
+          <div className="flex flex-col sm:flex-row gap-3 mb-5">
+            <div className="relative flex-1">
+              <Search
+                className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name, role, or skill..."
+                aria-label="Search developers by name, role, or skill"
+                className="w-full h-[50px] border border-white/15 bg-[#111] text-white rounded-xl pl-12 pr-10 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#B30D29]/40 focus:border-[#B30D29] text-sm sm:text-base transition"
+              />
+              {search && (
                 <button
-                  key={tech}
-                  onClick={() => setSelectedTech(tech)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border cursor-pointer whitespace-nowrap ${
-                    selectedTech === tech
-                      ? "bg-[#B30D29] text-white border-[#B30D29] shadow-lg shadow-[#B30D29]/20"
-                      : "bg-transparent text-gray-300 border-white/15 hover:border-[#B30D29] hover:text-[#B30D29]"
-                  }`}
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1 rounded-md transition cursor-pointer bg-transparent border-0"
                 >
-                  {tech}
+                  <X className="w-4 h-4" />
                 </button>
-              ))}
+              )}
             </div>
 
-            {/* Experience Dropdown */}
             <select
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value)}
-              className="border border-white/10 bg-[#111] text-white rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#B30D29]/40 focus:border-[#B30D29] cursor-pointer min-w-[180px] transition"
+              aria-label="Experience level"
+              className="h-[50px] sm:w-[220px] shrink-0 border border-white/15 bg-[#111] text-white rounded-xl px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#B30D29]/40 focus:border-[#B30D29] cursor-pointer transition"
             >
               {experienceLevels.map((level) => (
                 <option key={level} value={level}>
@@ -154,14 +169,47 @@ export default function FindDeveloperPage() {
             </select>
           </div>
 
+          {/* Tech Filter Pills */}
+          <div className="flex flex-wrap gap-2 mb-6">
+            {technologies.map((tech) => (
+              <button
+                key={tech}
+                type="button"
+                onClick={() => setSelectedTech(tech)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border cursor-pointer whitespace-nowrap ${
+                  selectedTech === tech
+                    ? "bg-[#B30D29] text-white border-[#B30D29] shadow-lg shadow-[#B30D29]/20"
+                    : "bg-[#111]/60 text-gray-300 border-white/15 hover:border-[#B30D29] hover:text-white"
+                }`}
+              >
+                {tech}
+              </button>
+            ))}
+          </div>
+
           {/* Results Count */}
-          <p className="text-sm text-gray-500 mb-8">
-            Showing{" "}
-            <span className="font-bold text-white">
-              {filteredDevelopers.length}
-            </span>{" "}
-            developer{filteredDevelopers.length !== 1 ? "s" : ""}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
+            <p className="text-sm text-gray-400">
+              Showing{" "}
+              <span className="font-bold text-white">
+                {filteredDevelopers.length}
+              </span>{" "}
+              developer{filteredDevelopers.length !== 1 ? "s" : ""}
+            </p>
+            {(search || selectedTech !== "All" || selectedLevel !== "All Levels") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch("");
+                  setSelectedTech("All");
+                  setSelectedLevel("All Levels");
+                }}
+                className="text-xs font-semibold text-[#B30D29] hover:text-red-400 transition cursor-pointer bg-transparent border-0"
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
 
           {/* ══════════════ 3. DEVELOPER CARDS GRID ══════════════ */}
           {loading ? (
@@ -169,10 +217,10 @@ export default function FindDeveloperPage() {
               {[...Array(8)].map((_, i) => (
                 <div
                   key={i}
-                  className="bg-[#111] rounded-2xl border border-white/5 overflow-hidden animate-pulse"
+                  className="bg-[#111] rounded-2xl border border-white/5 overflow-hidden animate-pulse flex flex-col h-full"
                 >
-                  <div className="h-[220px] bg-[#222]" />
-                  <div className="p-5">
+                  <div className="h-[220px] bg-[#222] shrink-0" />
+                  <div className="p-5 flex flex-col flex-1">
                     <div className="h-5 bg-[#333] rounded w-3/4 mb-2" />
                     <div className="h-4 bg-[#B30D29]/50 rounded w-1/2 mb-2" />
                     <div className="h-3 bg-[#222] rounded w-1/3 mb-4" />
@@ -180,7 +228,7 @@ export default function FindDeveloperPage() {
                       <div className="h-6 bg-[#333] rounded w-16" />
                       <div className="h-6 bg-[#333] rounded w-20" />
                     </div>
-                    <div className="h-10 bg-[#333] rounded w-full" />
+                    <div className="mt-auto h-10 bg-[#333] rounded-lg w-full" />
                   </div>
                 </div>
               ))}
@@ -209,7 +257,7 @@ export default function FindDeveloperPage() {
               {filteredDevelopers.map((dev) => (
                 <div
                   key={dev.id}
-                  className="group relative bg-[#111] rounded-2xl border border-white/5 hover:border-[#B30D29]/30 hover:-translate-y-1 transition-all duration-300 overflow-hidden hover:shadow-[0_12px_40px_rgba(179,13,41,0.1)]"
+                  className="group relative bg-[#111] rounded-2xl border border-white/10 hover:border-[#B30D29]/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden hover:shadow-[0_12px_40px_rgba(179,13,41,0.12)] flex flex-col h-full"
                 >
                   {/* Availability Badge */}
                   <div className="absolute top-4 right-4 z-10">
@@ -232,7 +280,7 @@ export default function FindDeveloperPage() {
                   </div>
 
                   {/* Developer Image */}
-                  <div className="relative h-[220px] bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] overflow-hidden">
+                  <div className="relative h-[220px] shrink-0 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] overflow-hidden">
                     <Image
                       src={dev.img}
                       alt={dev.name}
@@ -243,23 +291,23 @@ export default function FindDeveloperPage() {
                   </div>
 
                   {/* Card Content */}
-                  <div className="p-5">
+                  <div className="p-5 flex flex-col flex-1">
                     <h3 className="text-lg font-bold text-white mb-1">
                       {dev.name}
                     </h3>
                     <p className="text-sm text-[#B30D29] font-semibold mb-1">
                       {dev.role}
                     </p>
-                    <p className="text-xs text-gray-500 mb-3">
+                    <p className="text-xs text-gray-400 mb-3">
                       {dev.experience}
                     </p>
 
                     {/* Skills Tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-5">
+                    <div className="flex flex-wrap gap-1.5 mb-6 content-start">
                       {dev.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="px-2.5 py-1 bg-white/5 text-gray-300 text-xs rounded-md font-medium border border-white/5"
+                          className="px-2.5 py-1 bg-white/5 text-gray-300 text-xs rounded-md font-medium border border-white/10"
                         >
                           {skill}
                         </span>
@@ -269,10 +317,10 @@ export default function FindDeveloperPage() {
                     {/* Hire Button */}
                     <Link
                       href={`/contact?developer=${encodeURIComponent(dev.name)}&role=${encodeURIComponent(dev.role)}&service=${encodeURIComponent(dev.role)}`}
-                      className={`w-full inline-flex items-center justify-center py-2.5 rounded-lg font-semibold text-sm no-underline transition-all duration-300 ${
+                      className={`mt-auto w-full inline-flex items-center justify-center py-2.5 rounded-lg font-semibold text-sm no-underline transition-all duration-300 ${
                         dev.available
                           ? "bg-[#B30D29] text-white hover:bg-[#9a0b23] shadow-md hover:shadow-lg hover:shadow-[#B30D29]/25"
-                          : "bg-white/5 text-gray-600 cursor-not-allowed pointer-events-none border border-white/5"
+                          : "bg-white/[0.04] text-gray-400 cursor-not-allowed pointer-events-none border border-white/10"
                       }`}
                     >
                       {dev.available ? "Hire Now →" : "Currently Unavailable"}
@@ -299,71 +347,56 @@ export default function FindDeveloperPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {howItWorks.map((step, i) => (
-              <div
-                key={i}
-                className="group relative bg-[#111] border border-white/5 rounded-2xl p-8 text-center hover:border-[#B30D29]/30 hover:-translate-y-1 transition-all duration-300"
-              >
-                {/* Step Number */}
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#B30D29] flex items-center justify-center text-white font-bold text-sm shadow-[0_0_20px_rgba(179,13,41,0.4)]">
-                  {step.num}
+            {howItWorks.map((step, i) => {
+              const StepIcon = step.icon;
+              return (
+                <div
+                  key={i}
+                  className="group relative bg-[#111] border border-white/5 rounded-2xl p-8 text-center hover:border-[#B30D29]/30 hover:-translate-y-1 transition-all duration-300"
+                >
+                  {/* Step Number */}
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#B30D29] flex items-center justify-center text-white font-bold text-sm shadow-[0_0_20px_rgba(179,13,41,0.4)]">
+                    {step.num}
+                  </div>
+
+                  {/* Icon */}
+                  <div className="w-14 h-14 rounded-2xl bg-[#B30D29]/10 border border-[#B30D29]/25 flex items-center justify-center mx-auto mb-5 mt-2">
+                    <StepIcon className="w-7 h-7 text-[#B30D29]" aria-hidden="true" />
+                  </div>
+
+                  <h3 className="text-xl font-bold text-white mb-3">
+                    {step.title}
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
-
-                {/* Icon */}
-                <div className="text-4xl mb-5 mt-2">{step.icon}</div>
-
-                <h3 className="text-xl font-bold text-white mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ══════════════ 5. TECH STACK WE COVER ══════════════ */}
-      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-black text-white border-t border-white/5">
-        <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Technologies We <span className="text-[#B30D29]">Cover</span>
-          </h2>
-          <p className="text-gray-400 max-w-3xl mx-auto text-base leading-relaxed mb-12">
-            Our developers are proficient in a wide range of modern technologies
-            and frameworks, ensuring we can meet any technical requirement.
-          </p>
-
-          <div className="grid grid-cols-4 sm:grid-cols-8 gap-4 max-w-4xl mx-auto">
-            {techLogos.map((num, i) => (
-              <div
-                key={i}
-                className="bg-[#111] border border-white/5 rounded-2xl p-4 aspect-square flex items-center justify-center hover:border-white/20 hover:scale-105 transition-all duration-300"
-              >
-                <Image
-                  src={`/assets/images/icon/tech${num}.png`}
-                  alt={`Technology ${num}`}
-                  width={44}
-                  height={44}
-                  className="object-contain max-h-10 w-auto"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceTechStack
+        titlePrefix="Technologies We"
+        titleColored="Cover"
+        titleSuffix=""
+        subtitle="Our developers are proficient in a wide range of modern technologies and frameworks, ensuring we can meet any technical requirement."
+        items={developerTechItems}
+        sectionClassName="py-16 lg:py-20 px-6 lg:px-10 bg-black text-white border-t border-white/5"
+      />
 
       {/* ══════════════ 6. CTA BANNER ══════════════ */}
       <section
-        className="relative w-full flex items-center bg-cover bg-center bg-no-repeat py-16 lg:py-20 px-6 lg:px-10 overflow-hidden"
+        className="relative w-full bg-cover bg-center bg-no-repeat py-12 lg:py-16 px-6 lg:px-10 overflow-hidden"
         style={{
-          backgroundImage: imageBackground("/assets/images/hero/bottom.png"),
+          backgroundImage: imageBackground("/assets/images/hero/bottom-img.png"),
         }}
       >
         <div className="max-w-7xl mx-auto w-full">
-          <div className="flex flex-wrap items-center">
-            <div className="w-full text-white">
+          <div className="rounded-2xl border border-white/20 bg-white/[0.06] backdrop-blur-md px-8 sm:px-12 lg:px-16 py-10 sm:py-14 shadow-2xl">
+            <div className="max-w-xl text-white">
               <h2 className="font-bold text-2xl lg:text-4xl leading-tight mb-4">
                 Ready to Build Your
                 <br />

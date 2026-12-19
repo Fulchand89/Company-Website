@@ -151,7 +151,7 @@ export default function AndroidDevelopmentPage() {
       heroTitleSuffix="in India"
       heroDesc1="Got an app idea for your business? At Gupta Tech Web, we develop smart Android applications that help businesses connect with customers and simplify services."
       heroDesc2="By integrating AI-powered capabilities and modern development practices, we create reliable mobile apps designed to deliver smooth performance and meaningful user experiences across Android devices."
-      heroImage="/assets/images/service/app/mobile-showcase-hero.png"
+      heroImage="/assets/images/service/app/android-hero.webp"
       aboutTitlePrefix="What is "
       aboutTitleColored="Android App Development"
       aboutTitleSuffix="?"

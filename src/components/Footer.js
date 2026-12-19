@@ -16,63 +16,6 @@ export default function Footer() {
             <p className="text-sm text-slate-300">
               Gupta Tech Web is a premier IT solutions provider, delivering cutting-edge software development, UI/UX design, and digital marketing to empower your business.
             </p>
-            <div className="flex items-center mt-2">
-              <a
-                href="https://www.facebook.com/people/Guptatechweb/61570538930157/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white"
-              >
-                <Image
-                  src="/assets/images/icon/facebook.png"
-                  alt="Facebook"
-                  width={60}
-                  height={60}
-                />
-              </a>
-
-              <a
-                href="https://www.instagram.com/gupta.tech.web/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white"
-              >
-                <Image
-                  src="/assets/images/icon/instagram.png"
-                  alt="Instagram"
-                  width={60}
-                  height={60}
-                />
-              </a>
-
-              <a
-                href="https://x.com/GuptaWeb66733"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white"
-              >
-                <Image
-                  src="/assets/images/icon/twitter.png"
-                  alt="X (Twitter)"
-                  width={60}
-                  height={60}
-                />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/company/gupta-tech-web"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white"
-              >
-                <Image
-                  src="/assets/images/icon/linkdin.png"
-                  alt="LinkedIn"
-                  width={60}
-                  height={60}
-                />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -111,8 +54,7 @@ export default function Footer() {
             <ul className="list-none m-0 p-0 space-y-2 text-sm">
               <li className="mb-2 flex items-start">
                 <Image src="/assets/images/icon/location.png" alt="" width={20} height={20} className="mr-2 mt-1" />
-                <span>Vijay Nagar Main Road, 410, Shagun Tower, Indore, Madhya Pradesh 452010
-
+                <span>Apna Sweet Building, Shagun Tower, 410, Vijay Nagar, Indore, Madhya Pradesh 452010
                 </span>
               </li>
               <li className="mb-2 flex items-center">
@@ -122,9 +64,66 @@ export default function Footer() {
                 <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> sales@guptatechweb.com
               </li>
               <li className="mb-2 flex items-center">
-                <Image src="/assets/images/icon/call.png" alt="" width={20} height={20} className="mr-2" /> +91 7400554294
+                <Image src="/assets/images/icon/call.png" alt="" width={20} height={20} className="mr-2" /> +91 7400787525
               </li>
             </ul>
+            <div className="flex items-center mt-3 -ml-2">
+              <a
+                href="https://www.facebook.com/people/Guptatechweb/61570538930157/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:opacity-85 transition-opacity"
+              >
+                <Image
+                  src="/assets/images/icon/facebook.png"
+                  alt="Facebook"
+                  width={60}
+                  height={60}
+                />
+              </a>
+
+              <a
+                href="https://www.instagram.com/gupta.tech.web/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:opacity-85 transition-opacity"
+              >
+                <Image
+                  src="/assets/images/icon/instagram.png"
+                  alt="Instagram"
+                  width={60}
+                  height={60}
+                />
+              </a>
+
+              <a
+                href="https://x.com/GuptaWeb66733"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:opacity-85 transition-opacity"
+              >
+                <Image
+                  src="/assets/images/icon/twitter.png"
+                  alt="X (Twitter)"
+                  width={60}
+                  height={60}
+                />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/company/gupta-tech-web"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:opacity-85 transition-opacity"
+              >
+                <Image
+                  src="/assets/images/icon/linkdin.png"
+                  alt="LinkedIn"
+                  width={60}
+                  height={60}
+                />
+              </a>
+            </div>
           </div>
         </div>
 

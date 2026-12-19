@@ -99,7 +99,7 @@ export default function SocialMediaPlatformPage() {
       title="Social Media Platform"
       breadcrumb="Social Media Platform"
       description="We design and develop powerful, scalable social media platforms that connect communities, drive engagement, and grow your digital presence. From social networking apps to live streaming platforms — we deliver end-to-end social media solutions tailored to your vision."
-      heroImage="/assets/images/industry/I06.png"
+      heroImage="/assets/images/industry/social-media-hero.webp"
       solutionTitle="Social Media Platform"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable social media solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

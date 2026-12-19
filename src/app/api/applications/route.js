@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { applicationService } from "@/services/applicationService";
+import {
+  validateCombinedPhone,
+  validateEmailAddress,
+  validatePersonName,
+} from "@/lib/form-validation";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import crypto from "crypto";
@@ -95,24 +100,38 @@ export async function PATCH(request) {
 export async function POST(request) {
   try {
     const formData = await request.formData();
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const phone = formData.get("phone");
+    const nameRaw = formData.get("name");
+    const emailRaw = formData.get("email");
+    const phoneRaw = formData.get("phone");
+    const name = typeof nameRaw === "string" ? nameRaw.trim() : "";
+    const email = typeof emailRaw === "string" ? emailRaw.trim() : "";
+    const phone = typeof phoneRaw === "string" ? phoneRaw.trim() : "";
     
     // Default position to "General Application" if not provided or empty
     let position = formData.get("position");
     if (!position || position.toString().trim() === "") {
       position = "General Application";
+    } else {
+      position = position.toString().trim().slice(0, 120);
     }
 
     const resumeFile = formData.get("resume");
 
-    // 1. Validation: Required fields
+    // 1. Validation: Required fields & strict formats
     if (!name || !email || !phone || !position || !resumeFile) {
       return NextResponse.json(
         { error: "Missing required fields (name, email, phone, position, resume)" },
         { status: 400 }
       );
+    }
+
+    const validationError =
+      validatePersonName(name, "Full name", { required: true, minLength: 2, maxLength: 45 }) ||
+      validateEmailAddress(email) ||
+      validateCombinedPhone(phone, { required: true });
+
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
     }
 
     // 2. Validation: File instance verification

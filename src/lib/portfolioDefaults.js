@@ -239,11 +239,16 @@ export function getDefaultPublicProjectsResponse({ category = "all", page = 1, l
       limit,
       totalPages: Math.ceil(total / limit) || 1,
     },
-    categories: [
-      { name: "Website", slug: "website" },
-      { name: "Applications", slug: "applications" },
-      { name: "Digital Marketing", slug: "digitalmarketing" },
-    ],
+    categories: Array.from(
+      new Set(
+        published
+          .map((item) => String(item.category || "").trim())
+          .filter(Boolean)
+      )
+    ).map((cat) => ({
+      name: cat,
+      slug: cat.toLowerCase().replace(/[^a-z0-9]/g, ""),
+    })),
   };
 }
 

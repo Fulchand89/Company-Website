@@ -3,7 +3,7 @@
 import Image from "@/components/SiteImage";
 import Link from "next/link";
 import ServiceTechStack from "@/components/ServiceTechStack";
-import { useState } from "react";
+import FaqSection from "@/components/FaqSection";
 
 /* ─────────────────────────────────────────────
    How Responsive Design Works - 4 steps
@@ -88,42 +88,6 @@ const faqs = [
     a: "Yes. We run interactive Figma layouts on physical smartphones and tablet devices to test that button touch targets are easy to click and navigation is natural.",
   },
 ];
-
-/* ─────────────────────────────────────────────
-   FAQ Accordion Item
-   ───────────────────────────────────────────── */
-function FaqItem({ faq }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="mb-3 rounded-2xl overflow-hidden bg-gray-50 border border-gray-200/80 hover:border-gray-300 transition-all shadow-sm">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-100/70 transition"
-      >
-        <span className="text-sm sm:text-base">{faq.q}</span>
-        <span className="ml-4 flex-shrink-0 w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center transition-transform duration-300">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={`w-4 h-4 text-gray-700 transition-transform duration-300 ${open ? "-rotate-180" : "rotate-0"}`}
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </span>
-      </button>
-      {open && (
-        <div className="px-6 pb-5 pt-2 text-gray-600 leading-7 text-xs sm:text-sm border-t border-gray-100 bg-white">
-          {faq.a}
-        </div>
-      )}
-    </div>
-  );
-}
 
 /* ─────────────────────────────────────────────
    Page Component
@@ -300,39 +264,11 @@ export default function ResponsiveDesignPage() {
       />
 
       {/* ══════════════ 5. FAQ ══════════════ */}
-      <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-b border-gray-100">
-        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-          {/* Left Column */}
-          <div>
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-1">FAQ's</h2>
-            <h3 className="text-2xl font-bold text-[#b30d29] mb-3">
-              Have questions?
-            </h3>
-            <p className="font-semibold text-gray-700 mb-4 text-sm">
-              We got answers.
-            </p>
-            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-8">
-              Read how we define fluid breakpoints, optimize asset sizes, and check layouts across physical phone dimensions.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center text-xs font-semibold border border-gray-300 text-gray-800 hover:border-[#b30d29] hover:text-[#b30d29] hover:bg-gray-50 transition px-6 py-2.5 rounded-lg"
-            >
-              Contact Us →
-            </Link>
-          </div>
-
-          {/* Right Column Accordion */}
-          <div className="lg:col-span-2">
-            <h5 className="text-[#b30d29] font-semibold mb-6 text-sm">
-              Responsive Design Heuristics
-            </h5>
-            {faqs.map((faq, i) => (
-              <FaqItem key={i} faq={faq} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        faqs={faqs}
+        subtitle="Responsive Design Heuristics"
+        description="Read how we define fluid breakpoints, optimize asset sizes, and check layouts across physical phone dimensions."
+      />
 
       {/* ══════════════ 6. BANNER ══════════════ */}
       <section className="bg-white text-black py-16 lg:py-20 px-6 lg:px-10">
@@ -350,11 +286,11 @@ export default function ResponsiveDesignPage() {
           </div>
           <div className="w-full md:w-auto flex justify-center">
             <Image
-              src="/assets/images/service/uiux-responsive-devices.png"
+              src="/assets/images/service/web/web-features-light.jpg"
               alt="Responsive Design Across Breakpoints"
               width={480}
               height={300}
-              className="w-full max-w-md h-auto object-contain rounded-2xl shadow-lg"
+              className="w-full max-w-md h-auto object-cover rounded-2xl shadow-lg"
             />
           </div>
         </div>

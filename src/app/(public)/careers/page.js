@@ -5,6 +5,16 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Pagination from "@/components/Pagination";
 import { JobSkeleton } from "@/components/Skeleton";
+import PhoneCountryInput from "@/components/PhoneCountryInput";
+import {
+  DEFAULT_COUNTRY_CODE,
+  MAX_FULL_NAME_LENGTH,
+  formatPhoneWithCountryCode,
+  sanitizePersonName,
+  validateEmailAddress,
+  validatePersonName,
+  validatePhoneNumber,
+} from "@/lib/form-validation";
 import {
   Briefcase,
   Users,
@@ -116,49 +126,114 @@ export default function CareerPage() {
   const [appForm, setAppForm] = useState({
     name: "",
     email: "",
+    countryCode: DEFAULT_COUNTRY_CODE,
     phone: "",
     position: "",
     resume: null
   });
   const [appStatus, setAppStatus] = useState({ type: "", message: "" });
+  const [appFieldErrors, setAppFieldErrors] = useState({});
   const [appLoading, setAppLoading] = useState(false);
   const [allActiveJobs, setAllActiveJobs] = useState(null);
   const applicationJobs = allActiveJobs ?? jobs;
+
+  const validateModalField = (field, values) => {
+    switch (field) {
+      case "name":
+        return validatePersonName(values.name, "Full name", {
+          required: true,
+          minLength: 2,
+          maxLength: MAX_FULL_NAME_LENGTH,
+        });
+      case "email":
+        return validateEmailAddress(values.email);
+      case "phone":
+        return validatePhoneNumber(values.phone, values.countryCode, { required: true });
+      case "resume": {
+        if (!values.resume) return "Please upload your resume (PDF or DOCX, max 5MB).";
+        const fileName = values.resume.name.toLowerCase();
+        if (!fileName.endsWith(".pdf") && !fileName.endsWith(".docx")) {
+          return "Only PDF or DOCX files are allowed.";
+        }
+        if (values.resume.size > 5 * 1024 * 1024) {
+          return "Resume file size must be 5MB or less.";
+        }
+        return "";
+      }
+      default:
+        return "";
+    }
+  };
 
   const openApplyModal = (jobTitle = "") => {
     setAppForm({
       name: "",
       email: "",
+      countryCode: DEFAULT_COUNTRY_CODE,
       phone: "",
       position: jobTitle || "General Application",
       resume: null
     });
+    setAppFieldErrors({});
     setAppStatus({ type: "", message: "" });
     setShowApplyModal(true);
   };
 
   const handleAppChange = (e) => {
     const { name, value } = e.target;
-    setAppForm(prev => ({ ...prev, [name]: value }));
+    let nextValue = value;
+
+    if (name === "name") {
+      nextValue = sanitizePersonName(value, MAX_FULL_NAME_LENGTH);
+    } else if (name === "email") {
+      nextValue = value.replace(/\s/g, "");
+    }
+
+    setAppForm(prev => {
+      const updated = { ...prev, [name]: nextValue };
+      if (appFieldErrors[name]) {
+        setAppFieldErrors(errs => ({ ...errs, [name]: validateModalField(name, updated) }));
+      }
+      return updated;
+    });
+  };
+
+  const handleAppBlur = (field) => {
+    setAppFieldErrors(prev => ({ ...prev, [field]: validateModalField(field, appForm) }));
   };
 
   const handleFileChange = (e) => {
-    setAppForm(prev => ({ ...prev, resume: e.target.files[0] }));
+    const file = e.target.files?.[0] || null;
+    setAppForm(prev => {
+      const updated = { ...prev, resume: file };
+      setAppFieldErrors(errs => ({ ...errs, resume: validateModalField("resume", updated) }));
+      return updated;
+    });
   };
 
   const handleAppSubmit = async (e) => {
     e.preventDefault();
-    if (!appForm.name || !appForm.email || !appForm.phone || !appForm.position || !appForm.resume) {
-      setAppStatus({ type: "error", message: "All fields and a resume file are required." });
+    const errors = {
+      name: validateModalField("name", appForm),
+      email: validateModalField("email", appForm),
+      phone: validateModalField("phone", appForm),
+      resume: validateModalField("resume", appForm),
+    };
+    const cleanedErrors = Object.fromEntries(Object.entries(errors).filter(([, msg]) => msg));
+    setAppFieldErrors(cleanedErrors);
+
+    if (Object.keys(cleanedErrors).length > 0 || !appForm.position) {
+      setAppStatus({ type: "error", message: "Please fix the highlighted fields before submitting." });
       return;
     }
+
     setAppLoading(true);
     setAppStatus({ type: "", message: "" });
 
     const data = new FormData();
-    data.append("name", appForm.name);
-    data.append("email", appForm.email);
-    data.append("phone", appForm.phone);
+    data.append("name", appForm.name.trim());
+    data.append("email", appForm.email.trim());
+    data.append("phone", formatPhoneWithCountryCode(appForm.countryCode, appForm.phone));
     data.append("position", appForm.position);
     data.append("resume", appForm.resume);
 
@@ -170,9 +245,11 @@ export default function CareerPage() {
       const resData = await res.json();
       if (res.ok) {
         setAppStatus({ type: "success", message: "Application submitted successfully!" });
+        setAppFieldErrors({});
         setAppForm({
           name: "",
           email: "",
+          countryCode: DEFAULT_COUNTRY_CODE,
           phone: "",
           position: "",
           resume: null
@@ -534,7 +611,7 @@ export default function CareerPage() {
               )}
             </div>
 
-            <form onSubmit={handleAppSubmit} className="space-y-4">
+            <form onSubmit={handleAppSubmit} noValidate className="space-y-4">
               {appStatus.message && (
                 <div className={`p-4 rounded-xl text-sm font-semibold border ${appStatus.type === "success"
                   ? "bg-emerald-50 border-emerald-200 text-emerald-600"
@@ -553,10 +630,16 @@ export default function CareerPage() {
                   name="name"
                   value={appForm.name}
                   onChange={handleAppChange}
+                  onBlur={() => handleAppBlur("name")}
+                  maxLength={MAX_FULL_NAME_LENGTH}
                   placeholder="e.g. John Doe"
-                  className="w-full border border-gray-200 bg-[#fafbfd] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-500/20 transition"
+                  aria-invalid={Boolean(appFieldErrors.name)}
+                  className={`w-full border bg-[#fafbfd] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 transition ${
+                    appFieldErrors.name ? "border-red-500 focus:ring-red-500/20" : "border-gray-200 focus:ring-gray-500/20"
+                  }`}
                   required
                 />
+                {appFieldErrors.name && <p className="text-xs text-red-600 mt-1">{appFieldErrors.name}</p>}
               </div>
 
               <div>
@@ -568,23 +651,45 @@ export default function CareerPage() {
                   name="email"
                   value={appForm.email}
                   onChange={handleAppChange}
+                  onBlur={() => handleAppBlur("email")}
                   placeholder="e.g. john@example.com"
-                  className="w-full border border-gray-200 bg-[#fafbfd] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-500/20 transition"
+                  aria-invalid={Boolean(appFieldErrors.email)}
+                  className={`w-full border bg-[#fafbfd] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 transition ${
+                    appFieldErrors.email ? "border-red-500 focus:ring-red-500/20" : "border-gray-200 focus:ring-gray-500/20"
+                  }`}
                   required
                 />
+                {appFieldErrors.email && <p className="text-xs text-red-600 mt-1">{appFieldErrors.email}</p>}
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
                   Phone Number
                 </label>
-                <input
-                  type="text"
-                  name="phone"
-                  value={appForm.phone}
-                  onChange={handleAppChange}
-                  placeholder="e.g. +91 9876543210"
-                  className="w-full border border-gray-200 bg-[#fafbfd] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-500/20 transition"
+                <PhoneCountryInput
+                  variant="modal"
+                  countryCode={appForm.countryCode}
+                  phone={appForm.phone}
+                  onCountryCodeChange={(nextCode, nextDigits) => {
+                    setAppForm(prev => {
+                      const updated = { ...prev, countryCode: nextCode, phone: nextDigits };
+                      if (appFieldErrors.phone) {
+                        setAppFieldErrors(errs => ({ ...errs, phone: validateModalField("phone", updated) }));
+                      }
+                      return updated;
+                    });
+                  }}
+                  onPhoneChange={(digits) => {
+                    setAppForm(prev => {
+                      const updated = { ...prev, phone: digits };
+                      if (appFieldErrors.phone) {
+                        setAppFieldErrors(errs => ({ ...errs, phone: validateModalField("phone", updated) }));
+                      }
+                      return updated;
+                    });
+                  }}
+                  onBlur={() => handleAppBlur("phone")}
+                  error={appFieldErrors.phone}
                   required
                 />
               </div>
@@ -622,9 +727,12 @@ export default function CareerPage() {
                   type="file"
                   accept=".pdf,.docx"
                   onChange={handleFileChange}
-                  className="w-full border border-gray-200 bg-[#fafbfd] rounded-xl px-4 py-2 text-sm focus:outline-none transition"
+                  className={`w-full border bg-[#fafbfd] rounded-xl px-4 py-2 text-sm focus:outline-none transition ${
+                    appFieldErrors.resume ? "border-red-500" : "border-gray-200"
+                  }`}
                   required
                 />
+                {appFieldErrors.resume && <p className="text-xs text-red-600 mt-1">{appFieldErrors.resume}</p>}
               </div>
 
               <div className="flex gap-3 pt-4">

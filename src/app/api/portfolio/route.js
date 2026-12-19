@@ -15,7 +15,7 @@ export function clearPortfolioCache() {
 }
 
 function getPortfolioCacheKey(category, page, limit) {
-  return `${category}:${page}:${limit}`;
+  return `v2:${category}:${page}:${limit}`;
 }
 
 function getPortfolioCache(key) {
@@ -55,7 +55,7 @@ export async function GET(request) {
 
     const [result, categories] = await Promise.all([
       portfolioService.getPublicProjects({ category, page, limit }),
-      portfolioService.getCategories(),
+      portfolioService.getCategories({ activeOnly: true }),
     ]);
 
     const responsePayload = {

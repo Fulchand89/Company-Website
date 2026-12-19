@@ -110,7 +110,7 @@ export default function ReactNativeDevelopmentPage() {
       heroTitleSuffix=" Services"
       heroDesc1="Build native iOS and Android apps using React and JavaScript. React Native enables faster development with shared code, maintaining native-grade performance and custom UI controls."
       heroDesc2="Our experts craft highly reliable React Native apps that compile to native code, utilizing a single JavaScript codebase to hit both markets efficiently."
-      heroImage="/assets/images/service/uiux-app-showcase.png"
+      heroImage="/assets/images/service/app/react-native-hero.webp"
       aboutTitlePrefix="What is "
       aboutTitleColored="React Native"
       aboutTitleSuffix=" & Key Benefits"

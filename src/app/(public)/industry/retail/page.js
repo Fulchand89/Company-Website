@@ -99,7 +99,7 @@ export default function RetailPage() {
       title="Retails"
       breadcrumb="Retails"
       description="We design and develop powerful retail technology solutions that streamline store operations, boost sales, and enhance the customer shopping experience. From POS systems to omnichannel platforms — we deliver end-to-end retail solutions tailored to your business."
-      heroImage="/assets/images/industry/I03.png"
+      heroImage="/assets/images/industry/retail-hero.webp"
       solutionTitle="Retail"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable retail solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

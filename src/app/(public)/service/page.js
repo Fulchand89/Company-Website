@@ -4,7 +4,7 @@ import Image from "@/components/SiteImage";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import ServiceTechStack from "@/components/ServiceTechStack";
-import { useState } from "react";
+import FaqSection from "@/components/FaqSection";
 import {
   Smartphone,
   Globe,
@@ -296,29 +296,6 @@ const serviceFaqs = [
     a: "Yes. We frequently audit legacy PHP, WordPress, jQuery, Magento, or outdated mobile apps and execute phased migrations with zero data loss and SEO URL preservation.",
   },
 ];
-
-function ServiceFaqItem({ faq }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="mb-3 rounded-2xl overflow-hidden bg-gray-50 border border-gray-200/80 hover:border-gray-300 transition-all shadow-sm">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-100/70 transition"
-      >
-        <span>{faq.q}</span>
-        <span className="ml-4 flex-shrink-0 w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center">
-          <span className={`text-gray-700 text-xs transition-transform duration-300 ${open ? "rotate-180" : ""}`}>▼</span>
-        </span>
-      </button>
-      {open && (
-        <div className="px-6 pb-5 pt-2 text-gray-600 leading-7 text-sm border-t border-gray-100 bg-white">
-          {faq.a}
-        </div>
-      )}
-    </div>
-  );
-}
 
 /* ────────────────────────────────────────────────────────────
    Why Choose Us
@@ -781,35 +758,13 @@ export default function ServicesPage() {
         />
 
         {/* ================= SERVICE FAQS ================= */}
-        <section className="w-full py-16 lg:py-20 px-6 lg:px-10 bg-white text-gray-900 border-t border-gray-100">
-          <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                FAQ&apos;s
-              </h2>
-              <h3 className="text-2xl font-bold text-[#b30d29] mb-3">
-                Have questions?
-              </h3>
-              <p className="font-semibold text-gray-700 mb-3 text-sm">
-                We got answers.
-              </p>
-              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
-                Learn how Gupta Tech Web scopes architecture, protects IP under NDA, and supports long-term product growth.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center text-xs font-semibold border border-gray-300 text-gray-800 hover:border-[#b30d29] hover:text-[#b30d29] hover:bg-gray-50 transition px-5 py-2.5 rounded-lg"
-              >
-                Contact us →
-              </Link>
-            </div>
-            <div className="lg:col-span-2">
-              {serviceFaqs.map((faq, i) => (
-                <ServiceFaqItem key={i} faq={faq} />
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqSection
+          faqs={serviceFaqs}
+          subtitle="Frequently Asked Questions"
+          description="Learn how Gupta Tech Web scopes architecture, protects IP under NDA, and supports long-term product growth."
+          ctaLabel="Contact us →"
+          borderBottom={false}
+        />
 
         {/* ================= BOTTOM CTA ================= */}
         <section className="py-16 lg:py-20 px-6 lg:px-10 bg-[#0b0d12] text-white border-t border-white/10">

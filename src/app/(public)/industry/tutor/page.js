@@ -99,7 +99,7 @@ export default function TutorPage() {
       title="Tutors"
       breadcrumb="Tutors"
       description="We design and develop powerful, scalable e-learning and tutoring platforms that connect students with educators, deliver engaging content, and transform the way people learn. From LMS to AI-powered personalized learning — we deliver end-to-end education technology tailored to your vision."
-      heroImage="/assets/images/industry/I09.png"
+      heroImage="/assets/images/industry/tutor-hero.webp"
       solutionTitle="Tutors"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable education solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

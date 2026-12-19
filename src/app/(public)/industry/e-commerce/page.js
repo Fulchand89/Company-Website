@@ -99,7 +99,7 @@ export default function EcommercePage() {
       title="E-Commerce Solutions"
       breadcrumb="E-Commerce Solutions"
       description="We design and develop powerful, scalable eCommerce platforms that drive sales, improve customer experience, and grow your business online. From startups to enterprises — we deliver end-to-end digital commerce solutions tailored to your needs."
-      heroImage="/assets/images/service/e-commerce2.png"
+      heroImage="/assets/images/industry/ecommerce-hero.webp"
       solutionTitle="E-Commerce"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable eCommerce solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

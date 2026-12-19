@@ -3,6 +3,19 @@
 import { imageBackground } from "@/lib/image-url";
 import Image from "@/components/SiteImage";
 import RouteLoading from "@/components/RouteLoading";
+import PhoneCountryInput from "@/components/PhoneCountryInput";
+import {
+  DEFAULT_COUNTRY_CODE,
+  MAX_FULL_NAME_LENGTH,
+  MAX_MESSAGE_LENGTH,
+  MAX_NAME_PART_LENGTH,
+  formatPhoneWithCountryCode,
+  sanitizePersonName,
+  validateEmailAddress,
+  validateMessageText,
+  validatePersonName,
+  validatePhoneNumber,
+} from "@/lib/form-validation";
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -18,9 +31,9 @@ function ContactPageContent() {
     firstName: "",
     lastName: "",
     email: "",
+    countryCode: DEFAULT_COUNTRY_CODE,
     phone: "",
     service: serviceParam || "",
-    country: "",
     message: devName
       ? `I am interested in hiring ${devName} as a ${roleParam || "Developer"} for ${serviceParam || "Development"}. Please contact me with more details.`
       : "",
@@ -34,47 +47,164 @@ function ContactPageContent() {
   const [appData, setAppData] = useState({
     name: "",
     email: "",
+    countryCode: DEFAULT_COUNTRY_CODE,
     phone: "",
     position: jobTitle || "",
     resume: null
   });
 
   const [status, setStatus] = useState({ type: "", message: "" });
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [appFieldErrors, setAppFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
+
+  const validateContactField = (field, values) => {
+    switch (field) {
+      case "firstName":
+        return validatePersonName(values.firstName, "First name", {
+          required: true,
+          minLength: 2,
+          maxLength: MAX_NAME_PART_LENGTH,
+        });
+      case "lastName":
+        return validatePersonName(values.lastName, "Last name", {
+          required: true,
+          minLength: 1,
+          maxLength: MAX_NAME_PART_LENGTH,
+        });
+      case "email":
+        return validateEmailAddress(values.email);
+      case "phone":
+        return validatePhoneNumber(values.phone, values.countryCode, { required: true });
+      case "message":
+        return validateMessageText(values.message, {
+          required: true,
+          minLength: 10,
+          maxLength: MAX_MESSAGE_LENGTH,
+        });
+      default:
+        return "";
+    }
+  };
+
+  const validateAppField = (field, values) => {
+    switch (field) {
+      case "name":
+        return validatePersonName(values.name, "Full name", {
+          required: true,
+          minLength: 2,
+          maxLength: MAX_FULL_NAME_LENGTH,
+        });
+      case "email":
+        return validateEmailAddress(values.email);
+      case "phone":
+        return validatePhoneNumber(values.phone, values.countryCode, { required: true });
+      case "resume": {
+        if (!values.resume) return "Please upload your resume (PDF or DOCX, max 5MB).";
+        const fileName = values.resume.name.toLowerCase();
+        if (!fileName.endsWith(".pdf") && !fileName.endsWith(".docx")) {
+          return "Only PDF or DOCX files are allowed.";
+        }
+        if (values.resume.size > 5 * 1024 * 1024) {
+          return "Resume file size must be 5MB or less.";
+        }
+        return "";
+      }
+      default:
+        return "";
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    let nextValue = value;
+
+    if (name === "firstName" || name === "lastName") {
+      nextValue = sanitizePersonName(value, MAX_NAME_PART_LENGTH);
+    } else if (name === "email") {
+      nextValue = value.replace(/\s/g, "");
+    } else if (name === "service") {
+      nextValue = value.slice(0, 80);
+    } else if (name === "message") {
+      nextValue = value.slice(0, MAX_MESSAGE_LENGTH);
+    }
+
+    setFormData((prev) => {
+      const updated = { ...prev, [name]: nextValue };
+      if (fieldErrors[name]) {
+        setFieldErrors((errs) => ({ ...errs, [name]: validateContactField(name, updated) }));
+      }
+      return updated;
+    });
+  };
+
+  const handleBlur = (field) => {
+    setFieldErrors((prev) => ({ ...prev, [field]: validateContactField(field, formData) }));
   };
 
   const handleAppChange = (e) => {
     const { name, value } = e.target;
-    setAppData((prev) => ({ ...prev, [name]: value }));
+    let nextValue = value;
+
+    if (name === "name") {
+      nextValue = sanitizePersonName(value, MAX_FULL_NAME_LENGTH);
+    } else if (name === "email") {
+      nextValue = value.replace(/\s/g, "");
+    }
+
+    setAppData((prev) => {
+      const updated = { ...prev, [name]: nextValue };
+      if (appFieldErrors[name]) {
+        setAppFieldErrors((errs) => ({ ...errs, [name]: validateAppField(name, updated) }));
+      }
+      return updated;
+    });
+  };
+
+  const handleAppBlur = (field) => {
+    setAppFieldErrors((prev) => ({ ...prev, [field]: validateAppField(field, appData) }));
   };
 
   const handleFileChange = (e) => {
-    setAppData((prev) => ({ ...prev, resume: e.target.files[0] }));
+    const file = e.target.files?.[0] || null;
+    setAppData((prev) => {
+      const updated = { ...prev, resume: file };
+      setAppFieldErrors((errs) => ({ ...errs, resume: validateAppField("resume", updated) }));
+      return updated;
+    });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.firstName || !formData.email || !formData.message) {
-      setStatus({ type: "error", message: "First name, email, and message are required." });
+    const errors = {
+      firstName: validateContactField("firstName", formData),
+      lastName: validateContactField("lastName", formData),
+      email: validateContactField("email", formData),
+      phone: validateContactField("phone", formData),
+      message: validateContactField("message", formData),
+    };
+    const cleanedErrors = Object.fromEntries(Object.entries(errors).filter(([, msg]) => msg));
+    setFieldErrors(cleanedErrors);
+
+    if (Object.keys(cleanedErrors).length > 0) {
+      setStatus({ type: "error", message: "Please fix the highlighted fields before submitting." });
       return;
     }
+
     setLoading(true);
     setStatus({ type: "", message: "" });
 
-    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
-    let finalMessage = formData.message;
+    const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
+    const formattedPhone = formatPhoneWithCountryCode(formData.countryCode, formData.phone);
+    let finalMessage = formData.message.trim();
 
     if (formData.developerName) {
       finalMessage += `\n\n--- Hired Developer Details ---`;
       finalMessage += `\nDeveloper Name: ${formData.developerName}`;
     }
 
-    if (formData.service || formData.country) {
-      finalMessage += `\n\n--- Additional Info ---\nService: ${formData.service || "N/A"}\nCountry: ${formData.country || "N/A"}`;
+    if (formData.service.trim()) {
+      finalMessage += `\n\n--- Additional Info ---\nService: ${formData.service.trim()}`;
     }
 
     try {
@@ -83,23 +213,24 @@ function ContactPageContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: fullName,
-          email: formData.email,
-          phone: formData.phone,
+          email: formData.email.trim(),
+          phone: formattedPhone,
           message: finalMessage,
-          service: formData.service || null,
+          service: formData.service.trim() || null,
           details: formData.details || null
         }),
       });
       const data = await res.json();
       if (res.ok) {
         setStatus({ type: "success", message: "Your message has been submitted successfully!" });
+        setFieldErrors({});
         setFormData({
           firstName: "",
           lastName: "",
           email: "",
+          countryCode: DEFAULT_COUNTRY_CODE,
           phone: "",
           service: "",
-          country: "",
           message: "",
           developerName: "",
           details: ""
@@ -117,17 +248,28 @@ function ContactPageContent() {
 
   const handleAppSubmit = async (e) => {
     e.preventDefault();
-    if (!appData.name || !appData.email || !appData.phone || !appData.position || !appData.resume) {
-      setStatus({ type: "error", message: "All fields and a resume file are required." });
+    const errors = {
+      name: validateAppField("name", appData),
+      email: validateAppField("email", appData),
+      phone: validateAppField("phone", appData),
+      resume: validateAppField("resume", appData),
+    };
+    const cleanedErrors = Object.fromEntries(Object.entries(errors).filter(([, msg]) => msg));
+    setAppFieldErrors(cleanedErrors);
+
+    if (Object.keys(cleanedErrors).length > 0 || !appData.position) {
+      setStatus({ type: "error", message: "Please fill all required fields accurately." });
       return;
     }
+
     setLoading(true);
     setStatus({ type: "", message: "" });
 
+    const formattedPhone = formatPhoneWithCountryCode(appData.countryCode, appData.phone);
     const data = new FormData();
-    data.append("name", appData.name);
-    data.append("email", appData.email);
-    data.append("phone", appData.phone);
+    data.append("name", appData.name.trim());
+    data.append("email", appData.email.trim());
+    data.append("phone", formattedPhone);
     data.append("position", appData.position);
     data.append("resume", appData.resume);
 
@@ -139,9 +281,11 @@ function ContactPageContent() {
       const resData = await res.json();
       if (res.ok) {
         setStatus({ type: "success", message: "Application submitted successfully!" });
+        setAppFieldErrors({});
         setAppData({
           name: "",
           email: "",
+          countryCode: DEFAULT_COUNTRY_CODE,
           phone: "",
           position: jobTitle || "",
           resume: null
@@ -223,17 +367,23 @@ function ContactPageContent() {
             <div className="w-full md:w-[calc(50%-16px)]">
               {jobTitle ? (
                 /* Job Application Form */
-                <form onSubmit={handleAppSubmit}>
+                <form onSubmit={handleAppSubmit} noValidate>
                   <div className="mb-3">
                     <input
                       type="text"
                       name="name"
                       value={appData.name}
                       onChange={handleAppChange}
+                      onBlur={() => handleAppBlur("name")}
+                      maxLength={MAX_FULL_NAME_LENGTH}
                       placeholder="Full Name"
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
+                      aria-invalid={Boolean(appFieldErrors.name)}
+                      className={`w-full border bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none ${
+                        appFieldErrors.name ? "border-red-500 focus:border-red-500" : "border-[#747272] focus:border-[#747272]"
+                      }`}
                       required
                     />
+                    {appFieldErrors.name && <p className="text-xs text-red-600 mt-1">{appFieldErrors.name}</p>}
                   </div>
 
                   <div className="mb-3">
@@ -242,20 +392,42 @@ function ContactPageContent() {
                       name="email"
                       value={appData.email}
                       onChange={handleAppChange}
+                      onBlur={() => handleAppBlur("email")}
                       placeholder="Email Address"
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
+                      aria-invalid={Boolean(appFieldErrors.email)}
+                      className={`w-full border bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none ${
+                        appFieldErrors.email ? "border-red-500 focus:border-red-500" : "border-[#747272] focus:border-[#747272]"
+                      }`}
                       required
                     />
+                    {appFieldErrors.email && <p className="text-xs text-red-600 mt-1">{appFieldErrors.email}</p>}
                   </div>
 
                   <div className="mb-3">
-                    <input
-                      type="text"
-                      name="phone"
-                      value={appData.phone}
-                      onChange={handleAppChange}
-                      placeholder="Phone Number"
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
+                    <PhoneCountryInput
+                      variant="contact"
+                      countryCode={appData.countryCode}
+                      phone={appData.phone}
+                      onCountryCodeChange={(nextCode, nextDigits) => {
+                        setAppData((prev) => {
+                          const updated = { ...prev, countryCode: nextCode, phone: nextDigits };
+                          if (appFieldErrors.phone) {
+                            setAppFieldErrors((errs) => ({ ...errs, phone: validateAppField("phone", updated) }));
+                          }
+                          return updated;
+                        });
+                      }}
+                      onPhoneChange={(digits) => {
+                        setAppData((prev) => {
+                          const updated = { ...prev, phone: digits };
+                          if (appFieldErrors.phone) {
+                            setAppFieldErrors((errs) => ({ ...errs, phone: validateAppField("phone", updated) }));
+                          }
+                          return updated;
+                        });
+                      }}
+                      onBlur={() => handleAppBlur("phone")}
+                      error={appFieldErrors.phone}
                       required
                     />
                   </div>
@@ -282,9 +454,12 @@ function ContactPageContent() {
                       type="file"
                       accept=".pdf,.docx"
                       onChange={handleFileChange}
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 focus:outline-none"
+                      className={`w-full border bg-white text-black rounded-[6px] px-3 py-2 focus:outline-none ${
+                        appFieldErrors.resume ? "border-red-500" : "border-[#747272]"
+                      }`}
                       required
                     />
+                    {appFieldErrors.resume && <p className="text-xs text-red-600 mt-1">{appFieldErrors.resume}</p>}
                   </div>
 
                   {status.message && (
@@ -305,26 +480,49 @@ function ContactPageContent() {
                 </form>
               ) : (
                 /* General Contact Form */
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} noValidate>
                   {/* First + Last name row */}
-                  <div className="flex gap-3 mb-3">
-                    <input
-                      type="text"
-                      name="firstName"
-                      value={formData.firstName}
-                      onChange={handleChange}
-                      placeholder="First Name"
-                      className="w-1/2 border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
-                      required
-                    />
-                    <input
-                      type="text"
-                      name="lastName"
-                      value={formData.lastName}
-                      onChange={handleChange}
-                      placeholder="Last Name"
-                      className="w-1/2 border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <div>
+                      <input
+                        type="text"
+                        name="firstName"
+                        value={formData.firstName}
+                        onChange={handleChange}
+                        onBlur={() => handleBlur("firstName")}
+                        maxLength={MAX_NAME_PART_LENGTH}
+                        placeholder="First Name"
+                        autoComplete="given-name"
+                        aria-invalid={Boolean(fieldErrors.firstName)}
+                        className={`w-full border bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none ${
+                          fieldErrors.firstName ? "border-red-500 focus:border-red-500" : "border-[#747272] focus:border-[#747272]"
+                        }`}
+                        required
+                      />
+                      {fieldErrors.firstName && (
+                        <p className="text-xs text-red-600 mt-1">{fieldErrors.firstName}</p>
+                      )}
+                    </div>
+                    <div>
+                      <input
+                        type="text"
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        onBlur={() => handleBlur("lastName")}
+                        maxLength={MAX_NAME_PART_LENGTH}
+                        placeholder="Last Name"
+                        autoComplete="family-name"
+                        aria-invalid={Boolean(fieldErrors.lastName)}
+                        className={`w-full border bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none ${
+                          fieldErrors.lastName ? "border-red-500 focus:border-red-500" : "border-[#747272] focus:border-[#747272]"
+                        }`}
+                        required
+                      />
+                      {fieldErrors.lastName && (
+                        <p className="text-xs text-red-600 mt-1">{fieldErrors.lastName}</p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="mb-3">
@@ -333,20 +531,46 @@ function ContactPageContent() {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
+                      onBlur={() => handleBlur("email")}
                       placeholder="Email Address"
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
+                      autoComplete="email"
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      className={`w-full border bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none ${
+                        fieldErrors.email ? "border-red-500 focus:border-red-500" : "border-[#747272] focus:border-[#747272]"
+                      }`}
                       required
                     />
+                    {fieldErrors.email && (
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.email}</p>
+                    )}
                   </div>
 
                   <div className="mb-3">
-                    <input
-                      type="text"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="Phone Number"
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
+                    <PhoneCountryInput
+                      variant="contact"
+                      countryCode={formData.countryCode}
+                      phone={formData.phone}
+                      onCountryCodeChange={(nextCode, nextDigits) => {
+                        setFormData((prev) => {
+                          const updated = { ...prev, countryCode: nextCode, phone: nextDigits };
+                          if (fieldErrors.phone) {
+                            setFieldErrors((errs) => ({ ...errs, phone: validateContactField("phone", updated) }));
+                          }
+                          return updated;
+                        });
+                      }}
+                      onPhoneChange={(digits) => {
+                        setFormData((prev) => {
+                          const updated = { ...prev, phone: digits };
+                          if (fieldErrors.phone) {
+                            setFieldErrors((errs) => ({ ...errs, phone: validateContactField("phone", updated) }));
+                          }
+                          return updated;
+                        });
+                      }}
+                      onBlur={() => handleBlur("phone")}
+                      error={fieldErrors.phone}
+                      required
                     />
                   </div>
 
@@ -356,18 +580,8 @@ function ContactPageContent() {
                       name="service"
                       value={formData.service}
                       onChange={handleChange}
+                      maxLength={80}
                       placeholder="Service"
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
-                    />
-                  </div>
-
-                  <div className="mb-3">
-                    <input
-                      type="text"
-                      name="country"
-                      value={formData.country}
-                      onChange={handleChange}
-                      placeholder="Country"
                       className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272]"
                     />
                   </div>
@@ -377,11 +591,19 @@ function ContactPageContent() {
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
+                      onBlur={() => handleBlur("message")}
                       rows={4}
+                      maxLength={MAX_MESSAGE_LENGTH}
                       placeholder="Write your message"
-                      className="w-full border border-[#747272] bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none focus:border-[#747272] resize-none"
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      className={`w-full border bg-white text-black rounded-[6px] px-3 py-2 placeholder:text-[#888] focus:outline-none resize-none ${
+                        fieldErrors.message ? "border-red-500 focus:border-red-500" : "border-[#747272] focus:border-[#747272]"
+                      }`}
                       required
                     />
+                    {fieldErrors.message && (
+                      <p className="text-xs text-red-600 mt-1">{fieldErrors.message}</p>
+                    )}
                   </div>
 
                   {status.message && (

@@ -152,7 +152,7 @@ export default function AngularDevelopmentPage() {
       heroTitleSuffix="India"
       heroDesc1="Gupta Tech Web delivers reliable Angular application development services for businesses seeking fast and interactive web experiences. Our team builds structured, responsive, and high-performing applications using modern Angular practices."
       heroDesc2="From single page applications to enterprise platforms, we ensure smooth functionality, clean interfaces, and consistent performance across devices."
-      heroImage="/assets/images/service/uiux-app-showcase.png"
+      heroImage="/assets/images/service/web/angular-hero.webp"
       aboutTitlePrefix="Angular Application Development for "
       aboutTitleColored="Modern Web Solutions"
       aboutTitleSuffix=""

@@ -6,11 +6,35 @@ import Image from "@/components/SiteImage";
 import Link from "@/components/IntentLink";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  ExternalLink,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Plane,
+  ShoppingCart,
+  Store,
+  Truck,
+  UtensilsCrossed,
+} from "lucide-react";
 
 import TestimonialSkeleton from "@/components/TestimonialSkeleton";
 import BlogSkeleton from "@/components/BlogSkeleton";
 import TeamSkeleton from "@/components/TeamSkeleton";
+import PhoneCountryInput from "@/components/PhoneCountryInput";
+import {
+  DEFAULT_COUNTRY_CODE,
+  MAX_FULL_NAME_LENGTH,
+  MAX_MESSAGE_LENGTH,
+  formatPhoneWithCountryCode,
+  sanitizePersonName,
+  validateEmailAddress,
+  validateMessageText,
+  validatePersonName,
+  validatePhoneNumber,
+} from "@/lib/form-validation";
 
 const TestimonialSwiper = dynamic(() => import("@/components/TestimonialSwiper"), {
   ssr: false,
@@ -129,20 +153,71 @@ const expertiseCards = [
 // Industries: col1=[2 items], col2=[1], col3=[2], col4=[1], col5=[2], col6=[1]
 const industryGroups = [
   [
-    { img: "/assets/images/hero/h1.png", label: "Healthcare" },
-    { img: "/assets/images/hero/h2.png", label: "Heart" },
+    {
+      label: "Healthcare",
+      href: "/industry/healthcare",
+      icon: HeartPulse,
+      iconBg: "bg-rose-50 text-rose-600",
+    },
+    {
+      label: "FinTech",
+      href: "/industry/fintech-application",
+      icon: Landmark,
+      iconBg: "bg-emerald-50 text-emerald-600",
+    },
   ],
-  [{ img: "/assets/images/hero/h9.png", label: "NatureCare" }],
   [
-    { img: "/assets/images/hero/h10.png", label: "Monitoring" },
-    { img: "/assets/images/hero/h7.png", label: "Hospital" },
+    {
+      label: "E-Commerce",
+      href: "/industry/e-commerce",
+      icon: ShoppingCart,
+      iconBg: "bg-orange-50 text-orange-600",
+    },
   ],
-  [{ img: "/assets/images/hero/h5.png", label: "Medicine" }],
   [
-    { img: "/assets/images/hero/h6.png", label: "Medical" },
-    { img: "/assets/images/hero/h3.png", label: "Emergency" },
+    {
+      label: "Real Estate",
+      href: "/industry/realestate",
+      icon: Building2,
+      iconBg: "bg-blue-50 text-blue-600",
+    },
+    {
+      label: "Food & Dining",
+      href: "/industry/restaurant",
+      icon: UtensilsCrossed,
+      iconBg: "bg-amber-50 text-amber-600",
+    },
   ],
-  [{ img: "/assets/images/hero/h8.png", label: "Brain" }],
+  [
+    {
+      label: "Travel",
+      href: "/industry/travel",
+      icon: Plane,
+      iconBg: "bg-sky-50 text-sky-600",
+    },
+  ],
+  [
+    {
+      label: "Supply Chain",
+      href: "/industry/supply-chain",
+      icon: Truck,
+      iconBg: "bg-violet-50 text-violet-600",
+    },
+    {
+      label: "Retail & POS",
+      href: "/industry/retail",
+      icon: Store,
+      iconBg: "bg-teal-50 text-teal-600",
+    },
+  ],
+  [
+    {
+      label: "Education",
+      href: "/industry/tutor",
+      icon: GraduationCap,
+      iconBg: "bg-indigo-50 text-indigo-600",
+    },
+  ],
 ];
 
 const techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -176,42 +251,40 @@ const blogPosts = [
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 function IndustryCircleCard({ item, active, onSelect, className = "" }) {
+  const Icon = item.icon;
   return (
-    <button
-      type="button"
+    <Link
+      href={item.href}
+      showFeedback={false}
       onClick={onSelect}
-      aria-pressed={active}
-      className={`group w-[130px] h-[130px] rounded-full p-3 flex flex-col items-center justify-center shadow-[inset_2px_2px_5px_rgba(0,0,0,0.15)] transition-all duration-300 cursor-pointer border-0 ${
+      className={`group w-[136px] h-[136px] rounded-full p-3 flex flex-col items-center justify-center border transition-all duration-300 cursor-pointer no-underline ${
         active
-          ? "bg-[#B30D29] scale-105"
-          : "bg-white hover:bg-[#B30D29] hover:scale-105 active:bg-[#B30D29] active:scale-105"
+          ? "bg-[#B30D29] border-[#B30D29] shadow-[0_14px_30px_rgba(179,13,41,0.25)] scale-105"
+          : "bg-white border-gray-200/80 shadow-[0_8px_24px_rgba(15,23,42,0.06)] hover:bg-[#B30D29] hover:border-[#B30D29] hover:shadow-[0_14px_30px_rgba(179,13,41,0.22)] hover:scale-105 active:bg-[#B30D29] active:scale-105"
       } ${className}`}
     >
       <span
         className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
           active
-            ? "bg-white shadow-sm"
-            : "bg-transparent group-hover:bg-white group-hover:shadow-sm group-active:bg-white"
+            ? `bg-white shadow-sm ${item.iconBg.split(" ").find((c) => c.startsWith("text-")) || "text-[#B30D29]"}`
+            : `${item.iconBg} group-hover:bg-white group-hover:shadow-sm group-active:bg-white`
         }`}
       >
-        <Image
-          src={item.img}
-          alt={item.label}
-          width={40}
-          height={40}
-          className="transition-transform duration-300 group-hover:scale-105"
-          suppressHydrationWarning
+        <Icon
+          className="w-6 h-6 transition-transform duration-300 group-hover:scale-110"
+          strokeWidth={2}
+          aria-hidden="true"
         />
       </span>
 
       <small
-        className={`text-center text-xs mt-1.5 font-medium transition-colors duration-300 ${
+        className={`text-center text-xs mt-2 font-semibold leading-tight tracking-tight transition-colors duration-300 ${
           active ? "text-white" : "text-[#0f172a] group-hover:text-white group-active:text-white"
         }`}
       >
         {item.label}
       </small>
-    </button>
+    </Link>
   );
 }
 
@@ -220,10 +293,12 @@ export default function HomePage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    countryCode: DEFAULT_COUNTRY_CODE,
     phone: "",
     message: ""
   });
   const [status, setStatus] = useState({ type: "", message: "" });
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const [portfolioRef, portfolioData] = useSectionData(
@@ -240,29 +315,94 @@ export default function HomePage() {
   const [activeIndustry, setActiveIndustry] = useState(null);
   const [activeExpertise, setActiveExpertise] = useState(null);
 
+  const validateHomeField = (field, values) => {
+    switch (field) {
+      case "name":
+        return validatePersonName(values.name, "Full name", {
+          required: true,
+          minLength: 2,
+          maxLength: MAX_FULL_NAME_LENGTH,
+        });
+      case "email":
+        return validateEmailAddress(values.email);
+      case "phone":
+        return validatePhoneNumber(values.phone, values.countryCode, { required: true });
+      case "message":
+        return validateMessageText(values.message, {
+          required: true,
+          minLength: 10,
+          maxLength: MAX_MESSAGE_LENGTH,
+        });
+      default:
+        return "";
+    }
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    let nextValue = value;
+
+    if (name === "name") {
+      nextValue = sanitizePersonName(value, MAX_FULL_NAME_LENGTH);
+    } else if (name === "email") {
+      nextValue = value.replace(/\s/g, "");
+    } else if (name === "message") {
+      nextValue = value.slice(0, MAX_MESSAGE_LENGTH);
+    }
+
+    setFormData((prev) => {
+      const updated = { ...prev, [name]: nextValue };
+      if (fieldErrors[name]) {
+        setFieldErrors((errs) => ({ ...errs, [name]: validateHomeField(name, updated) }));
+      }
+      return updated;
+    });
+  };
+
+  const handleBlur = (field) => {
+    setFieldErrors((prev) => ({ ...prev, [field]: validateHomeField(field, formData) }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setStatus({ type: "error", message: "Name, email, and message are required fields." });
+    const errors = {
+      name: validateHomeField("name", formData),
+      email: validateHomeField("email", formData),
+      phone: validateHomeField("phone", formData),
+      message: validateHomeField("message", formData),
+    };
+    const cleanedErrors = Object.fromEntries(Object.entries(errors).filter(([, msg]) => msg));
+    setFieldErrors(cleanedErrors);
+
+    if (Object.keys(cleanedErrors).length > 0) {
+      setStatus({ type: "error", message: "Please fix the highlighted fields before submitting." });
       return;
     }
+
     setLoading(true);
     setStatus({ type: "", message: "" });
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formatPhoneWithCountryCode(formData.countryCode, formData.phone),
+          message: formData.message.trim(),
+        }),
       });
       const data = await res.json();
       if (res.ok) {
         setStatus({ type: "success", message: "Message sent successfully!" });
-        setFormData({ name: "", email: "", phone: "", message: "" });
+        setFieldErrors({});
+        setFormData({
+          name: "",
+          email: "",
+          countryCode: DEFAULT_COUNTRY_CODE,
+          phone: "",
+          message: ""
+        });
       } else {
         setStatus({ type: "error", message: data.error || "Failed to submit request." });
       }
@@ -471,11 +611,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      {/* ── INDUSTRIES WE SERVE ── */}
+      {/* ── INDUSTRIES WE EMPOWER ── */}
       <section ref={testimonialsRef} className="py-16 lg:py-20 px-6 lg:px-10 bg-white" suppressHydrationWarning>
         <div className="max-w-7xl mx-auto w-full text-[#0f172a]">
-          <h2 className="text-black text-2xl lg:text-3xl font-bold mb-4">
-            Industries We Serve
+          <h2 className="text-[#0f172a] text-2xl lg:text-3xl font-bold mb-4">
+            Industries We Empower
           </h2>
 
           <p className="text-base lg:text-lg text-[#0f172a] leading-relaxed mb-8 max-w-4xl">
@@ -762,12 +902,12 @@ export default function HomePage() {
 
       {/* ── CTA BANNER ── */}
 
-      <section className="relative w-full flex items-center py-16 lg:py-24 px-6 lg:px-10 overflow-hidden">
-        <Image src="/assets/images/hero/bottom.png" alt="" fill sizes="100vw" className="object-cover" />
+      <section className="relative w-full py-12 lg:py-16 px-6 lg:px-10 overflow-hidden">
+        <Image src="/assets/images/hero/bottom-img.png" alt="" fill sizes="100vw" className="object-cover" />
         <div className="relative max-w-7xl mx-auto w-full">
-          <div className="flex flex-wrap">
-            <div className="w-full text-white">
-              <h2 className="font-bold text-2xl lg:text-3xl leading-tight">
+          <div className="rounded-2xl border border-white/20 bg-white/[0.06] backdrop-blur-md px-8 sm:px-12 lg:px-16 py-10 sm:py-14 shadow-2xl">
+            <div className="max-w-2xl text-white">
+              <h2 className="font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight">
                 From Idea to Impact <br />
                 We Build What <br />
                 Matters
@@ -775,7 +915,7 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center border border-white text-white bg-transparent hover:bg-white/10 transition duration-200 rounded-[8px] px-6 py-3 text-lg font-semibold no-underline mt-6"
+                className="inline-flex items-center justify-center border border-white text-white bg-transparent hover:bg-white/10 transition duration-200 rounded-[8px] px-6 py-3 text-base sm:text-lg font-semibold no-underline mt-6"
               >
                 Contact Us →
               </Link>
@@ -790,17 +930,23 @@ export default function HomePage() {
             <div>
               <h2 className="text-3xl lg:text-4xl font-bold text-white mb-2">Contact Us</h2>
               <p className="text-base lg:text-base text-gray-200 mb-6">Connect with our team for expert guidance.</p>
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} noValidate>
                 <div className="mb-4">
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full border border-slate-600 bg-[#111] text-white rounded-[8px] px-4 py-3 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0d6efd] text-base"
+                    onBlur={() => handleBlur("name")}
+                    maxLength={MAX_FULL_NAME_LENGTH}
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    className={`w-full border bg-[#111] text-white rounded-[8px] px-4 py-3 placeholder:text-slate-400 focus:outline-none focus:ring-2 text-base ${
+                      fieldErrors.name ? "border-red-500 focus:ring-red-500" : "border-slate-600 focus:ring-[#0d6efd]"
+                    }`}
                     placeholder="Full Name"
                     required
                   />
+                  {fieldErrors.name && <p className="text-xs text-red-400 mt-1">{fieldErrors.name}</p>}
                 </div>
                 <div className="mb-4">
                   <input
@@ -808,19 +954,42 @@ export default function HomePage() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full border border-slate-600 bg-[#111] text-white rounded-[8px] px-4 py-3 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0d6efd] text-base"
+                    onBlur={() => handleBlur("email")}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    className={`w-full border bg-[#111] text-white rounded-[8px] px-4 py-3 placeholder:text-slate-400 focus:outline-none focus:ring-2 text-base ${
+                      fieldErrors.email ? "border-red-500 focus:ring-red-500" : "border-slate-600 focus:ring-[#0d6efd]"
+                    }`}
                     placeholder="Email Address"
                     required
                   />
+                  {fieldErrors.email && <p className="text-xs text-red-400 mt-1">{fieldErrors.email}</p>}
                 </div>
                 <div className="mb-4">
-                  <input
-                    type="text"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full border border-slate-600 bg-[#111] text-white rounded-[8px] px-4 py-3 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0d6efd] text-base"
-                    placeholder="Phone Number"
+                  <PhoneCountryInput
+                    variant="dark"
+                    countryCode={formData.countryCode}
+                    phone={formData.phone}
+                    onCountryCodeChange={(nextCode, nextDigits) => {
+                      setFormData((prev) => {
+                        const updated = { ...prev, countryCode: nextCode, phone: nextDigits };
+                        if (fieldErrors.phone) {
+                          setFieldErrors((errs) => ({ ...errs, phone: validateHomeField("phone", updated) }));
+                        }
+                        return updated;
+                      });
+                    }}
+                    onPhoneChange={(digits) => {
+                      setFormData((prev) => {
+                        const updated = { ...prev, phone: digits };
+                        if (fieldErrors.phone) {
+                          setFieldErrors((errs) => ({ ...errs, phone: validateHomeField("phone", updated) }));
+                        }
+                        return updated;
+                      });
+                    }}
+                    onBlur={() => handleBlur("phone")}
+                    error={fieldErrors.phone}
+                    required
                   />
                 </div>
                 <div className="mb-4">
@@ -828,12 +997,18 @@ export default function HomePage() {
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
+                    onBlur={() => handleBlur("message")}
                     rows={5}
-                    className="w-full border border-slate-600 bg-[#111] text-white rounded-[8px] px-4 py-3 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0d6efd] text-base"
+                    maxLength={MAX_MESSAGE_LENGTH}
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    className={`w-full border bg-[#111] text-white rounded-[8px] px-4 py-3 placeholder:text-slate-400 focus:outline-none focus:ring-2 text-base ${
+                      fieldErrors.message ? "border-red-500 focus:ring-red-500" : "border-slate-600 focus:ring-[#0d6efd]"
+                    }`}
                     style={{ height: "120px" }}
                     placeholder="Write your message"
                     required
                   />
+                  {fieldErrors.message && <p className="text-xs text-red-400 mt-1">{fieldErrors.message}</p>}
                 </div>
 
                 {status.message && (

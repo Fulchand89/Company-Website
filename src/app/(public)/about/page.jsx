@@ -17,18 +17,18 @@ const workflowItems = [
   },
   {
     title: "Supply Chain Optimization",
-    text: "Optimize supply chain with real-time analytics and AI-powered forecasting.",
-    img: "/assets/images/about/about-img.png",
+    text: "Optimize supply chain operations with real-time logistics tracking, smart warehouse telemetry, and AI-powered demand forecasting.",
+    img: "/assets/images/about/workflow-supply-chain.webp",
   },
   {
     title: "Invoices, Billing & Financial System",
-    text: "Automate invoicing, billing, and finance systems with secure integrations.",
-    img: "/assets/images/about/about-img.png",
+    text: "Automate invoicing, recurring billing cycles, tax compliance, and ERP finance systems with secure payment gateway integrations.",
+    img: "/assets/images/about/workflow-billing.webp",
   },
   {
     title: "Financial Reporting & Payments",
-    text: "Streamline payment workflows and financial reporting for better control.",
-    img: "/assets/images/about/about-img.png",
+    text: "Streamline multi-currency payment workflows, automated reconciliation, and executive financial reporting for complete operational control.",
+    img: "/assets/images/about/workflow-payments.webp",
   },
 ];
 
@@ -405,40 +405,66 @@ export default function AboutPage() {
       {/* ── WORKFLOW ── */}
       <section className="py-20 lg:py-24 px-6 lg:px-10 bg-white text-[#0f172a]">
         <div className="max-w-7xl mx-auto w-full">
+          {/* Section Heading */}
+          <div className="text-center lg:text-left mb-10 lg:mb-12 max-w-3xl">
+            <p className="uppercase tracking-[3px] text-[#B30D29] font-semibold text-sm mb-2">
+              Business Workflow Solutions
+            </p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-[#0f172a] leading-tight">
+              Intelligent Systems for{" "}
+              <span className="text-[#B30D29]">Enterprise Operations</span>
+            </h2>
+            <p className="mt-3 text-[#6D758F] text-base leading-relaxed">
+              Select a solution below to explore how we streamline operations, supply chains, automated billing, and financial governance.
+            </p>
+          </div>
+
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center justify-between">
 
             {/* Left Menu */}
-            <div className="w-full lg:w-auto">
-              <ul className="list-none p-0 m-0">
-                {workflowItems.map((item, i) => (
-                  <li
-                    key={i}
-                    className={[
-                      "py-4 px-5 mb-2 cursor-pointer font-semibold transition-all duration-300 text-lg",
-                      "border-l-[3px] hover:text-[#B30D29] hover:border-l-[#B30D29]",
-                      activeWorkflow === i
-                        ? "text-[#B30D29] border-l-[#B30D29]"
-                        : "text-[#0f172a] border-l-transparent",
-                    ].join(" ")}
-                    onClick={() => setActiveWorkflow(i)}
-                    onMouseEnter={() => setActiveWorkflow(i)}
-                  >
-                    {item.title}
-                  </li>
-                ))}
+            <div className="w-full lg:w-5/12">
+              <ul className="list-none p-0 m-0 space-y-2" role="tablist" aria-label="Business Workflow Solutions">
+                {workflowItems.map((item, i) => {
+                  const isActive = activeWorkflow === i;
+                  return (
+                    <li key={item.title}>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveWorkflow(i)}
+                        className={[
+                          "w-full text-left py-4 px-5 cursor-pointer font-semibold transition-all duration-300 text-lg rounded-r-xl",
+                          "border-l-[3px] hover:text-[#B30D29] hover:border-l-[#B30D29] hover:bg-red-50/40",
+                          isActive
+                            ? "text-[#B30D29] border-l-[#B30D29] bg-red-50/70"
+                            : "text-[#0f172a] border-l-transparent",
+                        ].join(" ")}
+                      >
+                        {item.title}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
             {/* Right Content */}
-            <div className="flex-[1.5] text-center w-full lg:w-auto">
-              <Image
-                src={workflowItems[activeWorkflow].img}
-                alt="workflow"
-                width={520}
-                height={400}
-                className="w-full max-w-[520px] rounded-[18px] transition-all duration-300 mx-auto"
-              />
-              <p className="mt-6 text-base text-black leading-relaxed">
+            <div className="w-full lg:w-7/12 text-center" role="tabpanel">
+              <div className="w-full max-w-[585px] mx-auto rounded-[18px] overflow-hidden border border-gray-200 shadow-lg bg-[#090d16]">
+                <Image
+                  key={workflowItems[activeWorkflow].img}
+                  src={workflowItems[activeWorkflow].img}
+                  alt={workflowItems[activeWorkflow].title}
+                  width={585}
+                  height={250}
+                  className="w-full h-auto aspect-[117/50] object-cover transition-opacity duration-300"
+                />
+              </div>
+              <h3 className="mt-6 text-xl lg:text-2xl font-bold text-[#0f172a]">
+                {workflowItems[activeWorkflow].title}
+              </h3>
+              <p className="mt-2.5 text-base text-[#475569] leading-relaxed max-w-xl mx-auto">
                 {workflowItems[activeWorkflow].text}
               </p>
             </div>

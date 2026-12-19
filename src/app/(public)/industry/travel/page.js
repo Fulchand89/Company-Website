@@ -100,7 +100,7 @@ export default function TravelPage() {
       title="Travel"
       breadcrumb="Travel"
       description="We design and develop powerful, scalable travel technology solutions that simplify bookings, enhance traveler experiences, and grow your travel business online. From OTA platforms to AI-powered travel recommendations — we deliver end-to-end travel solutions tailored to your needs."
-      heroImage="/assets/images/industry/I07.png"
+      heroImage="/assets/images/industry/travel-hero.webp"
       solutionTitle="Travel"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable travel solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

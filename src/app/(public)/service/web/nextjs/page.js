@@ -152,7 +152,7 @@ export default function NextjsDevelopmentPage() {
       heroTitleSuffix="in India"
       heroDesc1="Gupta Tech Web delivers high-performance Next.js applications with server-side rendering for faster load times and better SEO."
       heroDesc2="We create dynamic, responsive web solutions that enhance user engagement, improve visibility, and help businesses across India achieve measurable growth."
-      heroImage="/assets/images/service/web/web-hero.jpg"
+      heroImage="/assets/images/service/web/nextjs-hero.webp"
       aboutTitlePrefix="About "
       aboutTitleColored="Next.js Development"
       aboutTitleSuffix=""

@@ -3,7 +3,10 @@ import { imageBackground, imageUrl } from "@/lib/image-url";
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
 const socialImage = imageUrl("/assets/images/hero/hero-about.png");
-const favicon = imageUrl("/favicon.ico");
+const favicon = "/favicon.ico";
+const faviconSvg = imageUrl("/assets/images/gtw-favicon.svg");
+const faviconPng = imageUrl("/assets/images/gtw-favicon-192.png");
+const appleTouchIcon = imageUrl("/assets/images/gtw-apple-touch-icon.png");
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -47,8 +50,15 @@ export const metadata = {
     images: [socialImage],
   },
   icons: {
-    icon: favicon,
+    icon: [
+      { url: favicon, sizes: "any" },
+      { url: faviconSvg, type: "image/svg+xml" },
+      { url: faviconPng, type: "image/png", sizes: "192x192" },
+    ],
     shortcut: favicon,
+    apple: [
+      { url: appleTouchIcon, sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
@@ -59,7 +69,7 @@ export default function RootLayout({ children }) {
     "@id": "https://guptatechweb.com/#organization",
     "name": "Gupta Tech Web",
     "url": "https://guptatechweb.com",
-    "logo": new URL(favicon, siteUrl).href,
+    "logo": new URL(faviconPng, siteUrl).href,
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+91 7400554294",

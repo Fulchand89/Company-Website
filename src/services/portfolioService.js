@@ -166,35 +166,60 @@ export function generateSlug(title) {
 }
 
 /**
- * Retrieves dynamic list of unique categories currently in database
+ * Retrieves dynamic list of unique categories currently in database.
+ * When activeOnly is true, returns only categories that have at least one published project.
  */
-export async function getCategories() {
+export async function getCategories({ activeOnly = false } = {}) {
+  const defaults = ["Website", "Applications", "Digital Marketing"];
   try {
     const rows = await runWithPortfolioSchema(() =>
       executeQuery(
         "SELECT DISTINCT category FROM portfolio WHERE status = 'published' AND category IS NOT NULL AND category != ''"
       )
     );
-    const dbCategories = (rows || []).map(r => r.category);
+    const dbCategories = (rows || []).map((r) => String(r.category).trim()).filter(Boolean);
 
-    const defaults = ["Website", "Applications", "Digital Marketing"];
-    const combined = [...defaults];
-    dbCategories.forEach(cat => {
-      if (!combined.some(c => c.toLowerCase() === cat.toLowerCase())) {
+    const combined = activeOnly ? [] : [...defaults];
+    if (activeOnly) {
+      // Preserve canonical ordering first for active categories, then append any custom categories
+      defaults.forEach((def) => {
+        const match = dbCategories.find((cat) => cat.toLowerCase() === def.toLowerCase());
+        if (match && !combined.some((c) => c.toLowerCase() === match.toLowerCase())) {
+          combined.push(match);
+        }
+      });
+    }
+    dbCategories.forEach((cat) => {
+      if (!combined.some((c) => c.toLowerCase() === cat.toLowerCase())) {
         combined.push(cat);
       }
     });
 
-    return combined.map(cat => ({
+    return combined.map((cat) => ({
       name: cat,
-      slug: cat.toLowerCase().replace(/[^a-z0-9]/g, "")
+      slug: cat.toLowerCase().replace(/[^a-z0-9]/g, ""),
     }));
   } catch (error) {
     console.warn("[portfolioService] getCategories fallback:", error?.code || error?.message || error);
+    if (activeOnly) {
+      const seen = new Set();
+      return DEFAULT_PORTFOLIO_PROJECTS.filter((p) => p.status === "published" && p.category)
+        .map((p) => p.category.trim())
+        .filter((cat) => {
+          const key = cat.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .map((cat) => ({
+          name: cat,
+          slug: cat.toLowerCase().replace(/[^a-z0-9]/g, ""),
+        }));
+    }
     return [
       { name: "Website", slug: "website" },
       { name: "Applications", slug: "applications" },
-      { name: "Digital Marketing", slug: "digitalmarketing" }
+      { name: "Digital Marketing", slug: "digitalmarketing" },
     ];
   }
 }

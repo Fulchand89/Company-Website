@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import { contactService } from "@/services/contactService";
+import {
+  validateCombinedPhone,
+  validateEmailAddress,
+  validateMessageText,
+  validatePersonName,
+} from "@/lib/form-validation";
 
 export async function POST(request) {
   try {
@@ -11,13 +17,21 @@ export async function POST(request) {
       );
     }
 
-    const { name, email, phone, message, service, details } = body;
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const service = typeof body.service === "string" ? body.service.trim().slice(0, 80) : null;
+    const details = typeof body.details === "string" ? body.details.trim().slice(0, 500) : null;
 
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "Name, email, and message are required fields" },
-        { status: 400 }
-      );
+    const validationError =
+      validatePersonName(name, "Full name", { required: true, minLength: 2, maxLength: 45 }) ||
+      validateEmailAddress(email) ||
+      validateCombinedPhone(phone, { required: true }) ||
+      validateMessageText(message, { required: true, minLength: 10, maxLength: 4000 });
+
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
     }
 
     const contact = await contactService.createContact({ name, email, phone, message, service, details });

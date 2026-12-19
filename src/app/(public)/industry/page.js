@@ -3,18 +3,8 @@
 import Image from "@/components/SiteImage";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import {
-  HeartPulse,
-  UtensilsCrossed,
-  Plane,
-  Building2,
-  Truck,
-  Share2,
-  Landmark,
-  ShoppingCart,
-  Store,
-  GraduationCap,
-} from "lucide-react";
+import { IndustryIconBadge } from "@/components/IndustryIcons";
+import ServiceTechStack from "@/components/ServiceTechStack";
 
 /* ────────────────────────────────────────────────────────────
    Industries Data
@@ -23,72 +13,72 @@ import {
 const industries = [
   {
     title: "Healthcare",
+    slug: "healthcare",
+    image: "/assets/images/industry/healthcare-hero.webp",
     desc: "Digital health platforms, EHR integrations, and patient portal solutions.",
-    icon: HeartPulse,
-    img: "/assets/images/topbar/img1.png",
     href: "/industry/healthcare",
   },
   {
     title: "Food & Restaurant",
+    slug: "restaurant",
+    image: "/assets/images/industry/restaurant-hero.webp",
     desc: "Online food ordering platforms and custom restaurant management systems.",
-    icon: UtensilsCrossed,
-    img: "/assets/images/topbar/img2.png",
     href: "/industry/restaurant",
   },
   {
     title: "Travel",
+    slug: "travel",
+    image: "/assets/images/industry/travel-hero.webp",
     desc: "Comprehensive travel booking engines and itinerary management systems.",
-    icon: Plane,
-    img: "/assets/images/topbar/img3.png",
     href: "/industry/travel",
   },
   {
     title: "Real Estate",
+    slug: "realestate",
+    image: "/assets/images/industry/realestate-hero.webp",
     desc: "Property listing portals, virtual tours, and real estate CRM platforms.",
-    icon: Building2,
-    img: "/assets/images/topbar/img4.png",
     href: "/industry/realestate",
   },
   {
     title: "Supply Chain",
+    slug: "supply-chain",
+    image: "/assets/images/industry/supply-chain-hero.webp",
     desc: "Real-time logistics tracking, warehouse management, and fleet systems.",
-    icon: Truck,
-    img: "/assets/images/topbar/img5.png",
     href: "/industry/supply-chain",
   },
   {
     title: "Social Media Platform",
+    slug: "social-media-platform",
+    image: "/assets/images/industry/social-media-hero.webp",
     desc: "Interactive community applications, messaging tools, and content networks.",
-    icon: Share2,
-    img: "/assets/images/topbar/img6.png",
     href: "/industry/social-media-platform",
   },
   {
     title: "Fintech Applications",
+    slug: "fintech-application",
+    image: "/assets/images/industry/fintech-hero.webp",
     desc: "Secure digital banking apps, payment gateways, and wallet solutions.",
-    icon: Landmark,
-    img: "/assets/images/topbar/img7.png",
     href: "/industry/fintech-application",
   },
   {
     title: "E-Commerce Solutions",
+    slug: "e-commerce",
+    image: "/assets/images/industry/ecommerce-hero.webp",
     desc: "High-converting online storefronts, shopping carts, and inventory portals.",
-    icon: ShoppingCart,
-    img: "/assets/images/topbar/img8.png",
     href: "/industry/e-commerce",
   },
   {
     title: "Retails",
+    slug: "retail",
+    image: "/assets/images/industry/retail-hero.webp",
     desc: "Retail POS applications, inventory sync, and omnichannel software.",
-    icon: Store,
-    img: "/assets/images/topbar/img9.png",
     href: "/industry/retail",
   },
   {
     title: "Tutors",
+    slug: "tutor",
+    image: "/assets/images/industry/tutor-hero.webp",
     desc: "E-learning platforms, virtual classrooms, and online tutoring portals.",
-    icon: GraduationCap,
-    img: "/assets/images/topbar/img10.png",
     href: "/industry/tutor",
   },
 ];
@@ -134,7 +124,18 @@ const stats = [
    Tech Logos
 ──────────────────────────────────────────────────────────── */
 
-const techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
+const techLogos = [
+  "react",
+  "nextjs",
+  "nodejs",
+  "python",
+  "flutter",
+  "laravel",
+  "shopify",
+  "postgresql",
+  "mongodb",
+  "wordpress",
+];
 
 export default function IndustryPage() {
   return (
@@ -172,26 +173,21 @@ export default function IndustryPage() {
             {/* Right Industry Cards */}
             <div className="lg:col-span-3 pt-6 lg:pt-10">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {industries.map((item, index) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={index}
-                      href={item.href}
-                      className="bg-gradient-to-b from-[#212227] to-[#16171a] rounded-3xl p-6 lg:p-7 flex flex-col gap-4 border border-white/10 hover:-translate-y-1 transition-all duration-300 hover:border-[#e52e42]/40 hover:shadow-2xl"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                          <Icon className="w-7 h-7 text-white" />
-                        </div>
-                        <h3 className="text-white font-bold text-lg lg:text-xl leading-snug">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="text-gray-300 text-sm lg:text-base leading-relaxed">{item.desc}</p>
-                    </Link>
-                  );
-                })}
+                {industries.map((item, index) => (
+                  <Link
+                    key={index}
+                    href={item.href}
+                    className="group bg-gradient-to-b from-[#212227] to-[#16171a] rounded-3xl p-6 lg:p-7 flex flex-col gap-4 border border-white/10 hover:-translate-y-1 transition-all duration-300 hover:border-[#e52e42]/40 hover:shadow-2xl"
+                  >
+                    <div className="flex items-center gap-4">
+                      <IndustryIconBadge slug={item.slug} size="lg" />
+                      <h3 className="text-white font-bold text-lg lg:text-xl leading-snug">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-gray-300 text-sm lg:text-base leading-relaxed">{item.desc}</p>
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -281,40 +277,46 @@ export default function IndustryPage() {
 
             {/* Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {industries.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={index}
-                    href={item.href}
-                    className="bg-gradient-to-b from-[#212227] to-[#16171a]
-                  rounded-3xl p-7 flex flex-col h-full border border-white/10
-                  hover:-translate-y-2 transition-all duration-300
-                  hover:border-[#e52e42]/40 hover:shadow-2xl group"
-                  >
-                    {/* Icon */}
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-5 group-hover:bg-[#b30d29] transition-colors duration-300">
-                      <Icon className="w-7 h-7 text-white" />
-                    </div>
+              {industries.map((item, index) => (
+                <Link
+                  key={index}
+                  href={item.href}
+                  className="bg-gradient-to-b from-[#212227] to-[#16171a]
+                rounded-3xl p-6 flex flex-col h-full border border-white/10
+                hover:-translate-y-2 transition-all duration-300
+                hover:border-[#e52e42]/40 hover:shadow-2xl group"
+                >
+                  {/* Domain Showcase Image */}
+                  <div className="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#0d111a]">
+                    <Image
+                      src={item.image}
+                      alt={`${item.title} Digital Solutions`}
+                      width={640}
+                      height={400}
+                      className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
 
-                    {/* Title */}
-                    <h3 className="text-xl lg:text-2xl font-bold text-white mb-3">
+                  {/* Icon + Title */}
+                  <div className="flex items-center gap-3.5 mb-3">
+                    <IndustryIconBadge slug={item.slug} size="md" />
+                    <h3 className="text-lg lg:text-xl font-bold text-white leading-snug">
                       {item.title}
                     </h3>
+                  </div>
 
-                    {/* Description */}
-                    <p className="text-gray-300 text-base leading-relaxed flex-1">
-                      {item.desc}
-                    </p>
+                  {/* Description */}
+                  <p className="text-gray-300 text-base leading-relaxed flex-1">
+                    {item.desc}
+                  </p>
 
-                    {/* Link */}
-                    <div className="mt-6 inline-flex items-center text-[#e52e42] font-semibold text-base group-hover:gap-2 transition-all duration-300">
-                      Explore Industry
-                      <span className="ml-1">→</span>
-                    </div>
-                  </Link>
-                );
-              })}
+                  {/* Link */}
+                  <div className="mt-6 inline-flex items-center text-[#e52e42] font-semibold text-base group-hover:gap-2 transition-all duration-300">
+                    Explore Industry
+                    <span className="ml-1">→</span>
+                  </div>
+                </Link>
+              ))}
             </div>
 
           </div>
@@ -368,23 +370,13 @@ export default function IndustryPage() {
         </section>
 
         {/* ================= TECHNOLOGY LOGOS ================= */}
-        <section className="py-16 lg:py-20 px-6 lg:px-10 overflow-hidden">
-          <div className="max-w-7xl mx-auto w-full">
-            <div className="flex gap-10 animate-[slide_20s_linear_infinite]">
-              {techLogos.map((logo, index) => (
-                <div key={index} className="flex-shrink-0">
-                  <Image
-                    src={`/assets/images/icon/tech${logo}.png`}
-                    alt={`Technology ${logo}`}
-                    width={90}
-                    height={60}
-                    className="object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ServiceTechStack
+          titlePrefix="Technologies"
+          titleColored="& Platforms"
+          titleSuffix="We Use"
+          subtitle="Scalable frontend, backend, mobile, cloud, and AI technologies powering every industry solution we deliver."
+          items={techLogos}
+        />
       </div>
     </>
   );

@@ -99,7 +99,7 @@ export default function SupplyChainPage() {
       title="Supply Chain"
       breadcrumb="Supply Chain"
       description="We design and develop robust, scalable supply chain management solutions that optimize logistics, reduce costs, and improve operational efficiency. From warehouse management to AI-powered demand forecasting — we deliver end-to-end supply chain technology tailored to your business."
-      heroImage="/assets/images/industry/I05.jpg"
+      heroImage="/assets/images/industry/supply-chain-hero.webp"
       solutionTitle="Supply Chain"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable supply chain solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}

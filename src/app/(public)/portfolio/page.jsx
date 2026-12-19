@@ -98,17 +98,30 @@ function PortfolioCard({ num, title, category, img, text, href, projectUrl, pref
   );
 }
 
+function matchesPortfolioCategory(projectCategory, targetId) {
+  const projectCat = (projectCategory || "").toLowerCase();
+  const active = (targetId || "").toLowerCase();
+  if (!active || active === "all") return true;
+  if (!projectCat) return false;
+  if (active === "web" || active === "website") {
+    return projectCat.includes("web") || projectCat === "website";
+  }
+  if (active === "mobile" || active === "applications") {
+    return projectCat.includes("app") || projectCat.includes("mobile") || projectCat === "applications";
+  }
+  if (active === "marketing" || active === "digitalmarketing" || active === "digital-marketing") {
+    return projectCat.includes("market") || projectCat.includes("digital");
+  }
+  const normalizedProject = projectCat.replace(/[^a-z0-9]/g, "");
+  return normalizedProject.includes(active) || active.includes(normalizedProject);
+}
+
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function PortfolioPage() {
   const [activeTab, setActiveTab] = useState("all");
   const [projects, setProjects] = useState([]);
-  const [categories, setCategories] = useState([
-    { id: "all", label: "All" },
-    { id: "website", label: "Website" },
-    { id: "applications", label: "Applications" },
-    { id: "digitalmarketing", label: "Digital Marketing" },
-  ]);
+  const [categories, setCategories] = useState([{ id: "all", label: "All" }]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [prefetchDocuments, setPrefetchDocuments] = useState(false);
@@ -138,21 +151,50 @@ export default function PortfolioPage() {
         }
         const data = await res.json();
 
-        if (data.data) {
-          setProjects(data.data);
-        }
+        const loadedProjects = Array.isArray(data.data) ? data.data : [];
+        setProjects(loadedProjects);
 
-        // Dynamically build category tabs from DB response
-        if (data.categories && data.categories.length > 0) {
-          const dynamicTabs = [
-            { id: "all", label: "All" },
-            ...data.categories.map((c) => ({
-              id: c.slug || c.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
-              label: c.name
-            }))
-          ];
-          setCategories(dynamicTabs);
-        }
+        // Dynamically build category tabs showing ONLY categories that have at least one project
+        const rawCategories =
+          Array.isArray(data.categories) && data.categories.length > 0
+            ? data.categories
+            : Array.from(
+                new Set(
+                  loadedProjects
+                    .map((p) => String(p.category || "").trim())
+                    .filter(Boolean)
+                )
+              ).map((name) => ({
+                name,
+                slug: name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+              }));
+
+        const populatedCategories = rawCategories.filter((c) => {
+          const tabId = c.slug || c.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+          return loadedProjects.some((p) => matchesPortfolioCategory(p.category, tabId));
+        });
+
+        // Append any project categories absent from data.categories
+        loadedProjects.forEach((p) => {
+          const name = String(p.category || "").trim();
+          if (!name) return;
+          const slug = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+          if (!populatedCategories.some((c) => (c.slug || c.name.toLowerCase().replace(/[^a-z0-9]/g, "")) === slug)) {
+            populatedCategories.push({ name, slug });
+          }
+        });
+
+        const dynamicTabs = [
+          { id: "all", label: "All" },
+          ...populatedCategories.map((c) => ({
+            id: c.slug || c.name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+            label: c.name,
+          })),
+        ];
+        setCategories(dynamicTabs);
+        setActiveTab((prev) =>
+          dynamicTabs.some((t) => t.id === prev) ? prev : "all"
+        );
       } catch (error) {
         console.warn("Portfolio fetch error:", error?.message || error);
         setLoadError("Unable to load portfolio projects right now.");
@@ -173,20 +215,7 @@ export default function PortfolioPage() {
   const filtered =
     activeTab === "all"
       ? projects
-      : projects.filter((p) => {
-          const projectCat = p.category?.toLowerCase() || "";
-          const active = activeTab.toLowerCase();
-          if (active === "web" || active === "website") {
-            return projectCat.includes("web") || projectCat === "website";
-          }
-          if (active === "mobile" || active === "applications") {
-            return projectCat.includes("app") || projectCat.includes("mobile") || projectCat === "applications";
-          }
-          if (active === "marketing" || active === "digitalmarketing" || active === "digital-marketing") {
-            return projectCat.includes("market") || projectCat.includes("digital");
-          }
-          return projectCat.replace(/[^a-z0-9]/g, "").includes(active) || active.includes(projectCat.replace(/[^a-z0-9]/g, ""));
-        });
+      : projects.filter((p) => matchesPortfolioCategory(p.category, activeTab));
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -219,33 +248,32 @@ export default function PortfolioPage() {
       {/* ── HERO ── */}
       <section className="hero-section">
         <div
-          className="flex items-center w-full text-white"
+          className="relative flex items-center w-full text-white pt-24 pb-8 lg:pt-28 lg:pb-10"
           style={{
             background:
               `${imageBackground("/assets/images/protfolio/protfolio-bg.webp")} center/cover no-repeat`,
-            minHeight: "500px",
-            padding: "80px 0",
           }}
         >
           <div className="max-w-7xl mx-auto w-full px-6 lg:px-10">
-            <div className="flex flex-wrap items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
               {/* Text Column */}
-              <div className="w-full lg:w-1/2 mb-4 mt-5 lg:mb-0 text-center lg:text-left">
+              <div className="text-center lg:text-left">
                 <h1 className="font-bold text-4xl md:text-5xl">Our Projects</h1>
-                <p className="text-xl mt-3">
+                <p className="text-xl mt-3 text-gray-200">
                   Delivering Innovation Through <br /> Every Project We Build
                 </p>
               </div>
 
               {/* Image Column */}
-              <div className="w-full lg:w-1/2 mt-5 text-center lg:text-right">
-                <div className="rounded-[0.75rem] shadow-lg overflow-hidden inline-block">
+              <div className="flex justify-center lg:justify-end">
+                <div className="rounded-2xl border border-white/15 shadow-2xl overflow-hidden max-w-[520px] w-full">
                   <Image
-                    src="/assets/images/protfolio/protfolio1.png"
-                    alt="Portfolio showcase"
-                    width={500}
-                    height={350}
-                    className="w-full h-auto rounded"
+                    src="/assets/images/service/uiux-responsive-devices.png"
+                    alt="Portfolio web and mobile showcase"
+                    width={520}
+                    height={340}
+                    priority
+                    className="w-full h-auto object-cover"
                   />
                 </div>
               </div>
@@ -255,10 +283,10 @@ export default function PortfolioPage() {
       </section>
 
       {/* ── TABS + PROJECTS ── */}
-      <section className="py-16 lg:py-20 px-6 lg:px-10">
+      <section className="pt-6 pb-14 lg:pt-8 lg:pb-16 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto w-full">
         {/* Dynamic Tab Pills */}
-        <ul className="flex flex-col md:flex-row md:flex-wrap justify-center items-stretch md:items-center gap-3 md:gap-4 mb-10 mt-0 mx-0 list-none p-0">
+        <ul className="flex flex-col md:flex-row md:flex-wrap justify-center items-stretch md:items-center gap-3 md:gap-4 mb-8 mt-0 mx-0 list-none p-0">
           {categories.map((tab) => (
             <li key={tab.id} className="w-full md:w-auto">
               <button

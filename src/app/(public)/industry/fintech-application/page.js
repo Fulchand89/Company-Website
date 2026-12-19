@@ -99,7 +99,7 @@ export default function FintechApplicationPage() {
       title="Fintech Applications"
       breadcrumb="Fintech Applications"
       description="We design and develop powerful, secure, and scalable fintech applications that transform the way businesses manage money, payments, and financial services. From digital banking to investment platforms — we deliver end-to-end fintech solutions tailored to your needs."
-      heroImage="/assets/images/industry/I02.jpg"
+      heroImage="/assets/images/industry/fintech-hero.webp"
       solutionTitle="Fintech Applications"
       solutionDesc="We combine strategy, technology, and innovation to deliver scalable fintech solutions. By leveraging industry-leading platforms and modern development practices."
       solutions={solutions}
