@@ -1,29 +1,59 @@
 export const metadata = {
-  title: "Python Web Development Services",
-  description: "Enterprise Django applications, high-performance FastAPI microservices, and AI/ML backend integrations engineered with Python.",
+  title: "Python Web Solutions for Global Businesses",
+  description:
+    "Gupta Tech Web builds Python web applications, APIs, and backend systems that handle complex data and real-time workflows for companies worldwide.",
+  keywords: [
+    "python web development",
+    "python development company",
+    "python development services",
+    "python app development",
+    "python backend development",
+    "web applications with python",
+    "python api development",
+    "custom python development",
+    "python development company in india",
+  ],
   alternates: {
     canonical: "https://guptatechweb.com/service/web/python",
   },
   openGraph: {
-    title: "Python Web Development Services | Gupta Tech Web",
-    description: "Enterprise Django applications, high-performance FastAPI microservices, and AI/ML backend integrations engineered with Python.",
+    title: "Python Web Solutions for Global Businesses | Gupta Tech Web",
+    description:
+      "Gupta Tech Web builds Python web applications, APIs, and backend systems that handle complex data and real-time workflows for companies worldwide.",
     url: "https://guptatechweb.com/service/web/python",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Python Web Development Services | Gupta Tech Web",
-    description: "Enterprise Django applications, high-performance FastAPI microservices, and AI/ML backend integrations engineered with Python.",
+    title: "Python Web Solutions for Global Businesses | Gupta Tech Web",
+    description:
+      "Gupta Tech Web builds Python web applications, APIs, and backend systems that handle complex data and real-time workflows for companies worldwide.",
   },
 };
 
 import ServiceAppDetailPage from "@/components/ServiceAppDetailPage";
 
 const features = [
-  "Django MVC architecture for enterprise software with ORM security and built-in admin tools.",
-  "FastAPI asynchronous microservices engineered for high-throughput REST & GraphQL APIs.",
-  "AI/ML integration wrapping PyTorch, TensorFlow, and OpenAI models in scalable API endpoints.",
-  "Celery and Redis distributed task queues for heavy background data processing.",
+  {
+    title: "Faster Development Cycles",
+    desc: "Frameworks like Django and Flask allow rapid application development without compromising quality.",
+  },
+  {
+    title: "Efficient Data Management",
+    desc: "Python handles large datasets, multi-database operations, and concurrent requests effectively.",
+  },
+  {
+    title: "Strong Security",
+    desc: "Built-in security practices reduce vulnerabilities for applications handling sensitive global data.",
+  },
+  {
+    title: "Flexible Integration",
+    desc: "Seamlessly connects with APIs, analytics tools, and cloud services for operational efficiency.",
+  },
+  {
+    title: "Maintainable Architecture",
+    desc: "Readable, modular code allows businesses to update or expand applications without disrupting operations.",
+  },
 ];
 
 const steps = [
@@ -34,112 +64,125 @@ const steps = [
   },
   {
     num: "02",
-    title: "Django / FastAPI Engineering",
-    bullets: ["Clean Pythonic coding", "SQLAlchemy / Django ORM", "Pydantic validation layers"],
+    title: "Django, Flask & FastAPI Dev",
+    bullets: ["Clean Pythonic coding", "SQLAlchemy & Django ORM", "Validation & auth layers"],
   },
   {
     num: "03",
-    title: "AI Pipeline & Queue Integration",
-    bullets: ["Celery background tasks", "AI/ML model inference endpoints", "Redis session caching"],
+    title: "Data & Cloud Integration",
+    bullets: ["Background task queues", "Analytics & AI pipelines", "Cloud API integrations"],
   },
   {
     num: "04",
-    title: "Automated QA & Cloud Launch",
-    bullets: ["PyTest automated test suite", "Docker containerization", "AWS ECS / Kubernetes setup"],
+    title: "Automated QA & Global Launch",
+    bullets: ["PyTest automated test suite", "Docker containerization", "AWS / GCP / Azure rollout"],
   },
 ];
 
 const servicesList = [
-  "Enterprise Django Web Applications",
-  "High-Speed FastAPI Microservices",
-  "AI & Machine Learning Model API Integration",
-  "Asynchronous Background Task Queues (Celery)",
-  "Custom Web Scraping & Data Extraction Pipeline",
-  "Python Backend Refactoring & Upgrades",
-  "Data Analytics & BI Dashboards",
-  "Maintenance & AWS Cloud Management",
+  {
+    title: "Python Web Development",
+    desc: "We create interactive websites and portals with structured architecture, optimized for performance and maintainability.",
+  },
+  {
+    title: "Python Application Development",
+    desc: "Enterprise-level applications that manage complex workflows, background tasks, and multi-database operations efficiently.",
+  },
+  {
+    title: "Custom Python Solutions",
+    desc: "Business-specific modules and integrations for automation, reporting, and operational efficiency.",
+  },
+  {
+    title: "Python Backend Development",
+    desc: "Server-side development handling asynchronous requests, database management, and operational processes for global applications.",
+  },
+  {
+    title: "Python API Development",
+    desc: "Secure and high-performance RESTful or GraphQL APIs to integrate internal systems or third-party platforms.",
+  },
+  {
+    title: "Web Applications with Python",
+    desc: "Real-time dashboards and data-driven platforms that help companies make informed decisions quickly.",
+  },
 ];
 
 const whyItems = [
   {
-    title: "Senior Python Engineers",
-    desc: "Our team writes clean, idiomatic Python adhering strictly to PEP 8 standards and asynchronous design patterns.",
+    title: "Global Python Engineering",
+    desc: "We write clean, readable, and modular Python code using Django, Flask, and FastAPI for multi-region reliability.",
   },
   {
-    title: "Native AI & Data Integration",
-    desc: "We connect modern web frontends directly to custom machine learning models, vector databases, and LLM APIs.",
+    title: "Data-Driven & AI Ready",
+    desc: "We connect modern web applications seamlessly with analytics engines, machine learning pipelines, and cloud services.",
   },
   {
     title: "High-Concurrency Async Pipelines",
-    desc: "Using FastAPI, asyncio, and Celery, we build web backends capable of processing thousands of concurrent requests smoothly.",
+    desc: "Using FastAPI and distributed queues, our Python backends handle real-time workflows and concurrent requests smoothly.",
   },
 ];
 
 const faqs = [
   {
-    q: "Why choose Python for web backend development?",
-    a: "Python offers unmatched readability, a vast library ecosystem, rapid prototyping speed, enterprise frameworks like Django and FastAPI, and native compatibility with AI/ML tools.",
+    q: "Why Choose Gupta Tech Web for Python Development?",
+    a: "We combine Python expertise with practical solutions to deliver secure, high-performing web applications that support operations across global markets.",
   },
   {
-    q: "What is the difference between Django and FastAPI?",
-    a: "Django is a full-featured 'batteries-included' framework ideal for complex web applications with ORMs and admin panels, while FastAPI is an ultra-fast, async-native framework specialized for high-concurrency microservices and APIs.",
+    q: "How does Python support complex, multi-region applications?",
+    a: "Python frameworks and asynchronous tools allow smooth handling of concurrent operations, distributed data, and high-volume requests.",
   },
   {
-    q: "How do you integrate AI/ML models into Python web applications?",
-    a: "We wrap Machine Learning models (TensorFlow, PyTorch, Scikit-learn, OpenAI APIs) inside asynchronous FastAPI or Celery tasks, exposing clean REST endpoints for frontend consumption.",
+    q: "What are the key frameworks used in Python development?",
+    a: "Django offers full-stack development with prebuilt modules; Flask provides minimalistic APIs; FastAPI enables high-speed asynchronous systems for real-time applications.",
   },
   {
-    q: "How does Python handle heavy background calculations?",
-    a: "We use distributed queue systems like Celery powered by Redis or RabbitMQ to offload heavy calculations, email dispatches, and image processing from the main web server thread.",
+    q: "Can Python integrate with cloud platforms and analytics tools?",
+    a: "Yes. Python supports integration with AWS, Google Cloud, Azure, and business analytics platforms for seamless global operations.",
   },
   {
-    q: "Which databases work best with Python backends?",
-    a: "Python integrates seamlessly with PostgreSQL, MySQL, MongoDB, and Redis. We use SQLAlchemy or Django ORM for secure database operations and query optimization.",
-  },
-  {
-    q: "How do you secure Python web applications?",
-    a: "We enforce JWT/OAuth2 authentication, strict CORS policies, input validation via Pydantic, environment variable encryption, and SQL injection protection through ORM parameters.",
+    q: "How does Python ensure application security?",
+    a: "Through secure session management, encryption, input validation, and framework best practices, Python protects sensitive business and customer data.",
   },
 ];
 
 export default function PythonDevelopmentPage() {
   return (
     <ServiceAppDetailPage
-      heroTitlePrefix="Custom "
-      heroTitleColored="Python Web &amp; AI Backend"
-      heroTitleSuffix=" Development"
-      heroDesc1="Build scalable web applications, asynchronous APIs, and AI-powered backends using Python frameworks including Django, FastAPI, and Flask. We construct robust server architectures, machine learning model wrappers, and data processing engines."
-      heroDesc2="Our Python engineering team builds enterprise solutions designed for high performance, ironclad security, and seamless cloud integration."
-      heroImage="/assets/images/service/web/python-hero.png"
-      aboutTitlePrefix="Scalable Web &amp; Intelligent Backends With "
-      aboutTitleColored="Python Frameworks"
-      aboutTitleSuffix=""
-      aboutDesc1="Python is the foundation of modern data science, artificial intelligence, and scalable enterprise web backends. We leverage Django and FastAPI to engineer secure, maintainable web systems tailored to your technical strategy."
-      aboutDesc2="From async API development to distributed task processing and LLM integrations, our Python applications deliver reliable server execution at scale."
-      aboutImage1="/assets/images/service/web/python-about1.png"
-      aboutImage2="/assets/images/service/web/python-about2.png"
+      heroTitlePrefix="Python Web "
+      heroTitleColored="Development Company"
+      heroTitleSuffix=""
+      heroDesc1="Gupta Tech Web provides comprehensive Python development solutions for businesses worldwide."
+      heroDesc2="We design web applications, backend systems, and APIs capable of handling complex data, automating workflows, and supporting real-time operations using proven frameworks like Django and Flask for secure, high-performing digital solutions."
+      heroImage="/assets/images/service/ai-automation-hero.jpg"
+      aboutTitlePrefix="About Python: "
+      aboutTitleColored="Powering Web Applications"
+      aboutTitleSuffix="Globally"
+      aboutDesc1="Python is a versatile programming language widely used for backend development, web applications, and data-driven solutions. Its frameworks — Django for structured projects, Flask for lightweight APIs, FastAPI for asynchronous systems — allow businesses to process large volumes of data and manage multi-region operations effectively."
+      aboutDesc2="Python supports integration with cloud services, analytics tools, and external APIs, enabling companies to maintain secure, high-performance applications. Its readable syntax and modular structure make code easier to maintain and adapt, providing long-term reliability for businesses operating worldwide."
+      aboutImage1="/assets/images/service/web/backend-architecture-light.jpg"
+      aboutImage2="/assets/images/service/web/web-features-light.jpg"
+      featuresTitle="Benefits of Using Python for Businesses"
       features={features}
       steps={steps}
-      servicesTitlePrefix="Services Provided by Our "
-      servicesTitleColored="Python Developers"
-      servicesTitleSuffix=""
-      servicesDesc="Discover our specialized Python development services spanning web applications, APIs, and AI backend pipelines."
+      servicesTitlePrefix="Our "
+      servicesTitleColored="Python Development"
+      servicesTitleSuffix="Services"
+      servicesDesc="Our Python services focus on building practical applications that address real-world business challenges."
       servicesList={servicesList}
       scalableTitleLine1="Asynchronous & Powerful"
       scalableTitleLine2="Python Web Platforms"
-      scalableTitleLine3="& AI API Engines"
-      scalableImage="/assets/images/service/web/python-scalable.png"
+      scalableTitleLine3="& Real-Time API Engines"
+      scalableImage="/assets/images/service/database-cloud-hero.jpg"
       whyChooseTitlePrefix="Why Partner With "
       whyChooseTitleColored="Gupta Tech Web"
-      whyChooseTitleSuffix=" for Python"
-      whyChooseDesc="We combine deep backend software architecture experience with cutting-edge Python async frameworks and AI tools."
+      whyChooseTitleSuffix="for Python"
+      whyChooseDesc="We combine deep backend software architecture experience with proven Python frameworks and cloud tools."
       whyItems={whyItems}
       whyRightTitle="Enterprise Python Architecture"
-      whyRightDesc1="Our Python backends are modular, thoroughly tested with PyTest, and documented using OpenAPI specs."
-      whyRightDesc2="We deploy Python microservices using Docker containers and automated CI/CD pipelines on AWS, GCP, or Azure."
+      whyRightDesc1="Our Python backends are modular, thoroughly tested with PyTest, and documented for rapid team collaboration."
+      whyRightDesc2="We deploy Python services using Docker containers and automated CI/CD pipelines across AWS, GCP, and Azure."
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our Python"
-      techStackTitleSuffix=" Stack"
+      techStackTitleSuffix="Stack"
       techLogos={[
         "python",
         "django",
@@ -154,9 +197,10 @@ export default function PythonDevelopmentPage() {
         "aws",
         "cloudflare",
       ]}
-      faqDesc="Clear answers to common questions about custom Python web application and API engineering."
+      faqSubtitle="Python Web Development FAQs"
+      faqDesc="Explore how Gupta Tech Web engineers secure, high-performing Python web applications, APIs, and automated workflows."
       faqs={faqs}
-      bannerTitle="Accelerate Your Platform With Python & AI Backends"
+      bannerTitle="Unlock Smarter Web Applications Using Python"
       bannerCtaText="Get Our Quote →"
       bannerCtaHref="/contact"
     />

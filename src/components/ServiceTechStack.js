@@ -1034,6 +1034,69 @@ const TECH_CATALOG = {
       </svg>
     ),
   },
+  angular: {
+    name: "Angular",
+    accent: "#DD0031",
+    renderIcon: () => (
+      <svg viewBox="0 0 48 48" className="w-9 h-9" aria-hidden="true">
+        <polygon points="24,6 40,12 37.5,33.5 24,42 10.5,33.5 8,12" fill="#DD0031" />
+        <polygon points="24,6 40,12 37.5,33.5 24,42" fill="#C3002F" />
+        <path d="M24 12L14 34H18.2L20.2 29H27.8L29.8 34H34L24 12ZM21.6 25.5L24 19.6L26.4 25.5H21.6Z" fill="#FFFFFF" />
+      </svg>
+    ),
+  },
+  "rest-api": {
+    name: "REST APIs",
+    accent: "#38BDF8",
+    renderIcon: () => (
+      <svg viewBox="0 0 48 48" className="w-9 h-9" aria-hidden="true">
+        <rect x="6" y="10" width="36" height="28" rx="8" fill="#0F172A" stroke="#38BDF8" strokeWidth="2" />
+        <path d="M16 19L11 24L16 29M32 19L37 24L32 29M26 17L22 31" stroke="#38BDF8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </svg>
+    ),
+  },
+  magento: {
+    name: "Magento",
+    accent: "#EE672F",
+    renderIcon: () => (
+      <svg viewBox="0 0 48 48" className="w-9 h-9" aria-hidden="true">
+        <polygon points="24,6 39,14.7 39,32 34.5,34.6 34.5,17.3 24,11.2 13.5,17.3 13.5,34.6 9,32 9,14.7" fill="#EE672F" />
+        <polygon points="26.2,19 26.2,36.8 24,38.1 21.8,36.8 21.8,19 17.5,21.5 17.5,37.2 24,41 30.5,37.2 30.5,21.5" fill="#F27A3F" />
+      </svg>
+    ),
+  },
+  bigcommerce: {
+    name: "BigCommerce",
+    accent: "#34313F",
+    renderIcon: () => (
+      <svg viewBox="0 0 48 48" className="w-9 h-9" aria-hidden="true">
+        <polygon points="38,8 8,38 38,38" fill="#FFFFFF" />
+        <polygon points="38,8 22,24 38,24" fill="#60A5FA" opacity="0.85" />
+      </svg>
+    ),
+  },
+  prestashop: {
+    name: "PrestaShop",
+    accent: "#DF0067",
+    renderIcon: () => (
+      <svg viewBox="0 0 48 48" className="w-9 h-9" aria-hidden="true">
+        <circle cx="24" cy="24" r="18" fill="#1F2937" stroke="#DF0067" strokeWidth="2.2" />
+        <path d="M16 30C16 23 20 17 26.5 17C30.5 17 33 19.5 33 23C33 27 29.5 29.5 24 29.5H20V34H16V30ZM20 25.5H24.2C27.2 25.5 29 24.4 29 22.8C29 21.3 27.6 20.5 25.2 20.5C22 20.5 20 22.6 20 25.5Z" fill="#FFFFFF" />
+      </svg>
+    ),
+  },
+  stripe: {
+    name: "Payment Gateways",
+    accent: "#635BFF",
+    renderIcon: () => (
+      <svg viewBox="0 0 48 48" className="w-9 h-9" aria-hidden="true">
+        <rect x="6" y="11" width="36" height="26" rx="6" fill="#635BFF" />
+        <rect x="6" y="17" width="36" height="5" fill="#1E1B4B" />
+        <rect x="11" y="27" width="12" height="4" rx="1.5" fill="#A5B4FC" />
+        <circle cx="34" cy="29" r="3.5" fill="#34D399" />
+      </svg>
+    ),
+  },
 };
 
 export const DEFAULT_TECH_ITEMS = [

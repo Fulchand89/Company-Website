@@ -258,11 +258,11 @@ export default function ApplicationDesignPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux1.png"
+                src="/assets/images/service/web/web-about-light.jpg"
                 alt="Secure app interfaces layouts"
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover shadow-sm"
+                width={640}
+                height={360}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>

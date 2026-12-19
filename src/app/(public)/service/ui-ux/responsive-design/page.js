@@ -239,13 +239,13 @@ export default function ResponsiveDesignPage() {
             </p>
           </div>
           <div className="flex justify-center lg:justify-end">
-            <div className="bg-[#18181c] p-6 rounded-2xl border border-white/10 w-full max-w-lg shadow-2xl">
+            <div className="bg-[#18181c] p-4 rounded-2xl border border-white/10 w-full max-w-lg shadow-2xl">
               <Image
-                src="/assets/images/service/ui-ux1.png"
+                src="/assets/images/service/uiux-app-showcase.png"
                 alt="Responsive Device Adaptations preview"
-                width={550}
-                height={350}
-                className="w-full h-auto object-contain rounded-xl"
+                width={640}
+                height={360}
+                className="w-full h-auto object-cover rounded-xl"
               />
             </div>
           </div>

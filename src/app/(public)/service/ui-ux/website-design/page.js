@@ -156,11 +156,11 @@ export default function WebsiteDesignPage() {
           {/* Right Hero Image */}
           <div className="flex justify-center">
             <Image
-              src="/assets/images/service/ui-ux1.png"
+              src="/assets/images/service/web/web-hero.jpg"
               alt="Website Design Mockups"
-              width={600}
-              height={375}
-              className="w-full max-w-xl h-auto object-contain rounded-2xl"
+              width={640}
+              height={360}
+              className="w-full max-w-xl h-auto object-cover rounded-2xl border border-white/10 shadow-2xl"
               priority
             />
           </div>

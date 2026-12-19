@@ -284,11 +284,11 @@ export default function MobileAppDevelopmentPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/mobile-app/mobile3.png"
-                alt="Important Features for Mobile App"
-                width={500}
-                height={400}
-                className="w-full h-auto object-contain"
+                src="/assets/images/service/web/web-features-light.jpg"
+                alt="Mobile App Engineering Performance and Security Standards"
+                width={640}
+                height={360}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
           </div>

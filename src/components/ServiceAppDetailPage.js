@@ -57,10 +57,12 @@ export default function ServiceAppDetailPage({
   aboutTitleSuffix,
   aboutDesc1,
   aboutDesc2,
-  aboutImage1 = "/assets/images/service/web/web-about1.png",
-  aboutImage2 = "/assets/images/service/web/web-about2.png",
+  aboutImage1 = "/assets/images/service/web/web-about-light.jpg",
+  aboutImage2 = "/assets/images/service/web/web-features-light.jpg",
+  featuresTitle = "Key Features & Benefits",
   features = [],
   steps = [],
+  howWeWorkDesc = "We combine strategy, technology, and innovation to deliver scalable, high-performance solutions. By leveraging modern frameworks and best practices, we ensure high speed, iron-clad security, and a seamless user experience.",
   servicesTitlePrefix,
   servicesTitleColored,
   servicesTitleSuffix,
@@ -75,7 +77,7 @@ export default function ServiceAppDetailPage({
     "Enterprise security hardening, SSL & encrypted data layers",
     "Cloud auto-scaling, CDN caching & real-time telemetry",
   ],
-  scalableImage = "/assets/images/service/web/web-scalable.png",
+  scalableImage = "/assets/images/service/web/web-scalable-dark.jpg",
   whyChooseTitlePrefix,
   whyChooseTitleColored,
   whyChooseTitleSuffix,
@@ -127,10 +129,10 @@ export default function ServiceAppDetailPage({
             <div className="flex justify-center">
               <Image
                 src={heroImage}
-                alt={heroTitlePrefix + heroTitleColored + heroTitleSuffix}
-                width={600}
-                height={375}
-                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
+                alt={`${heroTitlePrefix || ""}${heroTitleColored || ""}${heroTitleSuffix || ""}`}
+                width={640}
+                height={360}
+                className="w-full max-w-xl h-auto object-cover rounded-2xl border border-white/10 shadow-2xl"
                 priority
               />
             </div>
@@ -173,13 +175,22 @@ export default function ServiceAppDetailPage({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-2xl font-bold text-[#111827] mb-6">
-                Key Features/Benefits
+                {featuresTitle}
               </h3>
               <ul className="space-y-4 text-gray-600 text-xs sm:text-sm leading-relaxed">
                 {features.map((f, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="text-[#b30d29] font-bold text-base">•</span>
-                    <span>{f}</span>
+                    {typeof f === "string" ? (
+                      <span>{f}</span>
+                    ) : (
+                      <span>
+                        <strong className="text-[#111827] font-semibold">
+                          {f.title}:{" "}
+                        </strong>
+                        {f.desc}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -188,9 +199,9 @@ export default function ServiceAppDetailPage({
               <Image
                 src={aboutImage2}
                 alt="Key features and engineering standards"
-                width={600}
-                height={375}
-                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
+                width={640}
+                height={360}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
           </div>
@@ -205,7 +216,7 @@ export default function ServiceAppDetailPage({
               How We <span className="text-[#b30d29]">Work</span>
             </h2>
             <p className="text-gray-400 mt-3 max-w-3xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
-              We combine strategy, technology, and innovation to deliver scalable, high-performance solutions. By leveraging modern frameworks and native best practices, we ensure high speed, iron-clad security, and a seamless application experience.
+              {howWeWorkDesc}
             </p>
           </div>
 
@@ -252,18 +263,48 @@ export default function ServiceAppDetailPage({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {servicesList.map((item, i) => (
-              <div
-                key={i}
-                className="p-5 rounded-2xl bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] text-center flex items-center justify-center min-h-[80px]"
-              >
-                <span className="font-semibold text-xs sm:text-sm text-[#111827] leading-snug">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
+          {servicesList.some((item) => typeof item !== "string") ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {servicesList.map((item, i) => {
+                const isString = typeof item === "string";
+                const title = isString ? item : item.title;
+                const desc = isString ? "" : item.desc;
+                return (
+                  <div
+                    key={i}
+                    className="p-6 rounded-2xl bg-white border border-gray-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:border-[#b30d29]/40 hover:shadow-md transition flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-[#b30d29] font-bold text-xs mb-4">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-bold text-base text-[#111827] mb-2.5 leading-snug">
+                        {title}
+                      </h3>
+                      {desc && (
+                        <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                          {desc}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {servicesList.map((item, i) => (
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.05)] text-center flex items-center justify-center min-h-[80px]"
+                >
+                  <span className="font-semibold text-xs sm:text-sm text-[#111827] leading-snug">
+                    {item}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -299,9 +340,9 @@ export default function ServiceAppDetailPage({
               <Image
                 src={scalableImage}
                 alt="Scalable solutions architecture"
-                width={600}
-                height={375}
-                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
+                width={640}
+                height={360}
+                className="w-full max-w-xl h-auto object-cover rounded-2xl border border-white/10 shadow-2xl"
               />
             </div>
           </div>

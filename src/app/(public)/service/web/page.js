@@ -43,17 +43,46 @@ const features = [
 ];
 
 /* ─────────────────────────────────────────────
-   Services Grid (8 Pill Cards)
+   Web Services Directory (Frontend, Backend, CMS & E-Commerce)
 ───────────────────────────────────────────── */
-const servicesList = [
-  { title: "Laravel Development", desc: "Enterprise PHP MVC apps, Sanctum APIs & Horizon queues.", href: "/service/web/laravel" },
-  { title: "React.js Development", desc: "Interactive SPAs, SaaS dashboards & component systems.", href: "/service/web/react" },
-  { title: "Vue.js & Nuxt Apps", desc: "Lightweight reactive frontends and SSR web portals.", href: "/service/web/vue" },
-  { title: "MERN Stack Platforms", desc: "End-to-end JavaScript apps with Node.js and MongoDB.", href: "/service/web/mern" },
-  { title: "Python & AI Backends", desc: "Django, FastAPI, Celery pipelines and LLM wrappers.", href: "/service/web/python" },
-  { title: "ASP.NET Core & C#", desc: "Secure enterprise backends, Blazor and Azure cloud apps.", href: "/service/web/dotnet" },
-  { title: "Shopify & Shopify Plus", desc: "High-converting themes, custom apps & headless stores.", href: "/service/web/shopify" },
-  { title: "WordPress Engineering", desc: "Fast custom themes, WooCommerce & headless CMS.", href: "/service/web/wordpress" },
+const webGroups = [
+  {
+    heading: "Frontend Technologies",
+    sub: "Interactive SPAs, SSR web platforms, and reusable component architectures.",
+    items: [
+      { title: "React.js Development", desc: "Component-based SPAs, virtual DOM speed & dynamic UI.", href: "/service/web/react" },
+      { title: "Vue.js Development", desc: "Lightweight reactive interfaces & progressive web apps.", href: "/service/web/vue" },
+      { title: "Angular Development", desc: "Structured TypeScript enterprise apps & Angular 17+ SPAs.", href: "/service/web/angular" },
+      { title: "Next.js (React SSR)", desc: "Server-side rendering, SSG & SEO-optimized React platforms.", href: "/service/web/nextjs" },
+    ],
+  },
+  {
+    heading: "Backend & Full-Stack Engineering",
+    sub: "High-concurrency APIs, microservices, and database-driven server systems.",
+    items: [
+      { title: "Node.js Development", desc: "Non-blocking event-driven backends & real-time services.", href: "/service/web/nodejs" },
+      { title: "Express.js Development", desc: "Lightweight middleware routing & fast RESTful APIs.", href: "/service/web/expressjs" },
+      { title: "PHP Development", desc: "Database-driven web portals, OOP modules & API layers.", href: "/service/web/php" },
+      { title: "Python Web Development", desc: "Django, Flask & FastAPI backends for complex workflows.", href: "/service/web/python" },
+      { title: "REST APIs & Integrations", desc: "Stateless API architecture, webhooks & system connectivity.", href: "/service/web/rest-apis" },
+      { title: "Java Enterprise Systems", desc: "Multithreaded Spring Boot & enterprise web platforms.", href: "/service/app/java" },
+      { title: "Laravel Development", desc: "Enterprise PHP MVC apps, Sanctum APIs & Horizon queues.", href: "/service/web/laravel" },
+      { title: "ASP.NET Core & C#", desc: "Secure Microsoft .NET 8 backends & Azure microservices.", href: "/service/web/dotnet" },
+      { title: "MERN Stack Platforms", desc: "Full-stack MongoDB, Express, React & Node applications.", href: "/service/web/mern" },
+    ],
+  },
+  {
+    heading: "CMS & E-Commerce Platforms",
+    sub: "Conversion-focused online storefronts, custom themes, plugins, and payment sync.",
+    items: [
+      { title: "WordPress Development", desc: "Custom themes, plugins, WooCommerce & SEO-ready CMS.", href: "/service/web/wordpress" },
+      { title: "Shopify & Shopify Plus", desc: "Custom Liquid themes, private apps & store migrations.", href: "/service/web/shopify" },
+      { title: "WooCommerce Stores", desc: "Flexible WordPress online stores, plugins & payment sync.", href: "/service/web/woocommerce" },
+      { title: "Magento Development", desc: "Large-catalog stores, custom extensions & migrations.", href: "/service/web/magento" },
+      { title: "BigCommerce Solutions", desc: "API-first B2B storefronts & headless open-SaaS commerce.", href: "/service/web/bigcommerce" },
+      { title: "PrestaShop Stores", desc: "Open-source multi-language & multi-currency online stores.", href: "/service/web/prestashop" },
+    ],
+  },
 ];
 
 /* ─────────────────────────────────────────────
@@ -66,7 +95,7 @@ const whyItems = [
   },
   {
     title: "Modern Tech Architecture",
-    desc: "We leverage cutting-edge frameworks like React, Next.js, Node.js, and Laravel to deliver blazingly fast page load speeds and seamless user experiences.",
+    desc: "We leverage cutting-edge frameworks like React, Next.js, Angular, Node.js, Python, and Laravel to deliver blazingly fast page load speeds and seamless user experiences.",
   },
   {
     title: "Ironclad Security & SEO",
@@ -80,22 +109,22 @@ const whyItems = [
 const techLogos = [
   "react",
   "nextjs",
+  "angular",
+  "vue",
   "typescript",
-  "javascript",
   "nodejs",
   "express",
-  "html5",
-  "css3",
-  "tailwind",
+  "rest-api",
   "laravel",
   "php",
   "python",
+  "java",
   "wordpress",
   "shopify",
-  "vue",
+  "woocommerce",
+  "magento",
   "postgresql",
   "mongodb",
-  "cloudflare",
 ];
 
 /* ─────────────────────────────────────────────
@@ -104,7 +133,7 @@ const techLogos = [
 const faqs = [
   {
     q: "What technologies do you use for website development?",
-    a: "We build custom websites using modern technologies including React.js, Next.js, Node.js, Python (Django/FastAPI), PHP (Laravel), .NET, and headless CMS platforms like Strapi and Contentful. Our stack is chosen based on your performance, SEO, and scalability requirements.",
+    a: "We build custom websites using modern technologies including React.js, Next.js, Vue.js, Angular, Node.js, Express.js, Python (Django/Flask/FastAPI), PHP (Laravel), Java, .NET, and e-commerce/CMS platforms like WordPress, Shopify, WooCommerce, Magento, BigCommerce, and PrestaShop.",
   },
   {
     q: "How long does it take to build a custom website?",
@@ -190,18 +219,18 @@ export default function WebsiteDevelopmentPage() {
                 At Gupta Tech Web, we engineer fast, secure, scalable, and responsive web platforms tailored to elevate your business presence and drive digital conversions.
               </p>
               <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed">
-                Whether you need a corporate business site, custom web application, enterprise portal, or headless CMS integration, our engineering team crafts web solutions that combine modern UX design with powerful server performance.
+                Whether you need a corporate business site, custom web application, REST API backend, or high-converting e-commerce store, our engineering team crafts web solutions that combine modern UX design with powerful server performance.
               </p>
             </div>
 
             {/* Right Hero Image */}
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/web/web-hero.png"
+                src="/assets/images/service/web/web-hero.jpg"
                 alt="Custom Website Development Services in India"
-                width={600}
-                height={375}
-                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
+                width={640}
+                height={360}
+                className="w-full max-w-xl h-auto object-cover rounded-2xl border border-white/10 shadow-2xl"
                 priority
               />
             </div>
@@ -216,11 +245,11 @@ export default function WebsiteDevelopmentPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/web/web-about1.png"
+                src="/assets/images/service/web/web-about-light.jpg"
                 alt="Custom Web Engineering Solutions"
-                width={550}
-                height={350}
-                className="w-full h-auto rounded-2xl object-cover shadow-sm"
+                width={640}
+                height={360}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>
@@ -253,11 +282,11 @@ export default function WebsiteDevelopmentPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/web/web-about2.png"
+                src="/assets/images/service/web/web-features-light.jpg"
                 alt="Website Development Features"
-                width={600}
-                height={375}
-                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
+                width={640}
+                height={360}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
           </div>
@@ -305,47 +334,49 @@ export default function WebsiteDevelopmentPage() {
         </div>
       </section>
 
-      {/* ══════════════ 4. SERVICES USED BY DEVELOPERS ══════════════ */}
+      {/* ══════════════ 4. FULL WEB ENGINEERING & CMS CAPABILITIES ══════════════ */}
       <section className="bg-white py-16 lg:py-20 px-6 lg:px-10 text-black">
         <div className="max-w-7xl mx-auto w-full">
-          <div className="mb-10">
+          <div className="mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-[#111827] mb-3">
               Services Offered by Our{" "}
               <span className="text-[#b30d29]">Web Development</span> Specialists
             </h2>
             <p className="text-gray-600 text-xs sm:text-sm md:text-base max-w-3xl">
-              From enterprise SaaS portals to high-converting commercial platforms, we deliver end-to-end web engineering capabilities.
+              Explore our complete frontend frameworks, backend systems, REST API services, and CMS/e-commerce platforms.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {servicesList.map((item, i) => (
-              <Link
-                key={i}
-                href={item.href}
-                className="group p-6 rounded-2xl bg-white border border-gray-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:border-[#b30d29] hover:shadow-md transition flex flex-col justify-between min-h-[130px] no-underline"
-              >
-                <div>
-                  <span className="font-bold text-sm text-[#111827] group-hover:text-[#b30d29] transition block mb-2">
-                    {item.title}
-                  </span>
-                  <p className="text-xs text-gray-600 leading-relaxed">
-                    {item.desc}
-                  </p>
+          <div className="space-y-12">
+            {webGroups.map((group) => (
+              <div key={group.heading}>
+                <div className="mb-5">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111827]">{group.heading}</h3>
+                  <p className="text-xs sm:text-sm text-gray-600 mt-1">{group.sub}</p>
                 </div>
-                <span className="text-xs font-semibold text-[#b30d29] mt-4 inline-block">
-                  Explore →
-                </span>
-              </Link>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group p-6 rounded-2xl bg-white border border-gray-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:border-[#b30d29] hover:shadow-md transition flex flex-col justify-between min-h-[130px] no-underline"
+                    >
+                      <div>
+                        <span className="font-bold text-sm text-[#111827] group-hover:text-[#b30d29] transition block mb-2">
+                          {item.title}
+                        </span>
+                        <p className="text-xs text-gray-600 leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                      <span className="text-xs font-semibold text-[#b30d29] mt-4 inline-block">
+                        Explore →
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
-          <div className="mt-6 text-center">
-            <Link
-              href="/service/web/php"
-              className="text-xs sm:text-sm font-semibold text-[#b30d29] hover:underline"
-            >
-              Also offering Custom Modern PHP 8+ Web Development →
-            </Link>
           </div>
         </div>
       </section>
@@ -374,11 +405,11 @@ export default function WebsiteDevelopmentPage() {
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
-                src="/assets/images/service/web/web-scalable.png"
+                src="/assets/images/service/web/web-scalable-dark.jpg"
                 alt="Powerful & Scalable Web Solutions"
-                width={600}
-                height={375}
-                className="w-full max-w-xl h-auto object-contain rounded-2xl border border-white/10 shadow-2xl"
+                width={640}
+                height={360}
+                className="w-full max-w-xl h-auto object-cover rounded-2xl border border-white/10 shadow-2xl"
               />
             </div>
           </div>

@@ -1,143 +1,185 @@
 export const metadata = {
-  title: "Java Mobile & Backend Development",
-  description: "Leverage Java's enterprise-grade stability to build powerful mobile apps, API backends, and server integrations with our expert Java services.",
+  title: "Java Development Services – Web, Mobile & Enterprise",
+  description:
+    "Gupta Tech Web offers Java development services for web, mobile, and enterprise applications, leveraging multithreading, APIs, and platform-independent architecture.",
+  keywords: [
+    "java development services",
+    "java development company",
+    "java mobile application development",
+    "java platform independence",
+    "java software solutions",
+    "java application development",
+    "enterprise java solutions",
+    "custom java application development",
+  ],
   alternates: {
     canonical: "https://guptatechweb.com/service/app/java",
   },
   openGraph: {
-    title: "Java Mobile & Backend Development | Gupta Tech Web",
-    description: "Leverage Java's enterprise-grade stability to build powerful mobile apps, API backends, and server integrations with our expert Java services.",
+    title: "Java Development Services – Web, Mobile & Enterprise | Gupta Tech Web",
+    description:
+      "Gupta Tech Web offers Java development services for web, mobile, and enterprise applications, leveraging multithreading, APIs, and platform-independent architecture.",
     url: "https://guptatechweb.com/service/app/java",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Java Mobile & Backend Development | Gupta Tech Web",
-    description: "Leverage Java's enterprise-grade stability to build powerful mobile apps, API backends, and server integrations with our expert Java services.",
+    title: "Java Development Services – Web, Mobile & Enterprise | Gupta Tech Web",
+    description:
+      "Gupta Tech Web offers Java development services for web, mobile, and enterprise applications, leveraging multithreading, APIs, and platform-independent architecture.",
   },
 };
 
 import ServiceAppDetailPage from "@/components/ServiceAppDetailPage";
 
 const features = [
-  "Native Android development and backend API services using Java.",
-  "Enterprise-grade security, database connectivity, and transaction management.",
-  "Scalable backend systems using Spring Boot, Hibernate, and Microservices.",
-  "Robust memory management and multithreaded execution for high concurrency.",
+  {
+    title: "Platform Independence",
+    desc: "Java applications run consistently across multiple operating systems, ensuring flexibility and wider reach for your business.",
+  },
+  {
+    title: "Robust Security",
+    desc: "Advanced security features protect applications from vulnerabilities, making Java ideal for enterprise and financial systems.",
+  },
+  {
+    title: "High Performance",
+    desc: "Multi-threading and optimized runtime environments enable fast, efficient, and reliable applications.",
+  },
+  {
+    title: "Extensive Ecosystem",
+    desc: "Java's rich set of libraries, frameworks, and community support accelerates development and integration.",
+  },
+  {
+    title: "Long-Term Reliability",
+    desc: "Mature language with consistent updates, ensuring applications remain maintainable and future-ready.",
+  },
 ];
 
 const steps = [
   {
     num: "01",
     title: "Enterprise Architecture",
-    bullets: ["Database design", "Spring Boot/Java setup", "Security configurations"],
+    bullets: ["Database & domain modeling", "Spring Boot / Jakarta EE setup", "Security configurations"],
   },
   {
     num: "02",
-    title: "Database & API Design",
-    bullets: ["RESTful API planning", "PostgreSQL/MySQL schemas", "Hibernate mapping"],
+    title: "API & System Design",
+    bullets: ["RESTful API planning", "PostgreSQL & MySQL schemas", "Hibernate ORM mapping"],
   },
   {
     num: "03",
-    title: "Java Development",
-    bullets: ["Android client coding", "Backend Spring Boot development", "Security implementation"],
+    title: "Java Engineering",
+    bullets: ["Multithreaded backend logic", "Android & web modules", "Spring Security integration"],
   },
   {
     num: "04",
     title: "Enterprise Testing & Launch",
-    bullets: ["Stress testing", "AWS/Cloud deployment", "Play Store submission"],
+    bullets: ["Concurrency stress testing", "AWS & cloud deployment", "Ongoing system monitoring"],
   },
 ];
 
 const servicesList = [
-  "Java Android App Development",
-  "Spring Boot Backend APIs",
-  "Enterprise Java Solutions",
-  "Database & ORM Integration",
-  "Microservices Architecture",
-  "Legacy Java App Migration",
-  "Java Performance Tuning",
-  "Secure Payment Gateways",
+  {
+    title: "Java Web Application Development",
+    desc: "Build dynamic, responsive web applications using Java frameworks, ensuring optimal performance, security, and adaptability for diverse business needs.",
+  },
+  {
+    title: "Java Mobile Application Development",
+    desc: "Create native and hybrid mobile apps powered by Java, designed for performance, stability, and seamless user experiences on Android devices.",
+  },
+  {
+    title: "Custom Java Application Development",
+    desc: "Develop tailored Java applications to address unique business workflows, providing efficiency, scalability, and integration with existing systems.",
+  },
+  {
+    title: "Enterprise Java Solutions",
+    desc: "Implement enterprise-grade Java systems for large-scale operations, delivering secure, high-performance applications for mission-critical business processes.",
+  },
+  {
+    title: "Java Software Solutions",
+    desc: "Offer end-to-end software solutions using Java, including APIs, cloud-based applications, and enterprise services, ensuring reliability and maintainability.",
+  },
+  {
+    title: "Java System Maintenance Services",
+    desc: "Provide ongoing support, bug fixes, and performance optimization to ensure your Java applications remain secure, fast, and up-to-date.",
+  },
 ];
 
 const whyItems = [
   {
-    title: "Enterprise Java Experts",
-    desc: "Our engineers build secure, reliable, and object-oriented systems following strict design patterns.",
+    title: "Enterprise Java Specialists",
+    desc: "We leverage Spring, Hibernate, and Jakarta EE to build maintainable, secure, and platform-independent Java applications.",
   },
   {
-    title: "Scalable Backends",
-    desc: "We build microservices architectures that easily scale to support millions of concurrent mobile clients.",
+    title: "Multithreaded Scalability",
+    desc: "Our Java architectures efficiently handle high concurrency, real-time processing, and mission-critical enterprise workloads.",
   },
   {
-    title: "Robust Data Integrity",
-    desc: "We design database layers with strict constraints, transaction management, and sanitization.",
+    title: "Seamless System Interoperability",
+    desc: "We connect Java platforms cleanly with APIs, microservices, Android apps, and legacy enterprise software.",
   },
 ];
 
 const faqs = [
   {
-    q: "Is Java still relevant for mobile development?",
-    a: "Yes, Java remains a core language for Android development and is the industry standard for secure, high-concurrency enterprise backend APIs that power mobile apps.",
+    q: "Why Choose Gupta Tech Web for Java Development Services?",
+    a: "Gupta Tech Web combines technical expertise with business insights to deliver robust, secure, and efficient Java applications. We focus on quality, reliability, and long-term support, ensuring your enterprise benefits from high-performance software solutions.",
   },
   {
-    q: "What frameworks do you use for Java backend development?",
-    a: "We use Spring Boot, Spring Security, Hibernate (JPA), and Apache Maven/Gradle for rapid, secure, and modern Java backend development.",
+    q: "What types of Java applications do you develop?",
+    a: "We develop web, mobile, enterprise, and custom Java applications, focusing on performance, security, and maintainability.",
   },
   {
-    q: "Can you connect a Java backend to iOS and React Native apps?",
-    a: "Absolutely. We build standard RESTful and GraphQL APIs in Java that can be consumed by iOS, Android, Flutter, React Native, and web apps.",
+    q: "Can Java applications be integrated with other systems?",
+    a: "Yes. Java applications can connect with APIs, microservices, and existing enterprise software, enabling data exchange, system interoperability, and coordinated functionality across platforms.",
   },
   {
-    q: "How do you ensure data security in Java?",
-    a: "We implement OAuth2, JWT, HTTPS, SQL injection prevention, and Spring Security configurations to protect your backend and customer data.",
+    q: "Can Gupta Tech Web support ongoing Java application maintenance?",
+    a: "Yes, we provide continuous monitoring, updates, and performance optimization for all Java applications.",
   },
   {
-    q: "Can you optimize legacy Java applications?",
-    a: "Yes, we perform JVM tuning, thread analysis, query optimizations, and refactor monolithic Java apps into modern microservices.",
-  },
-  {
-    q: "Do you support cloud deployment for Java apps?",
-    a: "Yes, we deploy Java applications in Docker containers on AWS, Google Cloud, Azure, or Heroku, with automated CI/CD pipelines.",
+    q: "What industries do you serve with Java solutions?",
+    a: "We serve diverse sectors, including finance, healthcare, e-commerce, and enterprise businesses across India.",
   },
 ];
 
 export default function JavaDevelopmentPage() {
   return (
     <ServiceAppDetailPage
-      heroTitlePrefix="Java Mobile & "
-      heroTitleColored="Backend"
-      heroTitleSuffix=" Development"
-      heroDesc1="Leverage Java's enterprise-grade stability to build powerful mobile apps, API backends, and server integrations. We harness Java's multi-threading, security, and portability to deliver high-performance enterprise applications."
-      heroDesc2="Our Java specialists construct secure API endpoints, robust ORM database layers, and native Android code to power your enterprise digital systems."
-      heroImage="/assets/images/service/app/java-hero.png"
-      aboutTitlePrefix="What is "
-      aboutTitleColored="Java Mobile & Backend"
-      aboutTitleSuffix=" Development"
-      aboutDesc1="Java has been a cornerstone of enterprise and mobile development for decades. We build native Android applications and robust API backends (using Spring Boot) in Java to ensure exceptional scalability, cross-platform server compatibility, and secure transaction handling."
-      aboutDesc2="Its robust memory management, security model, and mature ecosystem make Java the ideal technology for heavy-duty financial, logistics, and enterprise systems."
-      aboutImage1="/assets/images/service/app/java-about1.png"
-      aboutImage2="/assets/images/service/app/java-about2.png"
+      heroTitlePrefix="Java "
+      heroTitleColored="Development Services"
+      heroTitleSuffix=""
+      heroDesc1="Enhance your operations with Java development services in India from Gupta Tech Web."
+      heroDesc2="Our expert team builds secure, reliable, and high-performance Java applications, web platforms, and enterprise solutions designed to meet the needs of all businesses efficiently."
+      heroImage="/assets/images/service/app/java-hero.jpg"
+      aboutTitlePrefix="About "
+      aboutTitleColored="Java Technology"
+      aboutTitleSuffix=""
+      aboutDesc1="Java is an object-oriented, class-based programming language designed for platform-independent development. Its key features include automatic memory management (garbage collection), strong type checking, exception handling, and multithreading, making it suitable for large-scale, concurrent, and real-time applications."
+      aboutDesc2="Java's extensive standard library, network programming support, and frameworks such as Spring, Hibernate, and Jakarta EE allow developers to build web, mobile, and enterprise applications that are maintainable, secure, and high-performing across diverse operating systems."
+      aboutImage1="/assets/images/service/web/backend-architecture-light.jpg"
+      aboutImage2="/assets/images/service/web/web-features-light.jpg"
+      featuresTitle="Benefits of Using Java Technology"
       features={features}
       steps={steps}
-      servicesTitlePrefix="Services used by our"
-      servicesTitleColored="Java"
-      servicesTitleSuffix="Developers"
-      servicesDesc="Our Java developers deliver scalable, robust, and enterprise-grade mobile apps and backend services tailored to your operations."
+      servicesTitlePrefix="Java "
+      servicesTitleColored="Services"
+      servicesTitleSuffix="We Provide"
+      servicesDesc="Gupta Tech Web offers comprehensive Java services for enterprises, covering all aspects of development, deployment, and support."
       servicesList={servicesList}
       scalableTitleLine1="Powerful & Scalable"
-      scalableTitleLine2="Java Mobile & Backend"
-      scalableTitleLine3="Development Solutions"
-      scalableImage="/assets/images/service/app/java-scalable.png"
-      whyChooseTitlePrefix="Why choose"
+      scalableTitleLine2="Java Web, Mobile"
+      scalableTitleLine3="& Enterprise Solutions"
+      scalableImage="/assets/images/service/web/web-scalable-dark.jpg"
+      whyChooseTitlePrefix="Why Choose "
       whyChooseTitleColored="Gupta Tech Web"
-      whyChooseTitleSuffix="for Java Development"
-      whyChooseDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven Java systems designed to support enterprise-grade mobile application backends."
+      whyChooseTitleSuffix="for Java"
+      whyChooseDesc="Gupta Tech Web combines deep Java engineering expertise with enterprise reliability to build secure, concurrent, and future-ready applications."
       whyItems={whyItems}
-      whyRightTitle="Java Reliability"
-      whyRightDesc1="Building your mobile app and backend on Java ensures a rock-solid, secure, and globally proven foundation that scales with your enterprise needs."
-      whyRightDesc2="Our systems offer top-tier performance, microservices capabilities, and high security integration."
-      techStackTitlePrefix="Java Tech"
+      whyRightTitle="Java Reliability & Scale"
+      whyRightDesc1="Building on Java's mature ecosystem ensures platform independence, strong security, and predictable performance under load."
+      whyRightDesc2="Our team supports microservices, REST APIs, and long-term maintenance across finance, healthcare, e-commerce, and enterprise sectors."
+      techStackTitlePrefix="Java Tech "
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
       techLogos={[
@@ -154,9 +196,12 @@ export default function JavaDevelopmentPage() {
         "aws",
         "cloudflare",
       ]}
-      faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven Java mobile backends designed to accelerate your business growth and maximize online success."
+      faqSubtitle="Java Development FAQs"
+      faqDesc="Explore common questions about our web, mobile, and enterprise Java development services."
       faqs={faqs}
-      bannerTitle="Strategic Java Development Services Designed to Transform Your Business"
+      bannerTitle="Harness Java Application Capabilities Today!"
+      bannerCtaText="Get Our Quote →"
+      bannerCtaHref="/contact"
     />
   );
 }

@@ -1,104 +1,147 @@
 export const metadata = {
-  title: "iOS App Development Services",
-  description: "Design and build premium native iOS applications for iPhone, iPad, and Apple Watch. Our developers use Swift and SwiftUI to build elegant, high-speed, and secure apps.",
+  title: "iOS Development Company",
+  description:
+    "Grow your business with AI-powered iOS apps by Gupta Tech Web. Expert development using Swift, Flutter, and React Native for top Apple apps.",
+  keywords: [
+    "ios app development",
+    "ios app development company",
+    "iphone app development company",
+    "ios app development company in india",
+    "iphone app development services",
+    "android and ios app development",
+    "swift",
+    "swiftui",
+    "core ml",
+    "arkit",
+  ],
   alternates: {
     canonical: "https://guptatechweb.com/service/app/ios",
   },
   openGraph: {
-    title: "iOS App Development Services | Gupta Tech Web",
-    description: "Design and build premium native iOS applications for iPhone, iPad, and Apple Watch. Our developers use Swift and SwiftUI to build elegant, high-speed, and secure apps.",
+    title: "iOS Development Company | Gupta Tech Web",
+    description:
+      "Grow your business with AI-powered iOS apps by Gupta Tech Web. Expert development using Swift, Flutter, and React Native for top Apple apps.",
     url: "https://guptatechweb.com/service/app/ios",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "iOS App Development Services | Gupta Tech Web",
-    description: "Design and build premium native iOS applications for iPhone, iPad, and Apple Watch. Our developers use Swift and SwiftUI to build elegant, high-speed, and secure apps.",
+    title: "iOS Development Company | Gupta Tech Web",
+    description:
+      "Grow your business with AI-powered iOS apps by Gupta Tech Web. Expert development using Swift, Flutter, and React Native for top Apple apps.",
   },
 };
 
 import ServiceAppDetailPage from "@/components/ServiceAppDetailPage";
 
 const features = [
-  "Native Swift & SwiftUI coding for ultra-smooth rendering and performance.",
-  "Strict adherence to Apple's Human Interface Guidelines (HIG).",
-  "Robust security features including Keychain, FaceID/TouchID, and end-to-end encryption.",
-  "Seamless integration with iCloud, Apple Pay, CoreData, and Apple Watch.",
+  {
+    title: "Access to 1.3+ Billion Active iPhone Users Worldwide",
+    desc: "iOS apps allow businesses to reach a large global audience of highly engaged iPhone users who actively use mobile applications for daily services and digital experiences.",
+  },
+  {
+    title: "Strong Security and Privacy Standards",
+    desc: "Apple's strict security policies help protect user data and create a safe environment for businesses and customers.",
+  },
+  {
+    title: "AI-Enabled Features and Advanced Technologies",
+    desc: "Modern iOS apps can integrate AI, Core ML, and ARKit to deliver smarter, more interactive user experiences.",
+  },
+  {
+    title: "Brand Visibility and Recognition",
+    desc: "An iOS app strengthens a company's digital presence and helps businesses stay connected with customers on Apple devices.",
+  },
+  {
+    title: "Regular Updates and Support",
+    desc: "Apple regularly releases system updates and developer tools that keep iOS applications secure, stable, and compatible with new devices.",
+  },
 ];
 
 const steps = [
   {
     num: "01",
-    title: "iOS Architecture Planning",
-    bullets: ["Apple Ecosystem strategy", "Swift/SwiftUI selection", "Data structure planning"],
+    title: "Planning",
+    bullets: ["Understand business goals", "Define clear roadmap", "Architecture selection"],
   },
   {
     num: "02",
-    title: "HIG-Compliant UI Design",
-    bullets: ["Premium visual design", "Navigation patterns", "Apple design elements"],
+    title: "UI/UX Design",
+    bullets: ["Intuitive Apple HIG designs", "Smooth navigation flows", "Engaging iPhone & iPad UI"],
   },
   {
     num: "03",
-    title: "Swift & Xcode Engineering",
-    bullets: ["Core coding", "CoreData integration", "Apple API hooks"],
+    title: "Development & Testing",
+    bullets: ["Swift & SwiftUI coding", "Core ML & AI integration", "Thorough device QA testing"],
   },
   {
     num: "04",
-    title: "App Store Submission",
-    bullets: ["Strict App Store guidelines check", "TestFlight beta testing", "App Store Connect release"],
+    title: "Launch & Support",
+    bullets: ["Apple App Store launch", "Compliance & guidelines check", "Ongoing updates & support"],
   },
 ];
 
 const servicesList = [
-  "Custom iOS App Development",
-  "iPad & Apple Watch Apps",
-  "Swift & SwiftUI Coding",
-  "Apple Pay & Commerce Apps",
-  "Enterprise iOS Solutions",
-  "iCloud Cloud Integration",
-  "Native iOS UI/UX Design",
-  "App Store Connect Submission",
+  {
+    title: "Custom iPhone & iPad Applications",
+    desc: "High-performance native iOS applications tailored for iPhone and iPad using Swift, SwiftUI, and Xcode.",
+  },
+  {
+    title: "AI & Core ML Integration",
+    desc: "Embed intelligent search, predictive suggestions, image recognition, and personalized experiences using Core ML.",
+  },
+  {
+    title: "Immersive ARKit Experiences",
+    desc: "Interactive augmented reality experiences built with Apple ARKit for retail, real estate, and education.",
+  },
+  {
+    title: "Cross-Platform Apple Support",
+    desc: "Flexible mobile engineering leveraging Swift, Flutter, or React Native to target Apple users efficiently.",
+  },
+  {
+    title: "Industry-Specific iOS Solutions",
+    desc: "Purpose-built iOS apps for healthcare, e-commerce, finance, education, travel, real estate, retail, and on-demand services.",
+  },
+  {
+    title: "App Store Launch & Maintenance",
+    desc: "Complete concept-to-App-Store submission handling plus post-launch updates for every new iOS release.",
+  },
 ];
 
 const whyItems = [
   {
-    title: "Swift & SwiftUI Experts",
-    desc: "We construct clean, declarative layouts using SwiftUI and combine them with robust Swift architectures.",
+    title: "Built for the Apple Ecosystem",
+    desc: "With 35+ billion iOS app downloads every year, we craft experiences optimized for Apple's performance, privacy, and design standards.",
   },
   {
-    title: "Premium UI/UX Design",
-    desc: "We design sophisticated, clean interfaces that align with Apple's high aesthetic standards.",
+    title: "AI-Driven Personalization",
+    desc: "We pair modern SwiftUI interfaces with intelligent automation, predictive analytics, and Core ML capabilities.",
   },
   {
-    title: "Ironclad App Security",
-    desc: "We secure user data with biometrics, certificate pinning, and Apple's secure enclave integration.",
+    title: "End-to-End App Store Delivery",
+    desc: "From concept and UI/UX design to Apple App Store approval and post-launch support, we handle everything seamlessly.",
   },
 ];
 
 const faqs = [
   {
-    q: "What is the benefit of native iOS development?",
-    a: "Native iOS apps run with maximum performance, fluid animations, and have access to the latest iOS APIs. They are highly secure and provide an elite user experience.",
+    q: "Where do you provide iOS app development services?",
+    a: "We deliver iOS app development services globally, helping businesses from India and abroad launch high-quality apps that perform seamlessly on iPhone and iPad. Wherever your audience is, we make sure your app reaches them effectively.",
   },
   {
-    q: "Do you use Swift or Objective-C?",
-    a: "We use Swift and SwiftUI for all new iOS projects, as they are the modern standards. We only use Objective-C when maintaining or refactoring legacy applications.",
+    q: "Which technologies do you use for iOS app development?",
+    a: "Our developers use modern technologies such as Swift, Objective-C, SwiftUI, Flutter, React Native, Xcode, Core ML, and ARKit to build secure and high-performance iOS applications for iPhone and iPad.",
   },
   {
-    q: "How do you test iOS apps before releasing them?",
-    a: "We use Apple's TestFlight to distribute beta versions to clients and testers, allowing them to test the app on real devices before App Store submission.",
+    q: "Can AI be integrated into my iOS application?",
+    a: "Yes. We can integrate AI features like intelligent search, predictive suggestions, image recognition, and personalized user experiences to make your iOS app smarter and more engaging.",
   },
   {
-    q: "Can you integrate Apple Pay into the app?",
-    a: "Yes, we integrate Apple Pay for secure, single-touch payments in compliance with Apple's merchant requirements.",
+    q: "Which industries benefit from iOS app development?",
+    a: "We develop iOS apps for industries like healthcare, e-commerce, finance, education, travel, real estate, retail, and on-demand services. Our solutions help businesses engage users, improve workflows, and drive growth.",
   },
   {
-    q: "What are Apple's App Store review guidelines?",
-    a: "Apple has strict guidelines regarding user privacy, content quality, and security. We design and build our apps from day one to strictly comply with these rules to ensure smooth approval.",
-  },
-  {
-    q: "Do you support iPad and Apple Watch apps?",
-    a: "Yes, we design responsive layouts that scale beautifully across iPads, and we develop companion apps for watchOS.",
+    q: "Why choose Gupta Tech Web for iOS app development?",
+    a: "We combine experienced developers, modern technologies, and AI-driven features to create apps that perform flawlessly on the Apple ecosystem. From concept and design to App Store launch and post-launch support, we handle everything so you can focus on your business growth.",
   },
 ];
 
@@ -106,38 +149,40 @@ export default function IosDevelopmentPage() {
   return (
     <ServiceAppDetailPage
       heroTitlePrefix="iOS App "
-      heroTitleColored="Development"
-      heroTitleSuffix=" Services"
-      heroDesc1="Design and develop premium native iOS applications for iPhone, iPad, and Apple Watch. Our developers use Swift and SwiftUI to build elegant, high-speed, and secure apps that pass Apple's strict review guidelines."
-      heroDesc2="We handle everything from UX wireframing aligned with Apple's guidelines to final App Store Connect setup, provisioning profiles, and TestFlight deployment."
-      heroImage="/assets/images/service/app/ios-hero.png"
-      aboutTitlePrefix="What is "
-      aboutTitleColored="iOS App Development"
-      aboutTitleSuffix=" & Key Benefits"
-      aboutDesc1="iOS development targets Apple's premium user base by leveraging Swift and Xcode. Native iOS apps deliver the highest security standards, fluid animations (60/120fps), and deep integration with Apple's ecosystem including Apple Pay, iCloud, and Siri."
-      aboutDesc2="By targeting native iOS execution, we maximize hardware efficiency, memory usage, and battery performance to ensure user-centric premium experiences."
-      aboutImage1="/assets/images/service/app/ios-about1.png"
-      aboutImage2="/assets/images/service/app/ios-about2.png"
+      heroTitleColored="Development Company"
+      heroTitleSuffix="in India"
+      heroDesc1="Turn Your Idea into a Powerful iPhone App. Gupta Tech Web builds high-performance iPhone and iPad applications designed for the evolving Apple ecosystem, integrating AI-driven features that enhance automation, personalization, and user engagement."
+      heroDesc2="With 35+ billion iOS app downloads every year, the Apple platform offers massive opportunities. Our team transforms your idea into a reliable iOS application—from concept and design to development and App Store launch."
+      heroImage="/assets/images/service/uiux-responsive-devices.png"
+      aboutTitlePrefix="What is an "
+      aboutTitleColored="iOS App"
+      aboutTitleSuffix="?"
+      aboutDesc1="An iOS app is a mobile application designed for Apple devices such as the iPhone and iPad, distributed through the Apple App Store. Businesses use iOS apps to provide services, sell products, improve customer engagement, and deliver personalized digital experiences."
+      aboutDesc2="Modern iOS applications increasingly incorporate AI-powered features, machine learning through Core ML, and immersive experiences using ARKit. Because Apple places strong emphasis on performance, privacy, and design standards, iOS apps are recognized for reliability and premium user experience."
+      aboutImage1="/assets/images/service/uiux-design-system.png"
+      aboutImage2="/assets/images/service/web/web-features-light.jpg"
+      featuresTitle="Benefits of Creating iOS Apps"
       features={features}
       steps={steps}
-      servicesTitlePrefix="Services used by our"
-      servicesTitleColored="iOS App"
-      servicesTitleSuffix="Developers"
-      servicesDesc="Our iOS app developers deliver scalable, robust, and feature-rich iOS applications tailored to your business workflows."
+      howWeWorkDesc="At Gupta Tech Web, we follow a structured and transparent development process to turn your idea into a reliable iPhone application that performs smoothly on Apple devices."
+      servicesTitlePrefix="Bring Your Business to the "
+      servicesTitleColored="Apple Ecosystem"
+      servicesTitleSuffix=""
+      servicesDesc="Partner with Gupta Tech Web to build intelligent iPhone and iPad applications powered by modern iOS technologies and AI."
       servicesList={servicesList}
-      scalableTitleLine1="Powerful & Scalable"
-      scalableTitleLine2="iOS App"
-      scalableTitleLine3="Development Solutions"
-      scalableImage="/assets/images/service/app/ios-scalable.png"
-      whyChooseTitlePrefix="Why choose"
+      scalableTitleLine1="Experience iOS Apps"
+      scalableTitleLine2="That Combine Speed,"
+      scalableTitleLine3="Design & Reliability"
+      scalableImage="/assets/images/service/app/mobile-cloud-architecture.png"
+      whyChooseTitlePrefix="Why Choose "
       whyChooseTitleColored="Gupta Tech Web"
-      whyChooseTitleSuffix="for iOS App Dev"
-      whyChooseDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven iOS applications designed to accelerate your business growth and maximize Apple platform success."
+      whyChooseTitleSuffix="for iOS"
+      whyChooseDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven iOS applications designed to accelerate your business growth on the Apple platform."
       whyItems={whyItems}
-      whyRightTitle="iOS Excellence"
-      whyRightDesc1="Investing in custom iOS app development allows you to create a unique experience tailored to your mobile users using modern frameworks and native Swift code."
-      whyRightDesc2="Our apps offer top-tier performance, offline capabilities, and high conversion design."
-      techStackTitlePrefix="iOS Tech"
+      whyRightTitle="Powerful iOS & AI Engineering"
+      whyRightDesc1="We build intelligent iPhone and iPad applications using Swift, SwiftUI, Core ML, and ARKit tailored to your audience."
+      whyRightDesc2="From App Store Connect preparation to long-term iOS compatibility updates, our team manages the entire lifecycle."
+      techStackTitlePrefix="iOS Tech "
       techStackTitleColored="Stack"
       techStackTitleSuffix="We Use"
       techLogos={[
@@ -146,17 +191,20 @@ export default function IosDevelopmentPage() {
         "firebase",
         "flutter",
         "react-native",
+        "openai",
         "typescript",
         "nodejs",
         "graphql",
         "postgresql",
-        "mongodb",
         "figma",
         "cloudflare",
       ]}
-      faqDesc="Gupta Tech Web specializes in building secure, scalable, and performance-driven iOS applications designed to accelerate your business growth and maximize customer engagement."
+      faqSubtitle="FAQ – iOS App Development"
+      faqDesc="Have questions about iOS app development? Explore our FAQs to find clear and helpful answers."
       faqs={faqs}
-      bannerTitle="Strategic iOS App Services Designed to Transform Your Business"
+      bannerTitle="It's Time to Grow with iOS Apps"
+      bannerCtaText="Get Our Quote →"
+      bannerCtaHref="/contact"
     />
   );
 }

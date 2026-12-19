@@ -13,7 +13,7 @@ function NavigationFeedback() {
   );
 }
 
-export default function IntentLink({ children, onMouseEnter, onFocus, onTouchStart, ...props }) {
+export default function IntentLink({ children, onMouseEnter, onFocus, onTouchStart, showFeedback = true, ...props }) {
   const [prefetch, setPrefetch] = useState(false);
   const prepareLink = () => {
     if (navigator.connection?.saveData) return;
@@ -39,7 +39,7 @@ export default function IntentLink({ children, onMouseEnter, onFocus, onTouchSta
       }}
     >
       {children}
-      <NavigationFeedback />
+      {showFeedback ? <NavigationFeedback /> : null}
     </Link>
   );
 }

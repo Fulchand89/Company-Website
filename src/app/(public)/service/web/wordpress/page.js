@@ -1,145 +1,189 @@
 export const metadata = {
-  title: "WordPress Development Services",
-  description: "Bespoke WordPress theme and plugin development, WooCommerce store engineering, and headless WordPress setups for maximum speed and security.",
+  title: "Best WordPress Development Company",
+  description:
+    "Create responsive, SEO-friendly WordPress websites with Gupta Tech Web — the best WordPress development company for custom solutions.",
+  keywords: [
+    "wordpress development",
+    "wordpress development services",
+    "custom wordpress development",
+    "wordpress website development",
+    "best wordpress development company",
+    "wordpress theme customization",
+    "wordpress plugin development",
+    "wordpress support and maintenance",
+    "enterprise wordpress development",
+    "seo friendly wordpress website",
+  ],
   alternates: {
     canonical: "https://guptatechweb.com/service/web/wordpress",
   },
   openGraph: {
-    title: "WordPress Development Services | Gupta Tech Web",
-    description: "Bespoke WordPress theme and plugin development, WooCommerce store engineering, and headless WordPress setups for maximum speed and security.",
+    title: "Best WordPress Development Company | Gupta Tech Web",
+    description:
+      "Create responsive, SEO-friendly WordPress websites with Gupta Tech Web — the best WordPress development company for custom solutions.",
     url: "https://guptatechweb.com/service/web/wordpress",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "WordPress Development Services | Gupta Tech Web",
-    description: "Bespoke WordPress theme and plugin development, WooCommerce store engineering, and headless WordPress setups for maximum speed and security.",
+    title: "Best WordPress Development Company | Gupta Tech Web",
+    description:
+      "Create responsive, SEO-friendly WordPress websites with Gupta Tech Web — the best WordPress development company for custom solutions.",
   },
 };
 
 import ServiceAppDetailPage from "@/components/ServiceAppDetailPage";
 
 const features = [
-  "Custom PHP & Gutenberg block development eliminating reliance on bulky plugins.",
-  "Zero-bloat custom theme architecture engineered for top Core Web Vitals scores.",
-  "WooCommerce store development with custom checkout flows and ERP sync.",
-  "Headless WordPress setups leveraging REST API and GraphQL with React or Next.js.",
+  {
+    title: "SEO-Optimized Structure",
+    desc: "WordPress is inherently SEO-friendly with clean code, customizable meta elements, and fast load times — helping your site rank higher in search results.",
+  },
+  {
+    title: "Highly Customizable & Scalable",
+    desc: "From custom themes to advanced plugins, WordPress allows infinite customization, making it easy to scale as your business grows.",
+  },
+  {
+    title: "Easy Content Management",
+    desc: "With its intuitive admin interface, WordPress empowers you to manage content, images, and media without technical dependencies — saving time and cost.",
+  },
+  {
+    title: "Large Community & Ecosystem Support",
+    desc: "One of the biggest advantages of WordPress is its global ecosystem of developers, updates, and security enhancements — ensuring your website stays current and secure.",
+  },
+  {
+    title: "Cost-Effective Website Solution",
+    desc: "Compared to fully custom-coded platforms, WordPress development offers powerful features with lower development costs and faster time to market.",
+  },
 ];
 
 const steps = [
   {
     num: "01",
     title: "Strategy & Wireframing",
-    bullets: ["Content architecture mapping", "Custom UX wireframing", "Security policy definition"],
+    bullets: ["Content architecture mapping", "Custom UX wireframing", "SEO URL planning"],
   },
   {
     num: "02",
-    title: "Custom Theme & Block Development",
-    bullets: ["Pixel-perfect PHP coding", "Custom Gutenberg blocks", "ACF Pro field setup"],
+    title: "Custom Theme & Plugin Dev",
+    bullets: ["Bespoke theme coding", "Custom Gutenberg blocks", "Plugin & API integration"],
   },
   {
     num: "03",
-    title: "WooCommerce & API Integration",
-    bullets: ["Payment gateway setup", "Inventory ERP sync", "REST/GraphQL API hooks"],
+    title: "WooCommerce & Mobile Setup",
+    bullets: ["Payment gateway setup", "Mobile-first responsiveness", "On-page SEO configuration"],
   },
   {
     num: "04",
     title: "Speed Tuning & Go-Live",
-    bullets: ["Redis object caching", "Core Web Vitals audit", "DNS & server migration"],
+    bullets: ["Security hardening & backups", "Core Web Vitals audit", "Zero-downtime launch"],
   },
 ];
 
 const servicesList = [
-  "Custom WordPress Theme Development",
-  "Gutenberg Block Engineering",
-  "Headless WordPress & GraphQL",
-  "WooCommerce Store Customization",
-  "WordPress Speed & Core Web Vitals Tuning",
-  "Platform Migration to WordPress",
-  "Security Hardening & Malware Shielding",
-  "Ongoing WordPress Maintenance",
+  {
+    title: "Custom WordPress Website Development",
+    desc: "We design and build bespoke WordPress websites rooted in your brand vision and business objectives — ensuring intuitive user experiences and optimized performance.",
+  },
+  {
+    title: "WordPress Theme Design & Customization",
+    desc: "Our experts craft visually stunning themes or customize existing ones to align perfectly with your brand voice and aesthetic requirements.",
+  },
+  {
+    title: "WordPress Plugin Development & Integration",
+    desc: "Extend your site's functionality with custom plugins or seamless integrations that enhance usability, performance, and customer engagement.",
+  },
+  {
+    title: "WooCommerce WordPress Development",
+    desc: "From catalog setup to payment gateway integration, our WooCommerce solutions help you launch high-converting online stores on the WordPress platform.",
+  },
+  {
+    title: "Responsive & Mobile-First Development",
+    desc: "We build WordPress sites that render flawlessly across all devices — improving user engagement and boosting SEO visibility in mobile search.",
+  },
+  {
+    title: "WordPress Support & Maintenance",
+    desc: "Ensure website uptime, regular updates, backups, and security checks with our proactive maintenance services for long-term stability and performance.",
+  },
 ];
 
 const whyItems = [
   {
-    title: "Custom Code, No Page Builders",
-    desc: "We write clean, semantic PHP and modern JS templates without using slow, vulnerable page builder plugins.",
+    title: "Clean, Custom-Engineered Code",
+    desc: "We build bespoke WordPress themes and plugins without unnecessary bloat, delivering fast load times and high Core Web Vitals scores.",
   },
   {
-    title: "Core Web Vitals Excellence",
-    desc: "Our WordPress builds achieve 90+ Google PageSpeed scores through clean code asset delivery and server caching.",
+    title: "SEO-Ready Foundation",
+    desc: "Every build incorporates clean semantic markup, schema structure, mobile-first responsiveness, and clean permalink architectures.",
   },
   {
     title: "Enterprise Hardened Security",
-    desc: "We enforce strict firewall rules, multi-factor auth, database prefix obfuscation, and zero-day security updates.",
+    desc: "We enforce firewall rules, automated daily backups, malware monitoring, and proactive core/plugin security maintenance.",
   },
 ];
 
 const faqs = [
   {
-    q: "Why choose custom WordPress development over off-the-shelf themes?",
-    a: "Custom WordPress development ensures clean, lightweight code built specifically for your brand, eliminating unnecessary plugin bloat and providing superior speed, security, and SEO performance.",
+    q: "What types of websites can be built with WordPress?",
+    a: "WordPress supports blogs, business sites, portfolios, membership sites, marketplaces, and full-featured eCommerce stores with WooCommerce.",
   },
   {
-    q: "How do you optimize WordPress sites for Core Web Vitals?",
-    a: "We write custom PHP templates, defer non-critical scripts, optimize database queries, implement server-side caching (Redis/Varnish), and compress media assets to achieve top Google PageSpeed scores.",
+    q: "How long does a typical WordPress website project take?",
+    a: "Completion timelines vary by complexity but most standard WordPress websites are delivered within 4–8 weeks, including design and testing.",
   },
   {
-    q: "Can WordPress handle enterprise traffic?",
-    a: "Yes. When engineered with custom code, object caching, CDN integration, and scalable cloud hosting (like AWS or Kinsta), WordPress seamlessly handles millions of monthly visitors.",
+    q: "Will my WordPress website be SEO-friendly?",
+    a: "Yes. Gupta Tech Web ensures every WordPress site is optimized with clean code, fast loading speeds, and on-page SEO elements for higher search visibility.",
   },
   {
-    q: "What is Headless WordPress?",
-    a: "Headless WordPress uses WP as a backend Content Management System while serving content to a modern frontend like React or Next.js via REST API or GraphQL, providing ultra-fast page rendering.",
+    q: "Can Gupta Tech Web migrate my existing website to WordPress?",
+    a: "Absolutely. Gupta Tech Web handles smooth migrations, including content, images, SEO URLs, and databases, with zero downtime.",
   },
   {
-    q: "How do you protect WordPress sites from security threats?",
-    a: "We harden WP core files, enforce custom admin login paths, disable XML-RPC, implement two-factor authentication, set up Web Application Firewalls (WAF), and maintain automated daily backups.",
-  },
-  {
-    q: "Can you customize WooCommerce for complex store requirements?",
-    a: "Yes, we build custom WooCommerce extensions, custom cart and checkout steps, subscription models, and two-way integrations with third-party ERP/CRM systems.",
+    q: "Does Gupta Tech Web offer ongoing WordPress support?",
+    a: "Yes. Their maintenance packages cover updates, backups, security monitoring, and troubleshooting to keep your WordPress site secure and fully functional.",
   },
 ];
 
 export default function WordPressDevelopmentPage() {
   return (
     <ServiceAppDetailPage
-      heroTitlePrefix="Custom "
-      heroTitleColored="WordPress Development"
-      heroTitleSuffix=" Services"
-      heroDesc1="We build bespoke, fast, and secure WordPress websites engineered from the ground up without heavy templates or bloated page builders. Our WordPress developers specialize in custom theme coding, Gutenberg block creation, WooCommerce platforms, and headless WordPress setups."
-      heroDesc2="Whether you need an enterprise corporate site or a high-converting WooCommerce storefront, our solutions combine intuitive content management with outstanding page speed."
-      heroImage="/assets/images/service/web/wordpress-hero.png"
-      aboutTitlePrefix="High-Performance "
-      aboutTitleColored="WordPress Engineering"
-      aboutTitleSuffix=" for Growing Brands"
-      aboutDesc1="WordPress powers over 40% of the web. We unlock its full enterprise potential by building custom themes and plugins that deliver exceptional security, rapid load times, and effortless content publishing."
-      aboutDesc2="Our custom-coded approach ensures your team can easily manage content while maintaining flawless responsive layouts across desktop and mobile devices."
-      aboutImage1="/assets/images/service/web/wordpress-about1.png"
-      aboutImage2="/assets/images/service/web/wordpress-about2.png"
+      heroTitlePrefix="WordPress "
+      heroTitleColored="Development Services"
+      heroTitleSuffix=""
+      heroDesc1="Build Exceptional WordPress Websites That Perform. At Gupta Tech Web, we craft custom, responsive, and SEO-friendly WordPress websites that engage visitors and enhance online presence."
+      heroDesc2="From unique themes and plugins to WooCommerce stores and mobile-ready designs, our websites combine security, speed, and reliability to help your business grow effectively."
+      heroImage="/assets/images/service/web/web-hero.jpg"
+      aboutTitlePrefix="Understanding "
+      aboutTitleColored="WordPress Technology"
+      aboutTitleSuffix=""
+      aboutDesc1="WordPress has grown far beyond its origins as a blogging platform to become one of the world's most popular content management systems (CMS). Powering over 40% of all websites, it offers flexibility, extensibility, and ease of use for businesses of all sizes — from small blogs and startups to large enterprise portals and eCommerce stores."
+      aboutDesc2="With a wide array of themes, plugins, and customization options, WordPress enables the creation of responsive, SEO-friendly websites that deliver strong user engagement. Its secure architecture, regular updates, and large developer ecosystem make it a reliable choice for building websites that are fast, functional, and future-ready."
+      aboutImage1="/assets/images/service/web/ecommerce-about-light.jpg"
+      aboutImage2="/assets/images/service/web/web-features-light.jpg"
+      featuresTitle="What Makes WordPress a Smart Choice"
       features={features}
       steps={steps}
-      servicesTitlePrefix="Services Provided by Our "
-      servicesTitleColored="WordPress Experts"
-      servicesTitleSuffix=""
-      servicesDesc="Explore our comprehensive suite of WordPress engineering solutions tailored for modern businesses."
+      servicesTitlePrefix="WordPress "
+      servicesTitleColored="Solutions"
+      servicesTitleSuffix="We Offer"
+      servicesDesc="We offer a full range of WordPress solutions designed to create websites that are functional, user-friendly, and optimized for search engines. Our services cover everything from design and development to plugin integration and ongoing support."
       servicesList={servicesList}
       scalableTitleLine1="Scalable & Secure"
       scalableTitleLine2="WordPress Platforms"
       scalableTitleLine3="& WooCommerce Stores"
-      scalableImage="/assets/images/service/web/wordpress-scalable.png"
+      scalableImage="/assets/images/service/web/ecommerce-scalable-dark.jpg"
       whyChooseTitlePrefix="Why Choose "
       whyChooseTitleColored="Gupta Tech Web"
-      whyChooseTitleSuffix=" for WordPress"
+      whyChooseTitleSuffix="for WordPress"
       whyChooseDesc="We combine deep PHP expertise with modern WordPress standards to create fast, secure, and easily manageable web applications."
       whyItems={whyItems}
       whyRightTitle="Tailored WordPress Solutions"
-      whyRightDesc1="Our custom WordPress builds allow content editors to publish without breaking design consistency."
-      whyRightDesc2="We adhere to official WordPress Coding Standards (WPCS) to guarantee compatibility and security."
+      whyRightDesc1="Our custom WordPress builds empower your editorial and marketing teams to publish effortlessly without breaking design consistency."
+      whyRightDesc2="We adhere to official WordPress Coding Standards to guarantee compatibility, speed, and long-term security."
       techStackTitlePrefix="Technologies "
       techStackTitleColored="In Our WordPress"
-      techStackTitleSuffix=" Stack"
+      techStackTitleSuffix="Stack"
       techLogos={[
         "wordpress",
         "woocommerce",
@@ -154,9 +198,10 @@ export default function WordPressDevelopmentPage() {
         "search-console",
         "cloudflare",
       ]}
-      faqDesc="Clear answers to common questions about custom WordPress theme and plugin development."
+      faqSubtitle="WordPress Development FAQs"
+      faqDesc="Here are answers to common questions about WordPress development and why Gupta Tech Web is considered the best WordPress development company."
       faqs={faqs}
-      bannerTitle="Upgrade Your Business With a Custom WordPress Solution"
+      bannerTitle="Transform every visitor into a customer with a WordPress website."
       bannerCtaText="Get Our Quote →"
       bannerCtaHref="/contact"
     />

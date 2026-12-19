@@ -124,25 +124,25 @@ export default function Navbar() {
                   onMouseLeave={() => { if (window.innerWidth >= 1024) setOpenDropdown(null); }}
                 >
                   {/* Responsive grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 2xl:gap-8 max-w-7xl mx-auto px-4 lg:px-6 xl:px-12 2xl:px-16">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 xl:gap-5 max-w-7xl mx-auto px-4 lg:px-6 xl:px-10">
                     {/* Mobile Development */}
-                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[291px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
+                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40">
+                      <h6 className="mb-3 text-base font-bold text-[#d30d31]">
                         <Link href="/service/app" className="hover:underline" onClick={closeAll}>
-                          Mobile Development
+                          Mobile App
                         </Link>
                       </h6>
-                      <ul className="space-y-4">
+                      <ul className="space-y-2.5">
                         {[
                           ["Flutter App Development", "/service/app/flutter"],
                           ["Android App Development", "/service/app/android"],
                           ["iOS App Development", "/service/app/ios"],
                           ["React Native", "/service/app/react-native"],
-                          ["Machine Learning", "/service/app/machine-learning"],
+                          ["Machine Learning & AI", "/service/app/machine-learning"],
                           ["Java Development", "/service/app/java"],
                         ].map(([label, href]) => (
                           <li key={label}>
-                            <Link href={href} className="block text-sm xl:text-base font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
+                            <Link href={href} className="block text-sm font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
                               {label}
                             </Link>
                           </li>
@@ -150,27 +150,24 @@ export default function Navbar() {
                       </ul>
                     </div>
 
-                    {/* Website Development */}
-                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[411px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
+                    {/* Frontend & Web */}
+                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40">
+                      <h6 className="mb-3 text-base font-bold text-[#d30d31]">
                         <Link href="/service/web" className="hover:underline" onClick={closeAll}>
-                          Website Development
+                          Frontend &amp; Web
                         </Link>
                       </h6>
-                      <ul className="space-y-4">
+                      <ul className="space-y-2.5">
                         {[
-                          ["Laravel Development", "/service/web/laravel"],
-                          ["WordPress Development", "/service/web/wordpress"],
-                          ["Shopify Development", "/service/web/shopify"],
-                          ["Python Web Development", "/service/web/python"],
+                          ["All Web Services", "/service/web"],
                           ["React.js Development", "/service/web/react"],
-                          ["PHP Development", "/service/web/php"],
-                          ["DOT NET Development", "/service/web/dotnet"],
-                          ["MERN Stack Development", "/service/web/mern"],
                           ["Vue.js Development", "/service/web/vue"],
+                          ["Angular Development", "/service/web/angular"],
+                          ["Next.js (React SSR)", "/service/web/nextjs"],
+                          ["MERN Stack", "/service/web/mern"],
                         ].map(([label, href]) => (
                           <li key={label}>
-                            <Link href={href} className="block text-sm xl:text-base font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
+                            <Link href={href} className="block text-sm font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
                               {label}
                             </Link>
                           </li>
@@ -178,42 +175,75 @@ export default function Navbar() {
                       </ul>
                     </div>
 
-                    {/* UI/UX Design */}
-                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[171px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
-                        <Link href="/service/ui-ux" className="hover:underline" onClick={closeAll}>
-                          UI/UX Design
+                    {/* Backend & APIs */}
+                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40">
+                      <h6 className="mb-3 text-base font-bold text-[#d30d31]">
+                        <Link href="/service/web/nodejs" className="hover:underline" onClick={closeAll}>
+                          Backend &amp; APIs
                         </Link>
                       </h6>
-                      <ul className="space-y-4">
+                      <ul className="space-y-2.5">
                         {[
+                          ["Node.js Development", "/service/web/nodejs"],
+                          ["Express.js Development", "/service/web/expressjs"],
+                          ["PHP Development", "/service/web/php"],
+                          ["Python Web Development", "/service/web/python"],
+                          ["REST APIs", "/service/web/rest-apis"],
+                          ["Laravel Development", "/service/web/laravel"],
+                          ["DOT NET Development", "/service/web/dotnet"],
+                        ].map(([label, href]) => (
+                          <li key={label}>
+                            <Link href={href} className="block text-sm font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
+                              {label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* CMS & E-Commerce */}
+                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40">
+                      <h6 className="mb-3 text-base font-bold text-[#d30d31]">
+                        <Link href="/service/web/shopify" className="hover:underline" onClick={closeAll}>
+                          CMS &amp; E-Commerce
+                        </Link>
+                      </h6>
+                      <ul className="space-y-2.5">
+                        {[
+                          ["WordPress Development", "/service/web/wordpress"],
+                          ["Shopify Development", "/service/web/shopify"],
+                          ["WooCommerce Stores", "/service/web/woocommerce"],
+                          ["Magento Development", "/service/web/magento"],
+                          ["BigCommerce Solutions", "/service/web/bigcommerce"],
+                          ["PrestaShop Stores", "/service/web/prestashop"],
+                        ].map(([label, href]) => (
+                          <li key={label}>
+                            <Link href={href} className="block text-sm font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
+                              {label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* UI/UX & Digital Marketing */}
+                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40">
+                      <h6 className="mb-3 text-base font-bold text-[#d30d31]">
+                        <Link href="/service" className="hover:underline" onClick={closeAll}>
+                          UI/UX &amp; Marketing
+                        </Link>
+                      </h6>
+                      <ul className="space-y-2.5">
+                        {[
+                          ["All Services Hub", "/service"],
+                          ["UI/UX Design", "/service/ui-ux"],
                           ["Website Design", "/service/ui-ux/website-design"],
                           ["Application Design", "/service/ui-ux/application-design"],
                           ["Responsive Design", "/service/ui-ux/responsive-design"],
+                          ["Digital Marketing & SEO", "/service/digital-marketing"],
                         ].map(([label, href]) => (
                           <li key={label}>
-                            <Link href={href} className="block text-sm xl:text-base font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
-                              {label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Digital Marketing */}
-                    <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40 lg:h-[147px]">
-                      <h6 className="mb-4 text-base font-bold text-[#d30d31]">
-                        <Link href="/service/digital-marketing" className="hover:underline" onClick={closeAll}>
-                          Digital Marketing
-                        </Link>
-                      </h6>
-                      <ul className="space-y-4">
-                        {[
-                          ["SEO", "/service/digital-marketing"],
-                          ["Social Media Marketing", "/service/digital-marketing"],
-                        ].map(([label, href]) => (
-                          <li key={label}>
-                            <Link href={href} className="block text-sm xl:text-base font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
+                            <Link href={href} className="block text-sm font-medium text-white transition duration-200 hover:text-[#e52e42]" onClick={closeAll}>
                               {label}
                             </Link>
                           </li>

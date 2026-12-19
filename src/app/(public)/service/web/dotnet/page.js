@@ -106,18 +106,18 @@ export default function DotNetDevelopmentPage() {
   return (
     <ServiceAppDetailPage
       heroTitlePrefix="Enterprise "
-      heroTitleColored="ASP.NET Core &amp; C#"
+      heroTitleColored="ASP.NET Core & C#"
       heroTitleSuffix=" Development"
       heroDesc1="Build enterprise-grade, high-performance web applications and cloud microservices using Microsoft ASP.NET Core and C#. We engineer secure, cross-platform .NET solutions integrated with Azure, Entity Framework Core, and Active Directory."
       heroDesc2="Our certified Microsoft developers deliver robust software solutions built for multi-tenant scalability, fault tolerance, and strict compliance."
-      heroImage="/assets/images/service/web/dotnet-hero.png"
+      heroImage="/assets/images/service/app/java-hero.jpg"
       aboutTitlePrefix="Enterprise Web Solutions Powered By "
       aboutTitleColored="Microsoft .NET"
       aboutTitleSuffix=""
       aboutDesc1="ASP.NET Core is engineered for enterprise performance. We leverage C# and .NET 8/9 to build mission-critical web applications that execute with extreme speed and reliability."
       aboutDesc2="Our .NET team creates modular backends, REST APIs, and microservices that integrate smoothly with Microsoft Azure and modern frontend client applications."
-      aboutImage1="/assets/images/service/web/dotnet-about1.png"
-      aboutImage2="/assets/images/service/web/dotnet-about2.png"
+      aboutImage1="/assets/images/service/web/backend-architecture-light.jpg"
+      aboutImage2="/assets/images/service/web/web-features-light.jpg"
       features={features}
       steps={steps}
       servicesTitlePrefix="Services Provided by Our "
@@ -128,7 +128,7 @@ export default function DotNetDevelopmentPage() {
       scalableTitleLine1="Enterprise-Grade"
       scalableTitleLine2="ASP.NET Core Systems"
       scalableTitleLine3="& Azure Cloud Microservices"
-      scalableImage="/assets/images/service/web/dotnet-scalable.png"
+      scalableImage="/assets/images/service/web/web-scalable-dark.jpg"
       whyChooseTitlePrefix="Why Partner With "
       whyChooseTitleColored="Gupta Tech Web"
       whyChooseTitleSuffix=" for .NET"

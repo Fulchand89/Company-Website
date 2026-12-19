@@ -65,16 +65,32 @@ const features = [
 
 const marketingChannels = [
   {
-    title: "Technical & Local SEO",
-    desc: "Core Web Vitals optimization, schema markup, keyword architecture, high-authority link building, and Google Business optimization.",
+    title: "Search Engine Optimization (SEO)",
+    desc: "Comprehensive organic search strategy combining keyword research, authoritative content clusters, and search visibility growth.",
   },
   {
-    title: "Performance Paid Ads (PPC)",
+    title: "Technical SEO",
+    desc: "Core Web Vitals tuning, crawlability fixes, XML sitemaps, canonical hygiene, and structured schema markup for clean indexing.",
+  },
+  {
+    title: "On-Page SEO",
+    desc: "Semantic heading structure, search-intent meta optimization, internal linking, and high-converting page copy alignment.",
+  },
+  {
+    title: "Google Analytics & Tag Manager",
+    desc: "End-to-end GA4 event telemetry, GTM container deployment, conversion goal tracking, and attribution dashboards.",
+  },
+  {
+    title: "Social Media Marketing",
+    desc: "Consistent creative calendars, short-form storytelling, and targeted community campaigns across LinkedIn, Instagram, and X.",
+  },
+  {
+    title: "Performance Marketing",
     desc: "High-intent Google Search, Shopping, and Meta retargeting campaigns calibrated for lower CPA and measurable ROAS.",
   },
   {
-    title: "Social Media & Brand Content",
-    desc: "Consistent creative calendars, short-form product storytelling, and community campaigns across LinkedIn, Instagram, and X.",
+    title: "Content Marketing",
+    desc: "Search-aligned landing pages, editorial blogs, and lead magnets crafted to educate buyers and build domain authority.",
   },
   {
     title: "Conversion Rate Optimization",
@@ -257,11 +273,11 @@ export default function DigitalMarketingPage() {
             </div>
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/sseo1.png"
-                alt="SEO Analytics & Audit Dashboard"
-                width={560}
-                height={400}
-                className="w-full h-auto rounded-2xl object-contain shadow-sm"
+                src="/assets/images/service/seo-analytics-light.jpg"
+                alt="SEO Analytics & Technical Audit Dashboard"
+                width={640}
+                height={360}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
           </div>

@@ -144,6 +144,29 @@ const uiUxSpecializations = [
   },
 ];
 
+const uiUxCapabilities = [
+  {
+    title: "Figma",
+    desc: "Collaborative auto-layout component libraries, design tokens, and developer-ready Dev Mode handoffs.",
+  },
+  {
+    title: "Adobe XD",
+    desc: "Structured UI/UX interface mockups, vector asset workflows, and interactive multi-screen design specs.",
+  },
+  {
+    title: "Wireframing",
+    desc: "Low and high-fidelity structural blueprints defining clear content hierarchy and conversion paths early.",
+  },
+  {
+    title: "Prototyping",
+    desc: "Clickable interactive flows simulating transitions, gestures, and micro-interactions before engineering.",
+  },
+  {
+    title: "User Experience Design",
+    desc: "Research-backed usability flows, accessibility compliance, and friction-free journeys that lift retention.",
+  },
+];
+
 /* ─────────────────────────────────────────────
    Page Component
    ───────────────────────────────────────────── */
@@ -255,7 +278,7 @@ export default function UiUxDesignPage() {
             <h3 className="text-2xl font-extrabold text-[#111827] mb-6 text-center">
               Specialized UI/UX Design Capabilities
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
               {uiUxSpecializations.map((spec) => (
                 <Link
                   key={spec.href}
@@ -272,6 +295,17 @@ export default function UiUxDesignPage() {
                   </div>
                   <span className="text-xs font-semibold text-[#b30d29]">Explore Service →</span>
                 </Link>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {uiUxCapabilities.map((cap) => (
+                <div
+                  key={cap.title}
+                  className="p-5 rounded-2xl bg-white border border-gray-200/80 shadow-sm"
+                >
+                  <h4 className="font-bold text-sm text-[#111827] mb-1.5">{cap.title}</h4>
+                  <p className="text-xs text-gray-600 leading-relaxed">{cap.desc}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -311,11 +345,11 @@ export default function UiUxDesignPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
-                src="/assets/images/service/ui-ux1.png"
+                src="/assets/images/service/web/web-about-light.jpg"
                 alt="Scalable System Design Mockups"
-                width={600}
-                height={375}
-                className="w-full h-auto rounded-2xl object-contain border border-gray-200/80 shadow-sm"
+                width={640}
+                height={360}
+                className="w-full h-auto rounded-2xl object-cover border border-gray-200/80 shadow-sm"
               />
             </div>
             <div>

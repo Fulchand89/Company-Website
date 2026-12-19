@@ -107,22 +107,22 @@ const expertiseCards = [
   {
     title: "Web Development",
     href: "/service/web",
-    desc: "Developing smart, secure, and future-ready websites.",
+    desc: "Developing smart, secure, and future-ready websites, custom web apps, and scalable e-commerce platforms tailored for speed and growth.",
   },
   {
     title: "App Development",
     href: "/service/app",
-    desc: "Building powerful mobile apps for iOS and Android.",
+    desc: "Building powerful, user-friendly mobile apps for iOS and Android with seamless performance, modern UI/UX, and cross-platform support.",
   },
   {
     title: "Digital Marketing",
     href: "/service/digital-marketing",
-    desc: "Growing your brand with data-driven marketing strategies.",
+    desc: "Growing your brand with data-driven SEO, social media, and performance marketing strategies that boost visibility and conversions.",
   },
   {
     title: "AI / ML",
     href: "/service/app/machine-learning",
-    desc: "Leveraging AI and machine learning for smart solutions.",
+    desc: "Leveraging AI, machine learning, and intelligent automation to build predictive analytics, chatbots, and smart business solutions.",
   },
 ];
 
@@ -238,6 +238,7 @@ export default function HomePage() {
   const [teamRef, team] = useSectionData("/api/teams", "Failed to load team members.");
   const [clickedBlogSlug, setClickedBlogSlug] = useState(null);
   const [activeIndustry, setActiveIndustry] = useState(null);
+  const [activeExpertise, setActiveExpertise] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -411,48 +412,59 @@ export default function HomePage() {
             {/* ================= RIGHT SERVICE CARDS ================= */}
             <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6">
 
-              {expertiseCards.map((card, index) => (
-                <Link
-                  key={index}
-                  href={card.href}
-                  className="group
-                       border border-white/10
-                       rounded-2xl
-                       h-[220px]
-                       p-6
-                       flex flex-col
-                       justify-between
-                       transition-all duration-300
-                       hover:border-white
-                       hover:-translate-y-1
-                       shadow-lg
-                       no-underline
-                       cursor-pointer"
-                  style={{
-                    background:
-                      `${imageBackground("/assets/images/hero/card-bg.png")} center/cover no-repeat`,
-                  }}
-                >
-                  <div>
-                    <h3 className="text-2xl font-bold text-white mb-4">
-                      {card.title}
-                    </h3>
-
-                    <p className="text-base text-gray-200 leading-7">
-                      {card.desc}
-                    </p>
-                  </div>
-
-                  <span
-                    aria-hidden="true"
-                    className="w-10 h-10 rounded-full border border-white
-                         flex items-center justify-center
-                         hover:bg-white/20 transition"
+              {expertiseCards.map((card, index) => {
+                const isSelected = activeExpertise === index;
+                return (
+                  <Link
+                    key={index}
+                    href={card.href}
+                    showFeedback={false}
+                    onClick={() => setActiveExpertise(index)}
+                    className={`group
+                         border
+                         ${isSelected
+                           ? "border-[#B30D29] ring-1 ring-[#B30D29]"
+                           : "border-white/10 hover:border-white active:border-[#B30D29] focus-visible:border-[#B30D29]"}
+                         rounded-2xl
+                         min-h-[220px]
+                         p-6
+                         flex flex-col
+                         justify-between
+                         transition-all duration-300
+                         hover:-translate-y-1
+                         shadow-lg
+                         no-underline
+                         cursor-pointer`}
+                    style={{
+                      background:
+                        `${imageBackground("/assets/images/hero/card-bg.png")} center/cover no-repeat`,
+                    }}
                   >
-                    →
-                  </span>
-                </Link>
-              ))}
+                    <div>
+                      <h3 className="text-2xl font-bold text-white mb-2.5">
+                        {card.title}
+                      </h3>
+
+                      <p className="text-sm lg:text-[15px] text-gray-200 leading-6">
+                        {card.desc}
+                      </p>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className={`w-10 h-10 rounded-full border
+                           flex items-center justify-center
+                           transition mt-3 ${
+                             isSelected
+                               ? "border-[#B30D29] bg-[#B30D29]/20"
+                               : "border-white hover:bg-white/20"
+                           }`}
+                    >
+                      →
+                    </span>
+                  </Link>
+                );
+              })}
 
             </div>
 
