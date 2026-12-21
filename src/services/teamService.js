@@ -12,90 +12,6 @@ import { executeQuery, ensureSchemaOnce, runWithSchema } from "@/lib/db";
 
 const TEAM_SCHEMA_KEY = "_teamSchemaChecked";
 
-// Default initial seed team members if table is empty
-const SEED_TEAM_MEMBERS = [
-  {
-    name: "Jennifer",
-    designation: "CEO & Founder",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Visionary leader with 15+ years of experience driving technology and business innovation.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com", twitter: "https://twitter.com" }),
-    display_order: 1,
-    featured: 1,
-    status: "active",
-  },
-  {
-    name: "Alexander Reed",
-    designation: "Chief Technology Officer",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Architecting high-scale enterprise systems and leading engineering teams.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com", github: "https://github.com" }),
-    display_order: 2,
-    featured: 1,
-    status: "active",
-  },
-  {
-    name: "Sophia Chen",
-    designation: "VP of Product & Design",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Passionate about creating user-centered designs and seamless digital experiences.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com", twitter: "https://twitter.com" }),
-    display_order: 3,
-    featured: 1,
-    status: "active",
-  },
-  {
-    name: "Marcus Vance",
-    designation: "Head of AI & Engineering",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Specializing in Machine Learning pipelines and cloud architecture.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com", github: "https://github.com" }),
-    display_order: 4,
-    featured: 1,
-    status: "active",
-  },
-  {
-    name: "Emily Watson",
-    designation: "Lead UX Consultant",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Crafting intuitive digital touchpoints and brand strategies.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com" }),
-    display_order: 5,
-    featured: 0,
-    status: "active",
-  },
-  {
-    name: "David Kim",
-    designation: "Senior DevOps Engineer",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Ensuring zero-downtime deployments and cloud infrastructure resilience.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com", github: "https://github.com" }),
-    display_order: 6,
-    featured: 0,
-    status: "active",
-  },
-  {
-    name: "Rachel Green",
-    designation: "Digital Marketing Strategist",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Accelerating brand growth through data-driven performance marketing.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com", twitter: "https://twitter.com" }),
-    display_order: 7,
-    featured: 0,
-    status: "active",
-  },
-  {
-    name: "Daniel Miller",
-    designation: "Senior Full-Stack Developer",
-    img: "/assets/images/hero/team-demo.png",
-    bio: "Building robust web and mobile applications with modern tech stacks.",
-    social_links: JSON.stringify({ linkedin: "https://linkedin.com", github: "https://github.com" }),
-    display_order: 8,
-    featured: 0,
-    status: "active",
-  },
-];
-
 // Ensure database schema for team_members table
 export async function ensureTeamSchema() {
   return ensureSchemaOnce(TEAM_SCHEMA_KEY, async () => {
@@ -136,26 +52,6 @@ export async function ensureTeamSchema() {
       }
     }
 
-    // Auto-seed initial data if table is empty
-    const [countResult] = await executeQuery("SELECT COUNT(*) as count FROM team_members");
-    if (countResult?.count === 0) {
-      for (const item of SEED_TEAM_MEMBERS) {
-        await executeQuery(
-          `INSERT INTO team_members (name, designation, img, bio, social_links, display_order, featured, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-          [
-            item.name,
-            item.designation,
-            item.img,
-            item.bio,
-            item.social_links,
-            item.display_order,
-            item.featured,
-            item.status,
-          ]
-        );
-      }
-    }
   });
 }
 

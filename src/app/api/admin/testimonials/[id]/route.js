@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { clearTestimonialsCache, testimonialService } from "@/services/testimonialService";
+import { testimonialService } from "@/services/testimonialService";
 
 export const dynamic = "force-dynamic";
 
@@ -76,7 +76,6 @@ export async function PUT(request, { params }) {
     const updatedTestimonial = await testimonialService.updateTestimonial(id, body);
 
     try {
-      clearTestimonialsCache();
       revalidatePath("/");
       revalidatePath("/testimonial");
     } catch (rErr) {
@@ -109,7 +108,6 @@ export async function DELETE(request, { params }) {
     await testimonialService.deleteTestimonial(id);
 
     try {
-      clearTestimonialsCache();
       revalidatePath("/");
       revalidatePath("/testimonial");
     } catch (rErr) {

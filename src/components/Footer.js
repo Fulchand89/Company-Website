@@ -58,7 +58,7 @@ export default function Footer() {
                 </span>
               </li>
               <li className="mb-2 flex items-center">
-                <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> hr@guptatechweb.com
+                <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> info@guptatechweb.com
               </li>
               <li className="mb-2 flex items-center">
                 <Image src="/assets/images/icon/mail.png" alt="" width={20} height={20} className="mr-2" /> sales@guptatechweb.com

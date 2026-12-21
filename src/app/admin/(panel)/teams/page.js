@@ -165,6 +165,7 @@ export default function TeamManagementPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (uploadingImage) return;
     setError("");
 
     if (!form.name || !form.designation || !form.img) {
@@ -211,7 +212,8 @@ export default function TeamManagementPage() {
           : "Team member added successfully!"
       );
       setTimeout(() => setSuccessMessage(""), 4000);
-      fetchTeamMembers();
+      if (!editingMember && page !== 1) setPage(1);
+      else fetchTeamMembers();
     } catch (err) {
       alert(err.message || "An error occurred while saving.");
     }
@@ -233,7 +235,8 @@ export default function TeamManagementPage() {
       setDeletingId(null);
       setSuccessMessage("Team member deleted successfully!");
       setTimeout(() => setSuccessMessage(""), 2000);
-      fetchTeamMembers();
+      if (teamMembers.length === 1 && page > 1) setPage(page - 1);
+      else fetchTeamMembers();
     } catch (err) {
       alert(err.message || "Failed to delete team member.");
     } finally {
@@ -619,6 +622,7 @@ export default function TeamManagementPage() {
                 </button>
                 <button
                   type="submit"
+                  disabled={uploadingImage}
                   className="px-5 py-2.5 rounded-xl text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition shadow-lg shadow-red-900/20"
                 >
                   {editingMember ? "Update Member" : "Add Member"}

@@ -154,7 +154,7 @@ export default function Navbar() {
                     <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40">
                       <h6 className="mb-3 text-base font-bold text-[#d30d31]">
                         <Link href="/service/web" className="hover:underline" onClick={closeAll}>
-                          Frontend &amp; Web
+                          Web &amp; UI
                         </Link>
                       </h6>
                       <ul className="space-y-2.5">
@@ -179,7 +179,7 @@ export default function Navbar() {
                     <div className="rounded-lg bg-[#202020] p-4 text-white transition duration-300 hover:border-[#e52e42]/40">
                       <h6 className="mb-3 text-base font-bold text-[#d30d31]">
                         <Link href="/service/web/nodejs" className="hover:underline" onClick={closeAll}>
-                          Backend &amp; APIs
+                          Web &amp; APIs
                         </Link>
                       </h6>
                       <ul className="space-y-2.5">

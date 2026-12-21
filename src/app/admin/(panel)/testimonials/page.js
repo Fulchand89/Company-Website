@@ -142,6 +142,7 @@ export default function TestimonialsManagementPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (uploadingImage) return;
     setError("");
 
     if (!form.name || !form.project || !form.text || !form.img) {
@@ -529,6 +530,7 @@ export default function TestimonialsManagementPage() {
                 </button>
                 <button
                   type="submit"
+                  disabled={uploadingImage}
                   className="px-5 py-2.5 rounded-xl text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition shadow-lg shadow-red-900/20"
                 >
                   {editingTestimonial ? "Update Testimonial" : "Create Testimonial"}

@@ -9,11 +9,14 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Building2,
+  Code2,
   ExternalLink,
   GraduationCap,
   HeartPulse,
   Landmark,
+  Lightbulb,
   Plane,
+  Rocket,
   ShoppingCart,
   Store,
   Truck,
@@ -905,20 +908,118 @@ export default function HomePage() {
       <section className="relative w-full py-12 lg:py-16 px-6 lg:px-10 overflow-hidden">
         <Image src="/assets/images/hero/bottom-img.png" alt="" fill sizes="100vw" className="object-cover" />
         <div className="relative max-w-7xl mx-auto w-full">
-          <div className="rounded-2xl border border-white/20 bg-white/[0.06] backdrop-blur-md px-8 sm:px-12 lg:px-16 py-10 sm:py-14 shadow-2xl">
-            <div className="max-w-2xl text-white">
-              <h2 className="font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight">
-                From Idea to Impact <br />
-                We Build What <br />
-                Matters
-              </h2>
+          <div className="relative rounded-2xl border border-white/25 bg-[#08171c]/55 backdrop-blur-md overflow-hidden shadow-2xl">
+            {/* Desktop seamless desk & laptop studio visual blended from right */}
+            <div
+              className="hidden lg:block absolute inset-y-0 right-0 w-[74%] pointer-events-none select-none"
+              style={{
+                maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, black 38%, black 100%)",
+                WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, black 38%, black 100%)",
+              }}
+            >
+              <Image
+                src="/assets/images/hero/cta-banner-desk.jpg"
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 980px, 75vw"
+                className="object-cover object-[58%_100%]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#07181d]/55 via-transparent to-black/25" />
+            </div>
 
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center border border-white text-white bg-transparent hover:bg-white/10 transition duration-200 rounded-[8px] px-6 py-3 text-base sm:text-lg font-semibold no-underline mt-6"
-              >
-                Contact Us →
-              </Link>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 px-7 sm:px-10 lg:px-14 pt-9 pb-0 lg:pt-6 lg:pb-10 lg:min-h-[395px] xl:min-h-[420px]">
+              {/* Left CTA Copy */}
+              <div className="lg:col-span-5 flex flex-col justify-center items-start text-white">
+                <h2 className="font-bold text-3xl sm:text-4xl lg:text-[40px] leading-[1.15] tracking-tight">
+                  From Idea to Impact <br />
+                  We Build What <br />
+                  <span className="text-[#ef4444]">Matters</span>
+                </h2>
+
+                <div className="h-[2px] w-36 bg-gradient-to-r from-[#ef4444] via-[#ef4444]/60 to-transparent mt-4 mb-6" />
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#ef4444]/80 bg-black/35 hover:bg-[#ef4444]/20 shadow-[0_0_24px_rgba(239,68,68,0.22)] text-white transition duration-200 px-7 py-2.5 text-base font-semibold no-underline"
+                >
+                  Contact Us →
+                </Link>
+              </div>
+
+              {/* Right Upper Workflow Arc: Idea -> Build -> Launch -> Impact */}
+              <div className="lg:col-span-7 flex flex-col justify-start items-center lg:items-end lg:pb-56 xl:pb-64">
+                <div className="flex items-start justify-center lg:justify-end gap-1.5 sm:gap-3">
+                  {/* Step 1: Idea */}
+                  <div className="flex flex-col items-center gap-1 lg:mt-3">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-amber-400/75 bg-amber-950/35 backdrop-blur-sm shadow-[0_0_22px_rgba(245,158,11,0.3)] flex items-center justify-center">
+                      <Lightbulb className="w-6 h-6 sm:w-7 sm:h-7 text-amber-300" strokeWidth={1.75} aria-hidden="true" />
+                    </div>
+                    <span className="text-xs sm:text-sm font-medium text-white/95">Idea</span>
+                  </div>
+
+                  {/* Connector 1 */}
+                  <svg className="w-6 sm:w-10 h-12 text-white/75 shrink-0 mt-2 lg:mt-3" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+                    <path d="M2 16 Q20 10 35 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M30 4 L37 8 L31 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+
+                  {/* Step 2: Build */}
+                  <div className="flex flex-col items-center gap-1">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-sky-400/75 bg-sky-950/35 backdrop-blur-sm shadow-[0_0_22px_rgba(56,189,248,0.3)] flex items-center justify-center">
+                      <Code2 className="w-6 h-6 sm:w-7 sm:h-7 text-sky-300" strokeWidth={1.9} aria-hidden="true" />
+                    </div>
+                    <span className="text-xs sm:text-sm font-medium text-white/95">Build</span>
+                  </div>
+
+                  {/* Connector 2 */}
+                  <svg className="w-6 sm:w-10 h-12 text-white/75 shrink-0 mt-1" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+                    <path d="M2 12 Q20 10 35 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M30 6 L37 10 L30 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+
+                  {/* Step 3: Launch */}
+                  <div className="flex flex-col items-center gap-1">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-red-400/85 bg-red-950/40 backdrop-blur-sm shadow-[0_0_24px_rgba(239,68,68,0.4)] flex items-center justify-center">
+                      <Rocket className="w-6 h-6 sm:w-7 sm:h-7 text-red-300" strokeWidth={1.85} aria-hidden="true" />
+                    </div>
+                    <span className="text-xs sm:text-sm font-medium text-white/95">Launch</span>
+                  </div>
+
+                  {/* Connector 3 */}
+                  <svg className="w-6 sm:w-10 h-12 text-white/75 shrink-0 mt-2 lg:mt-3" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+                    <path d="M2 8 Q20 11 35 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M31 11 L37 17 L29 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+
+                  {/* Step 4: Impact */}
+                  <div className="flex flex-col items-center gap-1 lg:mt-3">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-emerald-400/75 bg-emerald-950/35 backdrop-blur-sm shadow-[0_0_22px_rgba(52,211,153,0.3)] flex items-center justify-center">
+                      <svg className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 13l5-5 4 3 7-7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M16 4h4v4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                        <rect x="4" y="16" width="3" height="5" rx="0.75" fill="currentColor" />
+                        <rect x="10.5" y="14" width="3" height="7" rx="0.75" fill="currentColor" />
+                        <rect x="17" y="11" width="3" height="10" rx="0.75" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <span className="text-xs sm:text-sm font-medium text-white/95">Impact</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile / Tablet visual below text & steps */}
+            <div className="lg:hidden relative mt-4">
+              <div className="relative w-full aspect-[16/9] overflow-hidden">
+                <Image
+                  src="/assets/images/hero/cta-banner-desk.jpg"
+                  alt="From Idea to Impact - Development Workspace"
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-[68%_78%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#08171c] via-transparent to-transparent h-16" />
+              </div>
             </div>
           </div>
         </div>

@@ -260,17 +260,13 @@ export default function AboutPage() {
   const [teamLoading, setTeamLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/teams")
+    fetch("/api/teams", { cache: "no-store" })
       .then((r) => {
         if (!r.ok) throw new Error("Failed to fetch team members");
         return r.json();
       })
       .then((json) => {
-        if (json.data && json.data.length > 0) {
-          setPageTeamMembers(json.data);
-        } else {
-          setPageTeamMembers(teamMembers);
-        }
+        setPageTeamMembers(json.data || []);
       })
       .catch((err) => {
         console.error("Failed to fetch team members:", err);

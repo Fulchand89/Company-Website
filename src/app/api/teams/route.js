@@ -1,35 +1,17 @@
 import { NextResponse } from "next/server";
-import { executeQuery } from "@/lib/db";
+import { teamService } from "@/services/teamService";
 
 export const dynamic = "force-dynamic";
 
-let cacheData = null;
-let cacheTime = 0;
-const CACHE_TTL = 60 * 1000;
-
-export function clearTeamsCache() {
-  cacheData = null;
-  cacheTime = 0;
-}
-
 export async function GET() {
   try {
-    const now = Date.now();
-    if (cacheData && (now - cacheTime < CACHE_TTL)) {
-      return NextResponse.json(cacheData, {
-        headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" }
-      });
-    }
-
     try {
-      const teamMembers = await executeQuery(
-        "SELECT * FROM team_members WHERE status = 'active' ORDER BY display_order ASC, created_at DESC"
-      );
+      const teamMembers = await teamService.getAllActiveTeamMembers();
 
       const formattedMembers = (teamMembers || []).map(t => {
         let parsedSocials = {};
         try {
-          if (t.social_links) parsedSocials = JSON.parse(t.social_links);
+          if (t.social_links) parsedSocials = typeof t.social_links === "string" ? JSON.parse(t.social_links) || {} : t.social_links;
         } catch (_) { }
 
         return {
@@ -49,15 +31,13 @@ export async function GET() {
         data: formattedMembers
       };
 
-      cacheData = responsePayload;
-      cacheTime = now;
-
       return NextResponse.json(responsePayload, {
-        headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" }
+        headers: { "Cache-Control": "no-store" }
       });
     } catch (dbError) {
       console.warn("Teams DB query error:", dbError.message);
-      return NextResponse.json({ data: [] }, {
+      return NextResponse.json({ error: "Failed to retrieve team members" }, {
+        status: 500,
         headers: { "Cache-Control": "no-store" }
       });
     }

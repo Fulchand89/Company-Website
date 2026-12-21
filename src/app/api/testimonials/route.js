@@ -11,11 +11,10 @@ export async function GET(request) {
   const limit = Number.isSafeInteger(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 100) : 9;
 
   try {
-    const { payload, cacheHit } = await getPublicTestimonials(page, limit);
+    const payload = await getPublicTestimonials(page, limit);
     return NextResponse.json(payload, {
       headers: {
-        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
-        "X-Cache": cacheHit ? "HIT" : "MISS",
+        "Cache-Control": "no-store",
       },
     });
   } catch (error) {
