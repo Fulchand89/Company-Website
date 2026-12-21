@@ -13,27 +13,27 @@ function TestimonialCard({ img, name, project, text, rating = 5 }) {
   const starsString = "★".repeat(rating || 5);
 
   return (
-    <div className="w-full h-full pt-10">
-      {/* extra top margin on the wrapper to make space for the floating avatar */}
-      <div className="relative flex flex-col rounded-[16px] bg-white px-6 pb-5 pt-[66px] shadow-[0_8px_24px_rgba(15,23,42,0.08)] h-full">
-        {/* Floating avatar */}
-        <div className="absolute left-[27px] top-[-38px]">
-          <Image
-            src={img || "/assets/images/hero/client-img1.png"}
-            alt={name || "Client"}
-            width={64}
-            height={64}
-            className="rounded-full object-cover"
-            style={{ width: "64px", height: "64px" }}
-          />
+    <div className="w-full h-full">
+      <div className="flex flex-col rounded-[16px] border border-slate-300 bg-white p-6 shadow-[0_6px_18px_-2px_rgba(15,23,42,0.14),0_2px_6px_-1px_rgba(15,23,42,0.08)] h-full">
+        {/* Header: avatar + stars inside the bordered card */}
+        <div className="flex items-center justify-between gap-4 mb-5">
+          <div className="w-[64px] h-[64px] rounded-full overflow-hidden shrink-0 bg-slate-100">
+            <Image
+              src={img || "/assets/images/hero/client-img1.png"}
+              alt={name || "Client"}
+              width={64}
+              height={64}
+              className="w-full h-full object-cover"
+              style={{ width: "64px", height: "64px" }}
+            />
+          </div>
+
+          <div className="text-[22px] leading-none tracking-[1px] text-[#ffb800]">
+            {starsString}
+          </div>
         </div>
 
-        {/* Stars */}
-        <div className="absolute right-5 top-6 text-[22px] leading-none tracking-[1px] text-[#ffb800]">
-          {starsString}
-        </div>
-
-        {/* Body text — my-5 gives top gap so text clears the avatar */}
+        {/* Body text */}
         <p className="text-[14px] leading-[21px] text-[#757575]">{text}</p>
 
         {/* Name + project */}
@@ -111,7 +111,7 @@ export default function TestimonialPage() {
       {/* ── TESTIMONIAL CARDS ── */}
       <section className="bg-white py-16 lg:py-20 px-6 lg:px-10" suppressHydrationWarning>
         <div className="max-w-7xl mx-auto w-full">
-          <div className="grid grid-cols-1 gap-x-5 gap-y-16 pt-6 md:grid-cols-2 lg:grid-cols-3 min-h-[350px]" suppressHydrationWarning>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 min-h-[350px]" suppressHydrationWarning>
             {loading ? (
               <TestimonialSkeleton count={6} />
             ) : (

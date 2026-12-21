@@ -52,58 +52,33 @@ export default function TestimonialSwiper({ testimonials = [] }) {
   }, [testimonials]);
 
   return (
-    <div className="swiper myTestimonialSwiper py-1 overflow-hidden" ref={ref}>
-      <div className="swiper-wrapper">
+    <div
+      className="swiper !py-5 !px-3 overflow-hidden [&_.swiper-wrapper]:items-stretch [&_.swiper-slide]:!flex [&_.swiper-slide]:justify-center [&_.swiper-slide]:!h-auto"
+      ref={ref}
+    >
+      <div className="swiper-wrapper items-stretch">
         {testimonials.map((item, i) => (
-          <div className="swiper-slide pt-14 h-auto" key={item.id || i}>
-            <div className="relative w-full max-w-[393px] h-full flex flex-col rounded-[16px] bg-white px-[25px] pb-[22px] pt-[72px] shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
-              {/* Floating avatar */}
-              <div 
-                className="absolute overflow-hidden border-2 border-white bg-white shadow-[0_2px_8px_rgba(0,0,0,0.1)] flex items-center justify-center aspect-square shrink-0 p-[3px]"
-                style={{ 
-                  top: "-45px", 
-                  left: "30px", 
-                  width: "75px", 
-                  height: "75px", 
-                  minWidth: "75px", 
-                  minHeight: "75px", 
-                  maxWidth: "75px", 
-                  maxHeight: "75px",
-                  borderRadius: "50%",
-                  WebkitBorderRadius: "50%",
-                  boxSizing: "border-box",
-                  transform: "translate3d(0, 0, 0)",
-                  WebkitTransform: "translate3d(0, 0, 0)",
-                  backfaceVisibility: "hidden",
-                  WebkitBackfaceVisibility: "hidden",
-                  willChange: "transform"
-                }}
-              >
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={imageUrl(item.img || "/assets/images/hero/client-img1.png")}
-                  alt={item.name || "Client"}
-                  className="w-full h-full object-cover object-center aspect-square block shrink-0"
-                  style={{
-                    borderRadius: "50%",
-                    WebkitBorderRadius: "50%",
-                    boxSizing: "border-box",
-                    transform: "translate3d(0, 0, 0)",
-                    WebkitTransform: "translate3d(0, 0, 0)",
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden"
-                  }}
-                />
+          <div className="swiper-slide flex h-auto self-stretch" key={item.id || i}>
+            <div className="w-full max-w-[393px] min-h-[290px] flex flex-col rounded-[16px] border border-slate-300 bg-white p-6 shadow-[0_6px_18px_-2px_rgba(15,23,42,0.14),0_2px_6px_-1px_rgba(15,23,42,0.08)]">
+              {/* Header: avatar + stars inside bordered card */}
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <div className="w-[64px] h-[64px] rounded-full overflow-hidden shrink-0 border border-black/15 bg-slate-100">
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={imageUrl(item.img || "/assets/images/hero/client-img1.png")}
+                    alt={item.name || "Client"}
+                    className="w-full h-full object-cover object-center block"
+                  />
+                </div>
+                <div className="text-[22px] leading-none tracking-[1px] text-[#ffb800]">
+                  {"★".repeat(item.rating || 5)}
+                </div>
               </div>
-              {/* Stars */}
-              <div className="absolute right-[20px] top-[20px] text-[25px] leading-none tracking-[1px] text-[#ffb800]">
-                {"★".repeat(item.rating || 5)}
-              </div>
-              <p className="text-[16px] leading-[24px] text-[#757575] mb-[30px]">
+              <p className="text-[15px] leading-[24px] text-[#757575] line-clamp-4 mb-6">
                 {item.text || "No review text provided."}
               </p>
-              <div className="mt-auto">
+              <div className="mt-auto pt-2">
                 <h5 className="mb-1 text-[20px] font-bold leading-6 text-[#bd1232]">{item.name}</h5>
                 <p className="mb-0 text-[14px] leading-5">
                   <span className="text-[#757575]">Project : </span>

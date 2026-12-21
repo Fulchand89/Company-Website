@@ -197,9 +197,7 @@ export default function BlogPage() {
 
         <div className="space-y-8">
           {loading ? (
-            <div className="min-h-[300px]">
-              <BlogSkeleton count={3} />
-            </div>
+            <BlogSkeleton count={3} />
           ) : displayList.length === 0 ? (
             <div className="min-h-[300px] flex items-center justify-center">
               <p className="w-full text-center text-gray-400 py-10">No blog posts found.</p>

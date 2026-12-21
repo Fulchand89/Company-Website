@@ -258,9 +258,15 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
               {/* Text Column */}
               <div className="text-center lg:text-left">
-                <h1 className="font-bold text-4xl md:text-5xl">Our Projects</h1>
-                <p className="text-xl mt-3 text-gray-200">
-                  Delivering Innovation Through <br /> Every Project We Build
+                <h1 className="font-bold text-4xl md:text-5xl leading-tight">Our Projects</h1>
+                <p className="text-lg md:text-xl mt-3 text-gray-100 font-medium">
+                  Delivering Innovation Through Every Project We Build
+                </p>
+                <p className="text-sm md:text-base mt-3 text-gray-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                  From custom web platforms and SaaS dashboards to mobile apps and enterprise systems, explore digital products engineered for speed, reliability, and measurable growth.
+                </p>
+                <p className="text-sm md:text-base mt-3 text-gray-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                  Every solution pairs clean UI/UX design with scalable backend architecture so growing businesses can launch faster and scale with confidence.
                 </p>
               </div>
 

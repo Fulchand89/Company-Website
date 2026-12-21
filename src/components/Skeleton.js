@@ -44,39 +44,40 @@ export function CardSkeleton({ count = 3, className = "" }) {
  */
 export function BlogSkeleton({ count = 3 }) {
   return (
-    <>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[300px]">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="w-full lg:w-1/3 px-3 md:w-1/2 mb-8">
-          <div className="h-full flex flex-col gap-4 bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 p-4 animate-pulse">
-            {/* Image placeholder */}
-            <div className="w-full h-48 bg-slate-200 rounded-lg" />
-            
-            {/* Body */}
-            <div className="px-1 flex flex-col flex-grow space-y-3">
-              {/* Category and Tags */}
-              <div className="flex flex-wrap gap-1.5 items-center">
-                <div className="h-5 w-16 bg-slate-200 rounded-full" />
-                <div className="h-5 w-12 bg-slate-200 rounded-full" />
-              </div>
-              
-              {/* Title */}
-              <div className="h-5 bg-slate-200 rounded w-4/5" />
-              
-              {/* Excerpt */}
-              <div className="space-y-2 pt-1">
-                <div className="h-3.5 bg-slate-200/80 rounded w-full" />
-                <div className="h-3.5 bg-slate-200/80 rounded w-5/6" />
-              </div>
-              
-              {/* Read More link */}
-              <div className="pt-3 mt-auto">
-                <div className="h-4 bg-slate-200 rounded w-24" />
-              </div>
+        <div
+          key={i}
+          className="h-full flex flex-col gap-4 bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 animate-pulse"
+        >
+          {/* Image placeholder matching h-[220px] edge-to-edge blog card image */}
+          <div className="w-full h-[220px] bg-slate-200" />
+
+          {/* Body matching px-4 pb-4 layout */}
+          <div className="px-4 pb-4 flex flex-col flex-grow">
+            {/* Category Badge */}
+            <div className="flex flex-wrap gap-1.5 mb-2.5 items-center">
+              <div className="h-[22px] w-24 bg-slate-200 rounded-[24px]" />
+            </div>
+
+            {/* Title */}
+            <div className="h-5 bg-slate-200 rounded w-4/5" />
+
+            {/* Excerpt */}
+            <div className="space-y-2 mt-2.5">
+              <div className="h-3.5 bg-slate-200/80 rounded w-full" />
+              <div className="h-3.5 bg-slate-200/80 rounded w-11/12" />
+              <div className="h-3.5 bg-slate-200/80 rounded w-4/6" />
+            </div>
+
+            {/* Read More link */}
+            <div className="mt-auto pt-3">
+              <div className="h-4 bg-slate-200 rounded w-24" />
             </div>
           </div>
         </div>
       ))}
-    </>
+    </div>
   );
 }
 
@@ -87,29 +88,27 @@ export function TestimonialSkeleton({ count = 6 }) {
   return (
     <>
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="w-full h-full pt-10">
-          <div className="relative flex flex-col rounded-[16px] bg-white px-6 pb-5 pt-[66px] shadow-[0_8px_24px_rgba(15,23,42,0.08)] animate-pulse border border-slate-100 h-full">
-            {/* Floating circular avatar */}
-            <div className="absolute left-[27px] top-[-38px]">
-              <div className="rounded-full bg-slate-200 w-[64px] h-[64px] border-4 border-white shadow-sm" />
+        <div key={i} className="w-full h-full">
+          <div className="flex flex-col rounded-[16px] bg-white p-6 shadow-[0_6px_18px_-2px_rgba(15,23,42,0.14),0_2px_6px_-1px_rgba(15,23,42,0.08)] animate-pulse border border-slate-300 h-full">
+            {/* Avatar and stars placeholder inside card */}
+            <div className="flex items-center justify-between gap-4 mb-5">
+              <div className="rounded-full bg-slate-200 w-[64px] h-[64px] shrink-0" />
+              <div className="flex gap-1">
+                {[...Array(5)].map((_, idx) => (
+                  <div key={idx} className="w-4.5 h-4.5 bg-slate-200 rounded-full" />
+                ))}
+              </div>
             </div>
-            
-            {/* Rating stars placeholder */}
-            <div className="absolute right-5 top-6 flex gap-1">
-              {[...Array(5)].map((_, idx) => (
-                <div key={idx} className="w-4.5 h-4.5 bg-slate-200 rounded-full" />
-              ))}
-            </div>
-            
+
             {/* Testimonial body text */}
-            <div className="space-y-2 mt-4">
+            <div className="space-y-2">
               <div className="h-3.5 bg-slate-200 rounded w-full" />
               <div className="h-3.5 bg-slate-200 rounded w-11/12" />
               <div className="h-3.5 bg-slate-200 rounded w-5/6" />
             </div>
-            
+
             {/* Name and Project details */}
-            <div className="mt-auto space-y-2">
+            <div className="mt-auto pt-5 space-y-2">
               <div className="h-5 bg-slate-200 rounded w-28" />
               <div className="h-4 bg-slate-200/80 rounded w-36" />
             </div>

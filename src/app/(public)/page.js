@@ -469,22 +469,22 @@ export default function HomePage() {
               />
             </div>
             <div className="md:col-span-7 lg:col-span-8">
-              <div className="relative pl-2">
+              <div className="relative">
                 {/* Left red bar */}
                 <div
-                  className="absolute top-0 bottom-0 bg-[#B30D29]"
-                  style={{ width: "4px", left: "15px" }}
+                  className="absolute top-4 bottom-4 bg-[#B30D29]"
+                  style={{ width: "4px", left: "44px" }}
                 />
                 {/* Scrollable feature list */}
                 <div
-                  className="scrollbar-hide overflow-y-auto"
-                  style={{ maxHeight: "480px", paddingRight: "10px" }}
+                  className="scrollbar-hide overflow-y-auto px-4 py-4"
+                  style={{ maxHeight: "480px" }}
                 >
                   {aboutItems.map((item, i) => (
-                    <div key={i} className="flex mb-6 items-start">
-                      <div className="shrink-0 mr-4">
+                    <div key={i} className="flex mb-6 last:mb-0 items-start">
+                      <div className="shrink-0 mr-5">
                         <div
-                          className="bg-white shadow-sm rounded-full flex shrink-0 items-center justify-center relative border border-gray-100 -ml-3 md:-ml-6 z-10"
+                          className="bg-white rounded-full flex shrink-0 items-center justify-center relative border border-slate-300 shadow-[0_6px_16px_-2px_rgba(15,23,42,0.16),0_2px_6px_-1px_rgba(15,23,42,0.08)] z-10"
                           style={{ width: "60px", height: "60px" }}
                         >
                           <Image src={item.icon} width={32} height={32} alt="" />
@@ -679,8 +679,8 @@ export default function HomePage() {
       <section ref={portfolioRef} className="relative bg-[#0b0b0b] text-white py-16 lg:py-20 px-6 lg:px-10">
         <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">Our Portfolio</h2>
-          <p className="text-lg lg:text-xl text-gray-300 leading-relaxed mb-8 max-w-4xl">
-            Showcasing innovation, creativity, and results through impactful digital solutions crafted for real-world success.
+          <p className="text-base lg:text-lg text-gray-300 leading-relaxed mb-8 max-w-5xl">
+            Showcasing innovation, creativity, and results through impactful digital solutions crafted for real-world success. From custom web platforms and enterprise SaaS dashboards to mobile applications and high-converting eCommerce systems, explore how we pair strategic UI/UX design with scalable modern engineering to drive measurable business growth.
           </p>
           <div className="flex flex-wrap -mx-3 relative">
 
@@ -787,17 +787,17 @@ export default function HomePage() {
       </section>
 
       {/* ── TECH LOGOS AUTO-SCROLL ── */}
-      <div className="py-10 lg:py-12 overflow-hidden">
+      <div className="py-4 lg:py-5 overflow-hidden">
         <div className="flex gap-12 animate-[slide_12s_linear_infinite]">
           {techLogos.map((n, i) => (
             <div key={i} className="shrink-0">
               <Image
                 src={`/assets/images/icon/tech${n}.png`}
                 alt={`Tech ${n}`}
-                width={120}
-                height={80}
+                width={80}
+                height={48}
                 className="object-contain"
-                style={{ height: "80px", width: "auto" }}
+                style={{ height: "48px", width: "auto" }}
               />
             </div>
           ))}
