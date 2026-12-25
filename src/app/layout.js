@@ -1,7 +1,9 @@
+import Script from "next/script";
 import "./globals.css";
 import { imageBackground, imageUrl } from "@/lib/image-url";
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
+const gaMeasurementId = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-W2FFQDX0LN").trim();
 const socialImage = imageUrl("/assets/images/hero/hero-about.png");
 const favicon = "/favicon.ico";
 const faviconSvg = imageUrl("/assets/images/gtw-favicon.svg");
@@ -107,6 +109,22 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
+        {gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaMeasurementId}');
+              `}
+            </Script>
+          </>
+        )}
         {children}
       </body>
     </html>

@@ -1,19 +1,22 @@
 import { executeQuery } from "@/lib/db";
 import { ensureSchema } from "@/services/blogService";
+import { ensureSchema as ensurePortfolioSchema } from "@/services/portfolioService";
+import { DEFAULT_PORTFOLIO_PROJECTS } from "@/lib/portfolioDefaults";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com";
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://guptatechweb.com").replace(/\/+$/, "");
 
   // Static routes in the system
   const staticRoutes = [
     "",
     "/about",
-    "/careers",
-    "/contact",
     "/portfolio",
     "/testimonial",
+    "/careers",
+    "/find-developer",
+    "/contact",
     "/service",
     "/service/app",
     "/service/app/flutter",
@@ -61,7 +64,7 @@ export default async function sitemap() {
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
-    changeFrequency: "monthly",
+    changeFrequency: "weekly",
     priority: route === "" ? 1.0 : 0.8,
   }));
 
@@ -100,6 +103,32 @@ export default async function sitemap() {
     }));
   }
 
-  return [...staticRoutes, ...dynamicRoutes];
+  // Dynamic portfolio routes mapping
+  let portfolioRoutes = [];
+  try {
+    await ensurePortfolioSchema();
+    const projects = await executeQuery("SELECT id, slug, updated_at FROM portfolio WHERE status = 'published'");
+    if (projects && projects.length > 0) {
+      portfolioRoutes = projects.map((proj) => ({
+        url: `${baseUrl}/portfolio/${proj.slug || proj.id}`,
+        lastModified: proj.updated_at ? new Date(proj.updated_at).toISOString() : new Date().toISOString(),
+        changeFrequency: "weekly",
+        priority: 0.7,
+      }));
+    }
+  } catch (err) {
+    console.warn("Sitemap portfolio DB fetch failed, falling back to default projects:", err);
+  }
+
+  if (portfolioRoutes.length === 0) {
+    portfolioRoutes = DEFAULT_PORTFOLIO_PROJECTS.map((proj) => ({
+      url: `${baseUrl}/portfolio/${proj.slug || proj.id}`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+  }
+
+  return [...staticRoutes, ...portfolioRoutes, ...dynamicRoutes];
 }
 
