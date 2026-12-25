@@ -54,7 +54,7 @@ export default function Footer() {
             <ul className="list-none m-0 p-0 space-y-2 text-sm">
               <li className="mb-2 flex items-start">
                 <Image src="/assets/images/icon/location.png" alt="" width={20} height={20} className="mr-2 mt-1" />
-                <span>Apna Sweet Building, Shagun Tower, 410, Vijay Nagar, Indore, Madhya Pradesh 452010
+                <span>Vijay Nagar Main Road, 410, Shagun Tower, Indore, Madhya Pradesh 452010
                 </span>
               </li>
               <li className="mb-2 flex items-center">

@@ -14,8 +14,8 @@ export function clearBlogCache() {
   blogCache.clear();
 }
 
-function getBlogCacheKey(page, limit, tag, category) {
-  return `${page}:${limit}:${tag ?? ""}:${category ?? ""}`;
+function getBlogCacheKey(page, limit, tag, category, search) {
+  return `${page}:${limit}:${tag ?? ""}:${category ?? ""}:${search ?? ""}`;
 }
 
 function getBlogCache(key) {
@@ -29,21 +29,33 @@ function getBlogCache(key) {
 }
 
 function setBlogCache(key, data) {
+  if (blogCache.size > 100) {
+    blogCache.clear();
+  }
   blogCache.set(key, { data, ts: Date.now() });
 }
 
 export async function GET(request) {
   try {
     const searchParams = request.nextUrl?.searchParams || new URL(request.url).searchParams;
-    const page = parseInt(searchParams.get("page") || "1", 10);
-    const limit = parseInt(searchParams.get("limit") || "3", 10);
-    const tag = searchParams.get("tag"); // Tag slug or name
-    const category = searchParams.get("category"); // Category name
+    const rawPage = parseInt(searchParams.get("page") || "1", 10);
+    const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
 
-    const offset = (page - 1) * limit;
+    const rawLimit = (searchParams.get("limit") || "3").trim().toLowerCase();
+    const isShowAll = rawLimit === "all";
+    const parsedLimit = parseInt(rawLimit, 10);
+    const limit = isShowAll
+      ? "all"
+      : Number.isFinite(parsedLimit) && parsedLimit > 0
+        ? Math.min(parsedLimit, 200)
+        : 3;
+
+    const tag = (searchParams.get("tag") || "").trim();
+    const category = (searchParams.get("category") || "").trim();
+    const search = (searchParams.get("search") || "").trim();
 
     // ── Serve from cache if fresh ─────────────────────────────────────────
-    const cacheKey = getBlogCacheKey(page, limit, tag, category);
+    const cacheKey = getBlogCacheKey(page, limit, tag, category, search);
     const cached = getBlogCache(cacheKey);
     if (cached) {
       return NextResponse.json(cached, {
@@ -66,62 +78,53 @@ export async function GET(request) {
         console.warn("Failed to fetch dynamic categories:", catErr);
       }
 
+      const whereClauses = ["b.status = 'published'"];
+      const filterParams = [];
+
       if (tag) {
-        // Query database filtering by tag slug/name and published status
-        const [countResult, blogRows] = await Promise.all([
-          executeQuery(
-            `SELECT COUNT(DISTINCT b.id) as count
-             FROM blogs b
-             JOIN blog_tags bt ON b.id = bt.blog_id
-             JOIN tags t ON bt.tag_id = t.id
-             WHERE (t.slug = ? OR t.name = ?) AND b.status = 'published'`,
-            [tag, tag]
-          ),
-          executeQuery(
-            `SELECT DISTINCT b.id, b.slug, b.title, b.excerpt, b.category, b.img, b.author, b.published_at
-             FROM blogs b
-             JOIN blog_tags bt ON b.id = bt.blog_id
-             JOIN tags t ON bt.tag_id = t.id
-             WHERE (t.slug = ? OR t.name = ?) AND b.status = 'published'
-             ORDER BY b.published_at DESC
-             LIMIT ? OFFSET ?`,
-            [tag, tag, limit, offset]
-          )
-        ]);
-        total = countResult[0]?.count || 0;
-        blogs = blogRows || [];
-      } else if (category) {
-        // Query database filtering by category and published status
-        const [countResult, blogRows] = await Promise.all([
-          executeQuery(
-            `SELECT COUNT(*) as count FROM blogs WHERE status = 'published' AND LOWER(category) = LOWER(?)`,
-            [category]
-          ),
-          executeQuery(
-            `SELECT id, slug, title, excerpt, category, img, author, published_at FROM blogs
-             WHERE status = 'published' AND LOWER(category) = LOWER(?)
-             ORDER BY published_at DESC
-             LIMIT ? OFFSET ?`,
-            [category, limit, offset]
-          )
-        ]);
-        total = countResult[0]?.count || 0;
-        blogs = blogRows || [];
-      } else {
-        // Query all published blogs from database
-        const [countResult, blogRows] = await Promise.all([
-          executeQuery("SELECT COUNT(*) as count FROM blogs WHERE status = 'published'"),
-          executeQuery(
-            `SELECT id, slug, title, excerpt, category, img, author, published_at FROM blogs
-             WHERE status = 'published'
-             ORDER BY published_at DESC
-             LIMIT ? OFFSET ?`,
-            [limit, offset]
-          )
-        ]);
-        total = countResult[0]?.count || 0;
-        blogs = blogRows || [];
+        whereClauses.push(
+          "EXISTS (SELECT 1 FROM blog_tags bt_f JOIN tags t_f ON bt_f.tag_id = t_f.id WHERE bt_f.blog_id = b.id AND (t_f.slug = ? OR t_f.name = ?))"
+        );
+        filterParams.push(tag, tag);
       }
+
+      if (category) {
+        whereClauses.push("LOWER(b.category) = LOWER(?)");
+        filterParams.push(category);
+      }
+
+      if (search) {
+        const searchLike = `%${search}%`;
+        whereClauses.push(
+          "(b.title LIKE ? OR b.excerpt LIKE ? OR b.category LIKE ? OR b.seo_keywords LIKE ? OR b.focus_keyword LIKE ? OR EXISTS (SELECT 1 FROM blog_tags bt_s JOIN tags t_s ON bt_s.tag_id = t_s.id WHERE bt_s.blog_id = b.id AND t_s.name LIKE ?))"
+        );
+        filterParams.push(searchLike, searchLike, searchLike, searchLike, searchLike, searchLike);
+      }
+
+      const whereSql = `WHERE ${whereClauses.join(" AND ")}`;
+      const countSql = `SELECT COUNT(*) as count FROM blogs b ${whereSql}`;
+
+      const countResult = await executeQuery(countSql, filterParams);
+      total = Number(countResult[0]?.count || 0);
+
+      const totalPages = isShowAll ? 1 : Math.max(1, Math.ceil(total / limit));
+      const safePage = isShowAll ? 1 : Math.min(page, totalPages);
+      const offset = isShowAll ? 0 : (safePage - 1) * limit;
+
+      const dataSql = isShowAll
+        ? `SELECT b.id, b.slug, b.title, b.excerpt, b.category, b.img, b.author, b.published_at
+           FROM blogs b
+           ${whereSql}
+           ORDER BY b.published_at DESC, b.id DESC`
+        : `SELECT b.id, b.slug, b.title, b.excerpt, b.category, b.img, b.author, b.published_at
+           FROM blogs b
+           ${whereSql}
+           ORDER BY b.published_at DESC, b.id DESC
+           LIMIT ? OFFSET ?`;
+
+      const dataParams = isShowAll ? filterParams : [...filterParams, limit, offset];
+      const blogRows = await executeQuery(dataSql, dataParams);
+      blogs = blogRows || [];
 
       // Format blog lists to match UI keys
       const formattedBlogs = blogs.map(b => ({
@@ -153,14 +156,12 @@ export async function GET(request) {
         });
       }
 
-      const totalPages = Math.ceil(total / limit) || 1;
-
       const responsePayload = {
         data: formattedBlogs,
         categories: dbCategories,
         pagination: {
           total,
-          page,
+          page: safePage,
           limit,
           totalPages
         }

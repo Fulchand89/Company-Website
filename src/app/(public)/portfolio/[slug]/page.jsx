@@ -158,17 +158,17 @@ export default async function CaseStudyDetailPage({ params }) {
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             {/* Left Content */}
             <div className="lg:col-span-6 space-y-6 text-left">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider">
-                <Hexagon size={14} className="text-amber-400 fill-amber-400/20" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-semibold uppercase tracking-wider">
+                <Hexagon size={14} className="text-red-400 fill-red-500/15" />
                 <span>CASE STUDY</span>
               </div>
 
               {/* Title */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-amber-400 tracking-tight leading-[1.1]">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-red-400 tracking-tight leading-[1.1]">
                 {item.title}
               </h1>
 
@@ -300,7 +300,7 @@ export default async function CaseStudyDetailPage({ params }) {
             <div className="space-y-16">
               {item.deliverables.map((deliv, idx) => (
                 <div key={deliv.id || idx} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  
+
                   {/* Step Info */}
                   <div className="lg:col-span-5 flex gap-4 items-start">
                     {/* Number Indicator & Vertical Dashed Line */}

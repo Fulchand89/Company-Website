@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 node --require ./production-env.cjs node_modules/next/dist/bin/next build --webpack",
     "start": "node --require ./production-env.cjs node_modules/next/dist/bin/next start",
     "lint": "eslint"

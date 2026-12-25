@@ -6,6 +6,8 @@ import Link from "next/link";
 import { Clock, Calendar, User, Tag, ChevronRight } from "lucide-react";
 import { runWithBlogSchema } from "@/services/blogService";
 import { ensureFormattedBlogHtml } from "@/lib/blogContent";
+import { splitBlogContentSegments, buildBlogTocFromSegments } from "@/lib/blogFaq";
+import BlogFaqAccordion from "@/components/BlogFaqAccordion";
 
 const STATIC_BLOG_POSTS = [
   {
@@ -461,21 +463,6 @@ function calculateReadingTime(htmlContent) {
   return Math.max(1, Math.ceil(wordCount / wordsPerMinute));
 }
 
-// Generates headings TOC
-function generateTableOfContents(htmlContent) {
-  if (!htmlContent) return [];
-  const matches = [...htmlContent.matchAll(/<(h2|h3)[^>]*>(.*?)<\/\1>/gi)];
-  return matches.map((match) => {
-    const tag = match[1].toLowerCase();
-    const text = match[2].replace(/<[^>]*>/g, "");
-    const id = text
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
-    return { tag, text, id };
-  });
-}
-
 function injectHeadingIds(htmlContent) {
   if (!htmlContent) return "";
   return htmlContent.replace(/<(h2|h3)([^>]*)>(.*?)<\/\1>/gi, (match, tag, attrs, text) => {
@@ -639,8 +626,9 @@ export default async function BlogDetailPage({ params }) {
 
   // Calculate dynamic parameters
   const readingTime = calculateReadingTime(formattedContent);
-  const toc = generateTableOfContents(formattedContent);
   const contentWithHeadingIds = resolveBlogImages(injectHeadingIds(formattedContent));
+  const contentSegments = splitBlogContentSegments(contentWithHeadingIds);
+  const toc = buildBlogTocFromSegments(contentSegments);
 
   // Structured Data (JSON-LD)
   const articleSchema = {
@@ -808,10 +796,26 @@ export default async function BlogDetailPage({ params }) {
               </div>
             )}
 
-            <div 
-              className="blog-rich-content leading-relaxed text-slate-300 space-y-6"
-              dangerouslySetInnerHTML={{ __html: contentWithHeadingIds }}
-            />
+            <div className="space-y-6">
+              {contentSegments.map((segment, idx) =>
+                segment.type === "faq" ? (
+                  <BlogFaqAccordion
+                    key={`faq-${idx}`}
+                    headingId={segment.headingId}
+                    headingTag={segment.headingTag}
+                    headingTitle={segment.headingTitle}
+                    introHtml={segment.introHtml}
+                    items={segment.items}
+                  />
+                ) : (
+                  <div
+                    key={`html-${idx}`}
+                    className="blog-rich-content leading-relaxed text-slate-300 space-y-6"
+                    dangerouslySetInnerHTML={{ __html: segment.html }}
+                  />
+                )
+              )}
+            </div>
           </article>
 
           {/* Table of Contents Sticky Sidebar - Desktop Only */}

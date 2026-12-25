@@ -102,7 +102,7 @@ const aboutItems = [
     icon: "/assets/images/hero/hero-about-icon1.png",
     title: "Custom Software Development",
     text: "We engineer bespoke software designed to solve your unique operational challenges. From automating internal workflows to building large-scale ERP systems, our solutions are built for high performance, reliability, and long-term scalability.",
-    titleClass: "text-[#B30D29]",
+    titleClass: "text-[#0f172a]",
   },
   {
     icon: "/assets/images/hero/hero-about-icon2.png",

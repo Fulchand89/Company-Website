@@ -6,8 +6,35 @@ import Link, { useLinkStatus } from "next/link";
 import Script from "next/script";
 import { useState, useEffect } from "react";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import Pagination from "@/components/Pagination";
 
 const techLogos = [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7, 8];
+
+const PORTFOLIO_PAGE_SIZE_OPTIONS = [
+  { value: "3", label: "3" },
+  { value: "6", label: "6" },
+  { value: "9", label: "9" },
+  { value: "12", label: "12" },
+  { value: "all", label: "All" },
+];
+
+const VALID_PORTFOLIO_LIMITS = new Set(PORTFOLIO_PAGE_SIZE_OPTIONS.map((opt) => opt.value));
+
+function buildPortfolioUrl(nextState) {
+  if (typeof window === "undefined") return "";
+  const params = new URLSearchParams();
+  if (nextState.page && nextState.page > 1 && nextState.perPage !== "all") {
+    params.set("page", String(nextState.page));
+  }
+  if (nextState.perPage && nextState.perPage !== "3") {
+    params.set("limit", nextState.perPage);
+  }
+  if (nextState.category && nextState.category !== "all") {
+    params.set("category", nextState.category);
+  }
+  const qs = params.toString();
+  return qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+}
 
 function CaseStudyButtonLabel() {
   const { pending } = useLinkStatus();
@@ -126,7 +153,39 @@ export default function PortfolioPage() {
   const [loadError, setLoadError] = useState("");
   const [prefetchDocuments, setPrefetchDocuments] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const ITEMS_PER_PAGE = 5;
+  const [perPage, setPerPage] = useState("3");
+
+  const syncUrl = (nextState) => {
+    if (typeof window === "undefined") return;
+    const newUrl = buildPortfolioUrl(nextState);
+    if (newUrl) {
+      window.history.pushState({ path: newUrl }, "", newUrl);
+    }
+  };
+
+  useEffect(() => {
+    function restoreStateFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const rawLimit = (params.get("limit") || "3").trim().toLowerCase();
+      const restoredLimit = VALID_PORTFOLIO_LIMITS.has(rawLimit) ? rawLimit : "3";
+      const pageNum = Number(params.get("page"));
+      const restoredPage =
+        restoredLimit === "all"
+          ? 1
+          : Number.isSafeInteger(pageNum) && pageNum > 0
+            ? pageNum
+            : 1;
+      const restoredCategory = (params.get("category") || "all").trim().toLowerCase();
+
+      setPerPage(restoredLimit);
+      setCurrentPage(restoredPage);
+      setActiveTab(restoredCategory || "all");
+    }
+
+    restoreStateFromUrl();
+    window.addEventListener("popstate", restoreStateFromUrl);
+    return () => window.removeEventListener("popstate", restoreStateFromUrl);
+  }, []);
 
   useEffect(() => {
     setPrefetchDocuments(
@@ -209,6 +268,14 @@ export default function PortfolioPage() {
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
     setCurrentPage(1);
+    syncUrl({ page: 1, perPage, category: tabId });
+  };
+
+  const handlePerPageChange = (nextLimit) => {
+    const validLimit = VALID_PORTFOLIO_LIMITS.has(nextLimit) ? nextLimit : "3";
+    setPerPage(validLimit);
+    setCurrentPage(1);
+    syncUrl({ page: 1, perPage: validLimit, category: activeTab });
   };
 
   // Filter projects by active dynamic tab
@@ -217,13 +284,19 @@ export default function PortfolioPage() {
       ? projects
       : projects.filter((p) => matchesPortfolioCategory(p.category, activeTab));
 
-  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedProjects = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const isShowAll = perPage === "all";
+  const pageSize = isShowAll ? Math.max(filtered.length, 1) : Number(perPage) || 3;
+  const totalPages = isShowAll ? 1 : Math.ceil(filtered.length / pageSize) || 1;
+  const safeCurrentPage = isShowAll ? 1 : Math.min(currentPage, totalPages);
+  const startIndex = isShowAll ? 0 : (safeCurrentPage - 1) * pageSize;
+  const paginatedProjects = isShowAll
+    ? filtered
+    : filtered.slice(startIndex, startIndex + pageSize);
 
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       setCurrentPage(newPage);
+      syncUrl({ page: newPage, perPage, category: activeTab });
       const element = document.getElementById("portfolio-projects-section");
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
@@ -366,45 +439,17 @@ export default function PortfolioPage() {
               })}
 
               {/* Pagination Controls */}
-              {totalPages > 1 && (
-                <div className="flex flex-wrap items-center justify-center gap-2 mt-10 mb-6">
-                  {/* Previous Button */}
-                  <button
-                    onClick={() => handlePageChange(currentPage - 1)}
-                    disabled={currentPage === 1}
-                    className="px-4 py-2 rounded-lg font-medium border border-gray-700 transition duration-200 text-white bg-[#212529] hover:bg-[#B30D29] hover:border-[#B30D29] disabled:opacity-40 disabled:hover:bg-[#212529] disabled:hover:border-gray-700 disabled:cursor-not-allowed"
-                  >
-                    Previous
-                  </button>
-
-                  {/* Page Numbers */}
-                  {Array.from({ length: totalPages }, (_, index) => {
-                    const pageNum = index + 1;
-                    return (
-                      <button
-                        key={pageNum}
-                        onClick={() => handlePageChange(pageNum)}
-                        className={`w-10 h-10 rounded-lg font-semibold border transition duration-200 ${
-                          currentPage === pageNum
-                            ? "bg-[#B30D29] text-white border-[#B30D29] shadow-md shadow-red-900/40"
-                            : "bg-[#212529] text-gray-300 border-gray-700 hover:bg-[#B30D29] hover:text-white hover:border-[#B30D29]"
-                        }`}
-                      >
-                        {pageNum}
-                      </button>
-                    );
-                  })}
-
-                  {/* Next Button */}
-                  <button
-                    onClick={() => handlePageChange(currentPage + 1)}
-                    disabled={currentPage === totalPages}
-                    className="px-4 py-2 rounded-lg font-medium border border-gray-700 transition duration-200 text-white bg-[#212529] hover:bg-[#B30D29] hover:border-[#B30D29] disabled:opacity-40 disabled:hover:bg-[#212529] disabled:hover:border-gray-700 disabled:cursor-not-allowed"
-                  >
-                    Next
-                  </button>
-                </div>
-              )}
+              <div className="mt-8">
+                <Pagination
+                  currentPage={safeCurrentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                  variant="dark"
+                  perPage={perPage}
+                  perPageOptions={PORTFOLIO_PAGE_SIZE_OPTIONS}
+                  onPerPageChange={handlePerPageChange}
+                />
+              </div>
             </>
           )}
         </div>

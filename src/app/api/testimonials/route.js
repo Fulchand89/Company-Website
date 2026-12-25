@@ -6,9 +6,15 @@ export const dynamic = "force-dynamic";
 export async function GET(request) {
   const params = request.nextUrl.searchParams;
   const parsedPage = Number.parseInt(params.get("page"), 10);
-  const parsedLimit = Number.parseInt(params.get("limit"), 10);
+  const rawLimit = (params.get("limit") || "9").trim().toLowerCase();
+  const isShowAll = rawLimit === "all";
+  const parsedLimit = Number.parseInt(rawLimit, 10);
   const page = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
-  const limit = Number.isSafeInteger(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 100) : 9;
+  const limit = isShowAll
+    ? "all"
+    : Number.isSafeInteger(parsedLimit) && parsedLimit > 0
+      ? Math.min(parsedLimit, 200)
+      : 9;
 
   try {
     const payload = await getPublicTestimonials(page, limit);

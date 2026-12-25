@@ -60,37 +60,150 @@ const INITIAL_TESTIMONIALS = [
   { id: 6, img: "/assets/images/hero/client-img3.png", name: "Linda Martinez", project: "Brand Identity & UX", text: "The UI/UX team completely overhauled our legacy application. The fresh, modern interface has dramatically increased our user retention and simplified the onboarding process.", rating: 5 },
 ];
 
+const TESTIMONIAL_PAGE_SIZE_OPTIONS = [
+  { value: "3", label: "3" },
+  { value: "6", label: "6" },
+  { value: "9", label: "9" },
+  { value: "12", label: "12" },
+  { value: "all", label: "All" },
+];
+
+const VALID_LIMIT_VALUES = new Set(TESTIMONIAL_PAGE_SIZE_OPTIONS.map((opt) => opt.value));
+
+function buildTestimonialUrl(nextState) {
+  if (typeof window === "undefined") return "";
+  const params = new URLSearchParams();
+  if (nextState.page && nextState.page > 1 && nextState.perPage !== "all") {
+    params.set("page", String(nextState.page));
+  }
+  if (nextState.perPage && nextState.perPage !== "3") {
+    params.set("limit", nextState.perPage);
+  }
+  const qs = params.toString();
+  return qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+}
+
+function getFallbackPage(page, perPage) {
+  if (perPage === "all") {
+    return { items: INITIAL_TESTIMONIALS, totalPages: 1, page: 1 };
+  }
+  const limit = Number(perPage) || 3;
+  const totalPages = Math.max(1, Math.ceil(INITIAL_TESTIMONIALS.length / limit));
+  const safePage = Math.min(Math.max(1, page || 1), totalPages);
+  const start = (safePage - 1) * limit;
+  return {
+    items: INITIAL_TESTIMONIALS.slice(start, start + limit),
+    totalPages,
+    page: safePage,
+  };
+}
+
 export default function TestimonialPage() {
-  const [testimonials, setTestimonials] = useState(INITIAL_TESTIMONIALS);
-  const [loading, setLoading] = useState(false);
-  const [page, setPage] = useState(1);
+  const [testimonials, setTestimonials] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(null);
+  const [perPage, setPerPage] = useState("3");
   const [totalPages, setTotalPages] = useState(1);
 
+  const syncUrl = (nextState) => {
+    if (typeof window === "undefined") return;
+    const newUrl = buildTestimonialUrl(nextState);
+    if (newUrl) {
+      window.history.pushState({ path: newUrl }, "", newUrl);
+    }
+  };
+
   useEffect(() => {
+    function restorePagination() {
+      const params = new URLSearchParams(window.location.search);
+      const rawLimit = (params.get("limit") || "3").trim().toLowerCase();
+      const restoredLimit = VALID_LIMIT_VALUES.has(rawLimit) ? rawLimit : "3";
+      const pageNumber = Number(params.get("page"));
+      const restoredPage =
+        restoredLimit === "all"
+          ? 1
+          : Number.isSafeInteger(pageNumber) && pageNumber > 0
+            ? pageNumber
+            : 1;
+
+      setPerPage(restoredLimit);
+      setPage(restoredPage);
+    }
+
+    restorePagination();
+    window.addEventListener("popstate", restorePagination);
+    return () => window.removeEventListener("popstate", restorePagination);
+  }, []);
+
+  useEffect(() => {
+    if (page === null) return;
     const controller = new AbortController();
     async function fetchTestimonials() {
+      setLoading(true);
       try {
-        const res = await fetch(`/api/testimonials?page=${page}&limit=9`, {
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: perPage,
+        });
+        const res = await fetch(`/api/testimonials?${params.toString()}`, {
           signal: controller.signal,
+          cache: "no-store",
         });
         if (res.ok) {
           const data = await res.json();
-          if (!controller.signal.aborted && data.data?.length > 0) {
-            setTestimonials(data.data);
-            setTotalPages(data.pagination?.totalPages || 1);
+          if (!controller.signal.aborted) {
+            if (Array.isArray(data.data) && data.data.length > 0) {
+              setTestimonials(data.data);
+              setTotalPages(data.pagination?.totalPages || 1);
+              if (data.pagination?.page && data.pagination.page !== page) {
+                setPage(data.pagination.page);
+              }
+            } else {
+              const fallback = getFallbackPage(page, perPage);
+              setTestimonials(fallback.items);
+              setTotalPages(fallback.totalPages);
+              if (fallback.page !== page) setPage(fallback.page);
+            }
           }
+        } else if (!controller.signal.aborted) {
+          const fallback = getFallbackPage(page, perPage);
+          setTestimonials(fallback.items);
+          setTotalPages(fallback.totalPages);
         }
       } catch (err) {
-        if (!controller.signal.aborted) console.error("Failed to fetch testimonials:", err);
+        if (!controller.signal.aborted) {
+          console.error("Failed to fetch testimonials:", err);
+          const fallback = getFallbackPage(page, perPage);
+          setTestimonials(fallback.items);
+          setTotalPages(fallback.totalPages);
+        }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
     }
     fetchTestimonials();
     return () => controller.abort();
-  }, [page]);
+  }, [page, perPage]);
 
-  const displayList = testimonials.length > 0 ? testimonials : INITIAL_TESTIMONIALS;
+  const handlePageChange = (newPage) => {
+    if (newPage === page || newPage < 1 || newPage > totalPages) return;
+    setPage(newPage);
+    syncUrl({ page: newPage, perPage });
+    const section = document.getElementById("testimonials-section");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handlePerPageChange = (nextLimit) => {
+    const validLimit = VALID_LIMIT_VALUES.has(nextLimit) ? nextLimit : "3";
+    setPerPage(validLimit);
+    setPage(1);
+    syncUrl({ page: 1, perPage: validLimit });
+  };
+
+  const displayList = testimonials;
+  const skeletonCount = perPage === "all" ? 6 : Math.min(Number(perPage) || 3, 6);
 
   return (
     <>{/* ── HERO ── */}
@@ -109,28 +222,28 @@ export default function TestimonialPage() {
       </section>
 
       {/* ── TESTIMONIAL CARDS ── */}
-      <section className="bg-white py-16 lg:py-20 px-6 lg:px-10" suppressHydrationWarning>
+      <section id="testimonials-section" className="bg-white py-16 lg:py-20 px-6 lg:px-10" suppressHydrationWarning>
         <div className="max-w-7xl mx-auto w-full">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 min-h-[350px]" suppressHydrationWarning>
-            {loading ? (
-              <TestimonialSkeleton count={6} />
-            ) : (
-              displayList.map((item, i) => (
+          {loading ? (
+            <TestimonialSkeleton count={skeletonCount} />
+          ) : (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 min-h-[350px]" suppressHydrationWarning>
+              {displayList.map((item, i) => (
                 <TestimonialCard key={item.id || i} {...item} />
-              ))
-            )}
-          </div>
+              ))}
+            </div>
+          )}
 
-          {totalPages > 1 && (
+          {page !== null && !loading && displayList.length > 0 && (
             <div className="pt-10">
               <Pagination
                 currentPage={page}
                 totalPages={totalPages}
-                onPageChange={(nextPage) => {
-                  if (nextPage === page) return;
-                  setLoading(true);
-                  setPage(nextPage);
-                }}
+                onPageChange={handlePageChange}
+                variant="light"
+                perPage={perPage}
+                perPageOptions={TESTIMONIAL_PAGE_SIZE_OPTIONS}
+                onPerPageChange={handlePerPageChange}
               />
             </div>
           )}

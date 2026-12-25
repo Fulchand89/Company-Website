@@ -121,27 +121,38 @@ function runWithTestimonialSchema(queryFn) {
 export const testimonialService = {
   // Get published testimonials (for public frontend) with optional pagination
   async getAllPublishedTestimonials({ page = 1, limit = 10 } = {}) {
-    const offset = (page - 1) * limit;
+    const isShowAll = String(limit ?? "").trim().toLowerCase() === "all";
+    const parsedLimit = Number.parseInt(limit, 10);
+    const numericLimit = Number.isSafeInteger(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
+    const parsedPage = Number.parseInt(page, 10);
+    const requestedPage = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
-    const [countResult, data] = await runWithTestimonialSchema(() =>
-      Promise.all([
-        executeQuery("SELECT COUNT(*) as count FROM testimonials WHERE status = 'published'"),
-        executeQuery(
-          "SELECT * FROM testimonials WHERE status = 'published' ORDER BY created_at DESC LIMIT ? OFFSET ?",
-          [parseInt(limit, 10), parseInt(offset, 10)]
-        )
-      ])
+    const countResult = await runWithTestimonialSchema(() =>
+      executeQuery("SELECT COUNT(*) as count FROM testimonials WHERE status = 'published'")
     );
 
-    const total = countResult[0]?.count || 0;
-    const totalPages = Math.ceil(total / limit);
+    const total = Number(countResult[0]?.count || 0);
+    const totalPages = isShowAll ? 1 : Math.max(1, Math.ceil(total / numericLimit));
+    const safePage = isShowAll ? 1 : Math.min(requestedPage, totalPages);
+    const offset = isShowAll ? 0 : (safePage - 1) * numericLimit;
+
+    const data = await runWithTestimonialSchema(() =>
+      isShowAll
+        ? executeQuery(
+            "SELECT * FROM testimonials WHERE status = 'published' ORDER BY created_at DESC, id DESC"
+          )
+        : executeQuery(
+            "SELECT * FROM testimonials WHERE status = 'published' ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?",
+            [numericLimit, offset]
+          )
+    );
 
     return {
       data: data || [],
       pagination: {
         total,
-        page: parseInt(page, 10),
-        limit: parseInt(limit, 10),
+        page: safePage,
+        limit: isShowAll ? "all" : numericLimit,
         totalPages
       }
     };
